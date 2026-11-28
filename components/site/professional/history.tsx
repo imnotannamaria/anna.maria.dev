@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
+import { ArrowLink } from "@/app/components/entrepta/arrow-link"
 import { Hint } from "@/components/site/hint"
 import { tileClass } from "@/components/site/tile"
 import { ClockCounterClockwiseIcon, CursorClickIcon } from "@phosphor-icons/react"
@@ -235,6 +236,11 @@ export function History({
                     {period(entry, t("present"))}
                   </span>
                 </h3>
+                {entry.site ? (
+                  <ArrowLink href={entry.site} external className="text-mono-sm self-start">
+                    {entry.site.replace(/^https:\/\/(www\.)?/, "").replace(/\/.*$/, "")}
+                  </ArrowLink>
+                ) : null}
                 <p className="text-body-md max-w-[70ch] font-sans text-[var(--fg-secondary)]">
                   {career(`${entry.id}.text`)}
                 </p>

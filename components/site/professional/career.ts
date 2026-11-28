@@ -12,6 +12,8 @@ export type Entry = {
   id: EntryId
   type: "work" | "study"
   org: string
+  /** the company's own site, always https; a degree has none */
+  site?: string
   role: string
   from: Month
 
@@ -26,6 +28,7 @@ export const CAREER: Entry[] = [
   {
     id: "hotglue",
     type: "work",
+    site: "https://hotglue.com",
     org: "hotglue",
     role: "full-stack engineer",
     // her first day is Monday the 30th; until then the site shows it as coming
@@ -39,6 +42,7 @@ export const CAREER: Entry[] = [
   {
     id: "cesar",
     type: "work",
+    site: "https://www.cesar.org.br",
     org: "cesar",
     role: "full-stack engineer",
     from: [2024, 7],
@@ -55,6 +59,7 @@ export const CAREER: Entry[] = [
   {
     id: "avanade",
     type: "work",
+    site: "https://www.avanade.com/en-us",
     org: "avanade",
     role: "full-stack engineer",
     from: [2021, 3],
