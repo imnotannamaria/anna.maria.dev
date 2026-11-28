@@ -1,7 +1,8 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { StackIcon } from "@phosphor-icons/react"
+import { CursorClickIcon, StackIcon } from "@phosphor-icons/react"
+import { Hint } from "@/components/site/hint"
 import { BrandMark } from "@/components/site/brand-mark"
 import { Tile } from "@/components/site/tile"
 import type { Group } from "./stack-data"
@@ -42,6 +43,9 @@ export function Stack({ groups }: { groups: Group[] }) {
       size="md"
       className="st-pj-tile"
     >
+      <Hint icon={<CursorClickIcon aria-hidden size={13} />}>
+        <span>{t("stackHint")}</span>
+      </Hint>
       <div className="st-pj">
         <div className="st-pj-bar text-mono-xs font-mono" aria-hidden>
           <i />

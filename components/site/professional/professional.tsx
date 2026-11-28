@@ -65,18 +65,18 @@ export function Professional() {
       </header>
 
       <div className="st-prof-bento">
-        <Reveal index={0} style={{ gridArea: "contrib" }}>
-          <Suspense fallback={<ContributionsLoading />}>
-            <Contributions />
-          </Suspense>
-        </Reveal>
-        <Reveal index={1} style={{ gridArea: "history" }}>
+        <Reveal index={0} style={{ gridArea: "history" }}>
           <History entries={CAREER} today={today} careerYears={years} />
         </Reveal>
         <div className="st-prof-stack" style={{ gridArea: "stack" }}>
           <Stack groups={STACK} />
           <SealStick id="pixel" corner="br" index={2} />
         </div>
+        <Reveal index={1} style={{ gridArea: "contrib" }}>
+          <Suspense fallback={<ContributionsLoading />}>
+            <Contributions />
+          </Suspense>
+        </Reveal>
         <div style={{ gridArea: "apps" }}>
           <Apps />
         </div>

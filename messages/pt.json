@@ -463,7 +463,6 @@
     "history": "histórico de trabalho e estudo",
     "view": "Visualização",
     "timeline": "linha do tempo",
-    "list": "lista",
     "byYear": "por ano",
     "legend": "Cheio é trabalho, listrado é estudo. Clica numa barra pra ler",
     "yearsIn": "{years} anos de estrada",
@@ -471,6 +470,7 @@
     "stack": "Stack",
     "entryLabel": "{org}, {role}",
     "stackLabel": "stack",
+    "stackHint": "Passe o mouse numa linha para ver o logo",
     "tools": "{count} ferramentas",
     "writtenIn": "Linguagens que eu já usei profissionalmente",
     "groups": {

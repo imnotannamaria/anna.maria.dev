@@ -13,7 +13,7 @@ import { EASE_OUT, revealViewport } from "@/lib/motion"
 import { axis, period, type Entry } from "./career"
 import { CareerColumn } from "./career-column"
 
-type Mode = "timeline" | "list" | "byYear"
+type Mode = "timeline" | "byYear"
 
 /**
  * Work and study on one axis of years: a bar per period, a line for now, and a line that follows
@@ -93,13 +93,16 @@ export function History({
           className="st-hist-mode"
           options={[
             { value: "timeline", label: t("timeline") },
-            { value: "list", label: t("list") },
             { value: "byYear", label: t("byYear") },
           ]}
           value={mode}
           onValueChange={(value) => setMode(value as Mode)}
         />
       </CardHeader>
+      {/* how it works, before anyone has to guess, as on /projects */}
+      <Hint icon={<CursorClickIcon aria-hidden size={13} />}>
+        <span>{t("legend")}</span>
+      </Hint>
 
       {mode === "byYear" ? (
         <div className="st-hist-column">
@@ -252,9 +255,6 @@ export function History({
       </div>
 
       <CardFooter>
-        <Hint icon={<CursorClickIcon aria-hidden size={13} />}>
-          <span>{t("legend")}</span>
-        </Hint>
         <span className="text-[var(--fg-brand-text)]">{t("yearsIn", { years: careerYears })}</span>
       </CardFooter>
     </section>

@@ -463,7 +463,6 @@
     "history": "work and academic history",
     "view": "View",
     "timeline": "timeline",
-    "list": "list",
     "byYear": "by year",
     "legend": "Solid is work, striped is academic. Click a bar to read it",
     "yearsIn": "{years} years in",
@@ -471,6 +470,7 @@
     "stack": "Stack",
     "entryLabel": "{org}, {role}",
     "stackLabel": "stack",
+    "stackHint": "Hover a line to see its logo",
     "tools": "{count} tools",
     "writtenIn": "Languages I've used professionally",
     "groups": {
