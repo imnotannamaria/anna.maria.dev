@@ -249,6 +249,7 @@
 }
 .st-pj-line {
   position: relative;
+  z-index: 0;
   display: block;
   padding-left: 92px;
   white-space: pre;
@@ -262,8 +263,31 @@
   content: attr(data-n);
   text-align: right;
 }
-/* a tool's line: on hover its text lights up and its logo comes out in the margin, at a size
-   that can be read. No band behind the line: the logo is the highlight */
+/* a tool's line: on hover a violet band sweeps in from the left behind it, its text lights up,
+   and its logo comes out in the margin at a size that can be read. The band is scaled, not
+   resized, so it composites */
+.st-pj-dep::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 8px 0 44px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--fg-brand) 26%, transparent),
+    color-mix(in srgb, var(--fg-brand) 8%, transparent)
+  );
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition:
+    opacity 180ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.st-pj-dep:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
 .st-pj-dep:hover {
   color: var(--fg-primary);
 }
