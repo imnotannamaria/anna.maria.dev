@@ -1,0 +1,234 @@
+/* Lab only: the three everyday things options. */
+
+/* ---------------------------------------------------------------- A: stories */
+
+.st-to-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-secondary);
+}
+.st-to-pause:hover {
+  color: var(--fg-primary);
+}
+.st-to-stories {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+.st-to-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.st-to-bars li {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--border-subtle);
+}
+.st-to-bars li[data-state="done"] {
+  background: var(--fg-brand);
+}
+.st-to-bars li > span {
+  position: absolute;
+  inset: 0;
+  background: var(--fg-brand);
+  transform-origin: left;
+  animation: st-to-fill 4.2s linear forwards;
+}
+.st-to-bars li > span[data-paused] {
+  animation-play-state: paused;
+}
+@keyframes st-to-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.st-to-stage {
+  position: relative;
+  flex: 1;
+  min-height: 210px;
+}
+.st-to-floor {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 60%;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--fg-brand) 32%, transparent),
+    transparent
+  );
+  translate: -50% 0;
+}
+.st-to-object {
+  position: absolute;
+  inset: 4px 15% 14px;
+  display: block;
+}
+.st-to-object img {
+  object-fit: contain;
+  filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.35));
+}
+.st-to-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 50%;
+}
+.st-to-half[data-side="prev"] {
+  left: 0;
+  cursor: w-resize;
+}
+.st-to-half[data-side="next"] {
+  right: 0;
+  cursor: e-resize;
+}
+.st-to-words {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  gap: 12px;
+  min-height: 58px;
+}
+.st-to-count {
+  flex: none;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- B: the tray */
+
+.st-to-orbit {
+  position: relative;
+  flex: 1;
+  min-height: 250px;
+  container-type: inline-size;
+}
+.st-to-tray {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  width: 92%;
+  height: 120px;
+  border: 1px dashed var(--border-brand-strong);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--fg-brand) 12%, transparent),
+    transparent
+  );
+  translate: -50% 0;
+}
+.st-to-orbiter {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  width: 150px;
+  height: 160px;
+  border-radius: var(--radius-md);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.st-to-orbiter img {
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.35));
+}
+.st-to-orbit-words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 52px;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- C: knolling */
+
+.st-to-mat {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1.5fr 0.8fr 0.8fr 0.7fr;
+  align-items: end;
+  gap: 14px;
+  margin: 0;
+  padding: 26px 18px 16px;
+  list-style: none;
+  border-radius: 12px;
+  /* a cutting mat: a fine grid, a stronger line every five */
+  background:
+    repeating-linear-gradient(90deg, transparent 0 59px, var(--border-strong) 59px 60px),
+    repeating-linear-gradient(0deg, transparent 0 59px, var(--border-strong) 59px 60px),
+    repeating-linear-gradient(90deg, transparent 0 11px, var(--border-subtle) 11px 12px),
+    repeating-linear-gradient(0deg, transparent 0 11px, var(--border-subtle) 11px 12px),
+    color-mix(in srgb, var(--fg-brand) 5%, var(--bg-card));
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+@container (max-width: 520px) {
+  .st-to-mat {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.st-to-knolled {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.st-to-knolled-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  transition:
+    translate 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 260ms ease;
+}
+.st-to-knolled[data-thing="mac"] .st-to-knolled-img {
+  height: 120px;
+}
+.st-to-knolled[data-thing="airpods"] .st-to-knolled-img {
+  height: 80px;
+}
+.st-to-knolled[data-thing="cup"] .st-to-knolled-img {
+  height: 130px;
+}
+.st-to-knolled[data-thing="guitar"] .st-to-knolled-img {
+  height: 200px;
+}
+.st-to-knolled-img img {
+  object-fit: contain;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.3));
+}
+.st-to-knolled:hover .st-to-knolled-img {
+  translate: 0 -6px;
+  filter: drop-shadow(0 14px 10px rgb(0 0 0 / 0.25));
+}
+.st-to-lead {
+  width: 0;
+  height: 16px;
+  margin-top: 8px;
+  border-left: 1px dashed var(--border-brand-strong);
+}
+.st-to-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  text-align: center;
+}
+.st-to-tag > span {
+  max-width: 100%;
+}
