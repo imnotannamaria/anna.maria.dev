@@ -21,8 +21,10 @@
     position: sticky;
     top: 24px;
   }
-  /* side by side, the window is in view: no need to say where it is */
-  .st-pj-explorer .st-pj-below {
+  /* side by side, the window is in view: no need to say where it is, and its links are there
+     beside the folders, so the folders do not repeat them */
+  .st-pj-explorer .st-pj-below,
+  .st-pj-explorer .st-pj-folder-links {
     display: none;
   }
 }
