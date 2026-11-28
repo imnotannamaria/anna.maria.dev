@@ -72,7 +72,7 @@ const STICKERS: Sticker[] = [
     // the gamer tag, as a seal: still here, since the sticker itself is what moves
     art: (
       <span className="st-vinyl">
-        <SiteSeal id="cherry" still size={82} />
+        <SiteSeal id="cherry" still />
         <span className="st-gloss" data-shape="round" aria-hidden />
       </span>
     ),

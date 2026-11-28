@@ -200,7 +200,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-content: start;
-  gap: 16px 6px;
+  gap: 16px 8px;
   margin: 0;
   /* room above the first row for a disc that rises out of its case */
   padding: 28px 6px 18px;
@@ -208,6 +208,13 @@
   overscroll-behavior: contain;
   list-style: none;
   scrollbar-width: thin;
+}
+/* in the rack a case is as wide as its column: the bento's cell is narrow at its widest (about
+   230px inside), and four cases of a fixed size overlapped there */
+.st-rack .st-cd {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
 }
 /* each case on a ledge of the rack */
 .st-rack-slot {

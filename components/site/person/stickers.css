@@ -72,6 +72,7 @@
    Her Mac is space black, so the lid is the same in both modes: a real object, like a photo,
    drawn in the zinc primitives. A 14" lid is about 31 × 22 cm. */
 .st-desk {
+  container-type: inline-size;
   display: grid;
   flex: 1;
   place-items: center;
@@ -130,4 +131,14 @@
   translate: -50% -54%;
   fill: var(--zinc-700);
   filter: drop-shadow(0 -0.5px 0 rgb(255 255 255 / 0.12)) drop-shadow(0 1px 0 rgb(0 0 0 / 0.6));
+}
+
+/* the stickers keep their size against the lid: on a phone the lid is about 300px wide, and
+   stickers drawn at their full size there covered each other and ran off its front edge */
+.st-mac .st-vinyl img {
+  width: clamp(52px, 20cqi, 86px);
+  height: auto;
+}
+.st-mac .st-seal {
+  --size: clamp(50px, 19cqi, 82px);
 }
