@@ -329,7 +329,9 @@ function useSeal(id: SealId, value?: string): Art {
         text: t("loading"),
         art: (
           <>
-            <Disc face="brand" inner="dash" />
+            {/* the dashed circle inside the ring of text, not on it: the text needs its room */}
+            <Disc face="brand" />
+            <circle cx="80" cy="80" r="38" className="st-seal-dash" />
             <Ring text={t("loading")} />
             {/* the three dots of "hang on", lighting up one after the other */}
             <g className="st-seal-dots ink">
