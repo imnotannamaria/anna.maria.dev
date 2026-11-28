@@ -17,7 +17,7 @@ import granola from "@/components/site/professional/apps/granola.png"
 import orbstack from "@/components/site/professional/apps/orbstack.png"
 import raycast from "@/components/site/professional/apps/raycast.png"
 import spotify from "@/components/site/professional/apps/spotify.png"
-import { Dock, type DockItem } from "@/components/site/dock"
+import { AppBox, type AppRow } from "./app-box"
 import { Plate } from "@/components/site/plate"
 import { CalendarMark, SlackMark } from "./marks"
 
@@ -25,7 +25,7 @@ function Icon({ src }: { src: StaticImageData }) {
   return <Image src={src} alt="" width={52} height={52} sizes="64px" />
 }
 
-const ICON: Record<AppName, ReactNode> = {
+export const APP_ICON: Record<AppName, ReactNode> = {
   Ghostty: <Icon src={ghostty} />,
   Dia: <Icon src={dia} />,
   OrbStack: <Icon src={orbstack} />,
@@ -51,20 +51,21 @@ const ICON: Record<AppName, ReactNode> = {
 
 export function Apps() {
   const t = useTranslations("professional")
-  // what each app is for, in the page's language; its name is a brand and stays
-  const apps: DockItem[] = APP_LIST.map((app) => ({
+  // what each app is and how she uses it, in the page's language; its name is a brand and stays
+  const apps: AppRow[] = APP_LIST.map((app) => ({
     name: app.name,
-    what: t(`app.${app.name}`),
-    icon: ICON[app.name],
+    kind: t(`app.${app.name}`),
+    use: t(`appUse.${app.name}`),
+    icon: APP_ICON[app.name],
   }))
   return (
     <Tile
       label={t("appsLabel")}
       icon={<AppWindowIcon />}
-      note={t("inDock", { count: apps.length })}
+      note={t("appsCount", { count: apps.length })}
       size="md"
     >
-      <Dock items={apps} label={t("apps")} />
+      <AppBox apps={apps} />
       <p className="text-mono-sm m-0 mt-4 text-center font-mono text-[var(--fg-secondary)]">
         {t("macSetupLead")}{" "}
         <ArrowLink

@@ -484,7 +484,6 @@
       "email": "email · design"
     },
     "appsLabel": "apps",
-    "inDock": "{count} in the dock",
     "apps": "Apps",
     "macSetupLead": "All of this installs with one command:",
     "macSetup": "my mac-setup",
@@ -502,6 +501,32 @@
       "Raycast": "launcher",
       "Granola": "meeting notes",
       "Slack": "team chat"
+    },
+    "appUse": {
+      "Dia": "where I browse, with the AI on the side",
+      "Ghostty": "my terminal, fast and quiet",
+      "Claude": "thinking out loud, reviews, writing",
+      "Codex": "the coding agent for the long tasks",
+      "Cursor": "where the code gets written",
+      "Notion": "notes, docs and plans",
+      "Google Chrome": "to test what users actually see",
+      "OrbStack": "containers and local databases",
+      "Google Calendar": "meetings, and the rest of the week",
+      "Spotify": "something on while I work",
+      "Raycast": "launcher, clipboard, snippets",
+      "Granola": "notes from every meeting",
+      "Slack": "talking to the team"
+    },
+    "appsSearch": "Search my apps…",
+    "appsEmpty": "Not on this Mac.",
+    "appsMove": "move",
+    "appsFilter": "type to filter",
+    "appsCount": "{count} apps on my Mac",
+    "appGroups": {
+      "code": "code",
+      "ai": "ai",
+      "work": "work",
+      "everyday": "everyday"
     },
     "contributions": "contributions",
     "activity": "public activity · last 12 months",
