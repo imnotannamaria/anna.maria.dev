@@ -4,7 +4,7 @@ import { MagnifyingGlassIcon } from "@phosphor-icons/react"
 import { Command } from "cmdk"
 import { motion, useInView, useReducedMotion } from "motion/react"
 import { useTranslations } from "next-intl"
-import { useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { Kbd } from "@/app/components/entrepta/kbd"
 import type { AppName } from "./app-list"
 import "./app-box.css"
@@ -35,6 +35,19 @@ export function AppBox({ apps }: { apps: AppRow[] }) {
   const [picked, setPicked] = useState(apps.find((app) => app.name === "Cursor")?.name ?? "")
   const byName = new Map(apps.map((app) => [app.name, app]))
   let index = 0
+
+  // cmdk scrolls the picked row into view when it mounts (`scrollIntoView`, block "nearest"),
+  // and that scrolls the page too: /professional opened halfway down, on the contributions,
+  // because the box sits at the bottom of the bento. Until the box has been seen, its rows do
+  // not scroll anything; from then on the arrow keys keep the picked row in view, as they should.
+  useLayoutEffect(() => {
+    if (shown) return
+    const rows = [
+      ...(root.current?.querySelectorAll<HTMLElement>("[cmdk-item], [cmdk-group-heading]") ?? []),
+    ]
+    rows.forEach((row) => (row.scrollIntoView = () => {}))
+    return () => rows.forEach((row) => Reflect.deleteProperty(row, "scrollIntoView"))
+  }, [shown])
 
   return (
     <div ref={root} className="st-ab" data-shown={shown || undefined}>
