@@ -1,6 +1,6 @@
 "use client"
 
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import type { ReactNode } from "react"
 import { CAREER_START_YEAR } from "@/lib/experience"
 import { Disc, Ring, Seal, type SealHover, type SealShine } from "./seal"
@@ -23,7 +23,6 @@ export const SEAL_IDS = [
   "bugs",
   "top",
   "notAi",
-  "lang",
   "since",
   "quiet",
   "cherry",
@@ -35,7 +34,6 @@ type Art = { hover: SealHover; oval?: boolean; text: string; art: ReactNode }
 
 function useSeal(id: SealId, value?: string): Art {
   const t = useTranslations("seals")
-  const pt = useLocale() === "pt"
   switch (id) {
     case "forkable":
       return {
@@ -254,23 +252,6 @@ function useSeal(id: SealId, value?: string): Art {
               strokeWidth="7"
               strokeLinecap="round"
             />
-          </>
-        ),
-      }
-    case "lang":
-      return {
-        hover: "swap",
-        text: t("lang"),
-        art: (
-          <>
-            <Disc face="brand" inner="line" />
-            <Ring text={t("lang")} />
-            <text className="b ink serif" x="80" y="94" textAnchor="middle" fontSize="38">
-              {pt ? "PT" : "EN"}
-            </text>
-            <text className="a ink serif" x="80" y="94" textAnchor="middle" fontSize="38">
-              {pt ? "EN" : "PT"}
-            </text>
           </>
         ),
       }
