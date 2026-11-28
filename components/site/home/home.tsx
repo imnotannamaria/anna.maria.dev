@@ -194,9 +194,20 @@ export function Home() {
                 to={page.id}
                 className={cn("st-hm-door focus-ring", page.id === "projects" && "st-folder-host")}
               >
+                {/* the faixa: the doors are a tracklist, numbered in page order, and on hover the
+                    number becomes an equalizer that plays. The number is not part of the name. */}
                 <span className="st-hm-label text-mono-sm font-mono">
-                  <span className="text-[var(--fg-brand)]">{ICON[page.id]}</span>
-                  {pages(`${page.id}.label`)}
+                  <span className="st-hm-track" aria-hidden>
+                    <span className="st-hm-number">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="st-hm-eq">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </span>
+                  {ICON[page.id]}
+                  <span className="st-hm-title">{pages(`${page.id}.label`)}</span>
                 </span>
                 <span className="st-hm-mini" aria-hidden>
                   {thumb[page.id as Exclude<PageId, "home">]}
