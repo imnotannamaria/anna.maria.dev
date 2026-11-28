@@ -115,7 +115,7 @@ export function Playlist() {
 
   // the playing CD stays in view inside the rack's own scroller
   useEffect(() => {
-    const scroller = rack.current
+    const scroller = rack.current?.querySelector<HTMLElement>(".st-rack")
     const slot = scroller?.querySelector<HTMLElement>(`[data-i="${currentIndex}"]`)
     if (!scroller || !slot) return
     scroller.scrollTo({

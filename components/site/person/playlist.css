@@ -185,24 +185,29 @@
 
 /* ── the rack ─────────────────────────────────────────────────────────────── */
 
-/* the rack scrolls inside the card, its edges fading, so the card keeps the bento's height */
+/* The rack scrolls inside the card, its edges fading. It lies over its well, out of the flow,
+   so it adds no height of its own: the row of the bento is as tall as its other cards make it,
+   and the rack takes what is left. */
 .st-rack-scroll {
+  position: relative;
   flex: 1;
-  min-height: 180px;
-  max-height: 420px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  min-height: 200px;
   mask: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 18px), transparent);
-  scrollbar-width: thin;
 }
 .st-rack {
+  position: absolute;
+  inset: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
   gap: 16px 6px;
   margin: 0;
   /* room above the first row for a disc that rises out of its case */
   padding: 28px 6px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   list-style: none;
+  scrollbar-width: thin;
 }
 /* each case on a ledge of the rack */
 .st-rack-slot {
