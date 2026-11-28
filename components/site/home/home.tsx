@@ -29,7 +29,14 @@ import { Polaroid } from "@/components/site/polaroid"
 import { Tape } from "@/components/site/tape"
 import { Door } from "./door"
 import "./home.css"
-import { SealSpot } from "@/components/site/seal/seals"
+import { SealStick, type SealId } from "@/components/site/seal/seals"
+
+/* the home's three seals, each stuck on a corner of a different door */
+const DOOR_SEAL: Partial<Record<PageId, { id: SealId; corner: "tl" | "tr" | "bl" | "br" }>> = {
+  professional: { id: "end", corner: "tr" },
+  notes: { id: "dark", corner: "bl" },
+  contact: { id: "lang", corner: "br" },
+}
 
 const ICON: Record<PageId, ReactNode> = {
   home: <HouseLineIcon aria-hidden size={13} weight="bold" />,
@@ -162,9 +169,8 @@ export function Home() {
 
   return (
     <article className="st-room st-screen">
-      <header className="relative flex flex-col gap-4">
+      <header className="flex flex-col gap-4">
         <PageHeader icon={ICON.home} label={t("label")} />
-        <SealSpot ids={["end", "lang", "dark"]} corner />
         <h2 className="st-hm-name font-serif text-[var(--fg-primary)]">{siteConfig.name}</h2>
 
         {/* the years are left as the sum, on purpose: the joke is that you do the maths */}
@@ -225,6 +231,13 @@ export function Home() {
                 </span>
               </Door>
             </Reveal>
+            {DOOR_SEAL[page.id] ? (
+              <SealStick
+                id={DOOR_SEAL[page.id]!.id}
+                corner={DOOR_SEAL[page.id]!.corner}
+                index={index}
+              />
+            ) : null}
           </li>
         ))}
       </ul>

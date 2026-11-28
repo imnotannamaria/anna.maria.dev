@@ -13,6 +13,8 @@
     color-mix(in srgb, var(--fg-brand) 6%, var(--bg-card));
 }
 .st-ft-inner {
+  /* holds the forkable seal, stuck on the band's top edge */
+  position: relative;
   container-type: inline-size;
   display: flex;
   flex-direction: column;

@@ -19,7 +19,7 @@ import { Playlist } from "./playlist"
 import { CameraRoll } from "./camera-roll"
 import { Weather } from "./weather"
 import "./person.css"
-import { SealSpot } from "@/components/site/seal/seals"
+import { SealStick } from "@/components/site/seal/seals"
 
 async function Rings() {
   const t = await getTranslations("person")
@@ -45,19 +45,21 @@ export function Person({ log }: { log: LogEntry[] | null }) {
   return (
     <article className="st-room st-person">
       <header className="st-me">
-        <Image
-          src="/images/avatar.png"
-          alt={t("avatarAlt")}
-          width={280}
-          height={280}
-          sizes="280px"
-          className="st-me-avatar"
-        />
+        <div className="st-me-photo">
+          <Image
+            src="/images/avatar.png"
+            alt={t("avatarAlt")}
+            width={280}
+            height={280}
+            sizes="280px"
+            className="st-me-avatar"
+          />
+          <SealStick id="quiet" corner="br" />
+        </div>
         <div className="flex flex-col justify-center gap-4">
           <PageLabel icon={<UserIcon aria-hidden size={13} weight="bold" />} label={t("label")} />
           {/* One sentence, on purpose: the page under it is the bio. */}
           <Lede>{t("bio")}</Lede>
-          <SealSpot ids={["quiet"]} />
         </div>
         <div className="st-rolls">
           <CameraRoll roll="anna" />

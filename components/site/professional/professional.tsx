@@ -11,7 +11,7 @@ import { History } from "./history"
 import { STACK } from "./stack-data"
 import { Stack } from "./stack"
 import "./professional.css"
-import { SealSpot } from "@/components/site/seal/seals"
+import { SealStick } from "@/components/site/seal/seals"
 
 export function Professional() {
   const t = useTranslations("professional")
@@ -41,7 +41,6 @@ export function Professional() {
               since: String(CAREER_START_YEAR),
             })}
           </Lede>
-          <SealSpot ids={["pixel", "since"]} />
         </div>
 
         <dl className="st-prof-now text-mono-sm font-mono">
@@ -60,15 +59,21 @@ export function Professional() {
         </dl>
       </header>
 
-      <Reveal index={0}>
-        <History entries={CAREER} today={today} careerYears={years} />
-      </Reveal>
+      <div className="relative">
+        <Reveal index={0}>
+          <History entries={CAREER} today={today} careerYears={years} />
+        </Reveal>
+        <SealStick id="since" corner="tr" />
+      </div>
 
-      <Reveal index={1}>
-        <Suspense fallback={<ContributionsLoading />}>
-          <Contributions />
-        </Suspense>
-      </Reveal>
+      <div className="relative">
+        <Reveal index={1}>
+          <Suspense fallback={<ContributionsLoading />}>
+            <Contributions />
+          </Suspense>
+        </Reveal>
+        <SealStick id="pixel" corner="bl" index={2} />
+      </div>
 
       <Stack groups={STACK} />
       <Apps />

@@ -12,6 +12,7 @@ import { Cat, pet } from "@/components/site/abimaela/abimaela"
 import { channelLinks, type ChannelId, type Channels } from "@/components/site/channels"
 import { Dock, type DockItem } from "@/components/site/dock"
 import { Plate } from "@/components/site/plate"
+import { SealStick } from "@/components/site/seal/seals"
 
 /** The contact form as a postcard, and the channels as a dock. */
 
@@ -227,6 +228,8 @@ export function Postcard({ channels }: { channels: Channels }) {
                     }
               }
             >
+              <SealStick id="pe" corner="tl" />
+              <SealStick id="honeypot" corner="br" index={2} />
               <p aria-hidden className="st-ct-title text-mono-xs font-mono">
                 {t("postCard")}
               </p>

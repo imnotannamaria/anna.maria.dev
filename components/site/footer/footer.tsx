@@ -22,7 +22,7 @@ import { MemoryGame } from "./memory-game"
 import { usePlaces } from "./parts"
 import { Signoff } from "./signoff"
 import "./footer.css"
-import { SealSpot } from "@/components/site/seal/seals"
+import { SealStick } from "@/components/site/seal/seals"
 
 const ICONS: Record<ChannelId, ReactNode> = {
   email: <EnvelopeSimpleIcon aria-hidden size={14} />,
@@ -45,6 +45,7 @@ export function Footer({ page }: { page: PageId }) {
   return (
     <footer className="st-footer">
       <div className="st-ft-inner">
+        <SealStick id="forkable" corner="tr" />
         <div className="st-ft-grid">
           <div className="st-ft-who">
             <div className="flex items-center gap-3">
@@ -71,7 +72,6 @@ export function Footer({ page }: { page: PageId }) {
             <p className="text-mono-sm m-0 font-mono text-[var(--fg-secondary)]">{t("sides")}</p>
             <p className="text-mono-sm m-0 font-mono text-[var(--fg-secondary)]">{t("cat")}</p>
             <p className="text-mono-sm m-0 font-mono text-[var(--fg-muted)]">{t("built")}</p>
-            <SealSpot ids={["forkable", "top"]} />
           </div>
 
           <nav aria-labelledby={pagesHeading} className="st-ft-col">
@@ -117,9 +117,12 @@ export function Footer({ page }: { page: PageId }) {
           </nav>
         </div>
 
-        <Tile label={t("label")} icon={<SignpostIcon />} note={t("note")} size="md">
-          <MemoryGame />
-        </Tile>
+        <div className="relative">
+          <Tile label={t("label")} icon={<SignpostIcon />} note={t("note")} size="md">
+            <MemoryGame />
+          </Tile>
+          <SealStick id="top" corner="tr" index={1} />
+        </div>
 
         <Signoff />
       </div>

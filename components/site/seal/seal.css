@@ -374,3 +374,46 @@
     display: flex;
   }
 }
+
+/* ── one seal stuck on a corner, half over the edge of what it is stuck on ── */
+
+.st-seal-stick {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.st-seal-stick > .st-seal {
+  --size: 84px;
+  pointer-events: auto;
+}
+@media (min-width: 1024px) {
+  .st-seal-stick > .st-seal {
+    --size: 104px;
+  }
+}
+/* it reaches past the corner a little sideways and a lot up or down: sideways, a phone's
+   edge is near, and the page clips there */
+.st-seal-stick[data-corner="tr"] {
+  top: 0;
+  right: 0;
+  rotate: 8deg;
+  translate: 15% -45%;
+}
+.st-seal-stick[data-corner="tl"] {
+  top: 0;
+  left: 0;
+  rotate: -9deg;
+  translate: -15% -45%;
+}
+.st-seal-stick[data-corner="br"] {
+  right: 0;
+  bottom: 0;
+  rotate: -6deg;
+  translate: 15% 40%;
+}
+.st-seal-stick[data-corner="bl"] {
+  bottom: 0;
+  left: 0;
+  rotate: 7deg;
+  translate: -15% 40%;
+}

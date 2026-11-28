@@ -7,7 +7,7 @@ import { Button } from "@/app/components/entrepta/button"
 import { CatAngry, CatSleeping, CatWalking } from "@/components/site/abimaela/abimaela"
 import { ScreenLink } from "@/components/site/screen-link"
 import "./screen-state.css"
-import { SealSpot } from "@/components/site/seal/seals"
+import { SealStick } from "@/components/site/seal/seals"
 
 /**
  * The screens nobody plans to see: loading, not found, an error, and a page that was removed.
@@ -67,7 +67,8 @@ export function ScreenNotFound() {
   const t = useTranslations("state")
   return (
     <State>
-      <div className="flex items-end gap-5">
+      <div className="relative flex items-end gap-5">
+        <SealStick id="notFound" corner="tr" />
         <CatAngry height={110} />
         <span aria-hidden className="st-state-slot text-display-md font-serif">
           404
@@ -77,7 +78,6 @@ export function ScreenNotFound() {
       <p className="text-body-md max-w-[44ch] text-center font-sans text-[var(--fg-secondary)]">
         {t("notFoundBody")}
       </p>
-      <SealSpot ids={["notFound"]} />
       <Home />
     </State>
   )
@@ -98,12 +98,14 @@ export function ScreenError({
 
   return (
     <State role="alert">
-      <CatAngry height={120} />
+      <div className="relative">
+        <CatAngry height={120} />
+        <SealStick id="notYou" corner="tr" />
+      </div>
       <h1 className="text-heading-lg font-serif text-[var(--fg-primary)]">{t("errorTitle")}</h1>
       <p className="text-body-md max-w-[44ch] text-center font-sans text-[var(--fg-secondary)]">
         {t("errorBody")}
       </p>
-      <SealSpot ids={["notYou"]} />
       <Button onClick={reset}>
         <ArrowCounterClockwiseIcon aria-hidden size={14} weight="bold" />
         {t("retry")}

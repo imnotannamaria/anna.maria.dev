@@ -425,6 +425,27 @@ export function SealSpot({
   )
 }
 
+/**
+ * One seal stuck on a corner of the element around it, half over its edge, the way a sticker is
+ * stuck on a laptop: never two side by side. The element around it is positioned and does not
+ * clip.
+ */
+export function SealStick({
+  id,
+  corner,
+  index,
+}: {
+  id: SealId
+  corner: "tl" | "tr" | "bl" | "br"
+  index?: number
+}) {
+  return (
+    <span className="st-seal-stick" data-corner={corner}>
+      <SiteSeal id={id} index={index} />
+    </span>
+  )
+}
+
 export function SiteSeal({
   id,
   shine,

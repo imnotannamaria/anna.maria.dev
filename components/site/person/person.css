@@ -114,3 +114,8 @@
 .st-area > * {
   flex: 1;
 }
+/* the avatar with the quiet person seal stuck on its corner */
+.st-me-photo {
+  position: relative;
+  max-width: 280px;
+}

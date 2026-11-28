@@ -468,3 +468,7 @@
 .st-hm-hints > li {
   border-radius: 16px;
 }
+/* a door can carry a seal on one of its corners: the cell holds it, since the door clips */
+.st-hm-doors > li {
+  position: relative;
+}
