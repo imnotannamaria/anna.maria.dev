@@ -167,9 +167,15 @@ export function Home() {
 
   return (
     <article className="st-room st-screen">
-      <header className="flex flex-col gap-4">
+      <header className="relative flex flex-col gap-4">
         <PageHeader icon={ICON.home} label={t("label")} />
-        <h2 className="st-hm-name font-serif text-[var(--fg-primary)]">{siteConfig.name}</h2>
+        <SealSpot ids={["sides"]} corner />
+        <div className="flex flex-col gap-2">
+          <h2 className="st-hm-name font-serif text-[var(--fg-primary)]">{siteConfig.name}</h2>
+          <p className="st-hm-role text-heading-lg m-0 font-serif text-[var(--fg-secondary)]">
+            {t("role")}
+          </p>
+        </div>
 
         {/* the years are left as the sum, on purpose: the joke is that you do the maths */}
         {/* the sum of the years, and beside it the seal that says what it was built in */}

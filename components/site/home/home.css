@@ -3,6 +3,10 @@
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
+/* what she does, under her name: the serif's italic, a step under the name's weight */
+.st-hm-role {
+  font-style: italic;
+}
 .st-hm-doors {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
