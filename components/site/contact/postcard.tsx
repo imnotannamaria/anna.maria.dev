@@ -228,8 +228,7 @@ export function Postcard({ channels }: { channels: Channels }) {
                     }
               }
             >
-              <SealStick id="pe" corner="tl" />
-              <SealStick id="honeypot" corner="br" index={2} />
+              <SealStick id="pe" corner="bl" />
               <p aria-hidden className="st-ct-title text-mono-xs font-mono">
                 {t("postCard")}
               </p>

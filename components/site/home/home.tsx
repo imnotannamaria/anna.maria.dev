@@ -29,12 +29,10 @@ import { Polaroid } from "@/components/site/polaroid"
 import { Tape } from "@/components/site/tape"
 import { Door } from "./door"
 import "./home.css"
-import { SealStick, type SealId } from "@/components/site/seal/seals"
+import { SealSpot, SealStick, type SealId } from "@/components/site/seal/seals"
 
-/* the home's three seals, each stuck on a corner of a different door */
+/* a seal stuck on a corner of a door */
 const DOOR_SEAL: Partial<Record<PageId, { id: SealId; corner: "tl" | "tr" | "bl" | "br" }>> = {
-  professional: { id: "end", corner: "tr" },
-  notes: { id: "dark", corner: "bl" },
   contact: { id: "lang", corner: "br" },
 }
 
@@ -174,15 +172,19 @@ export function Home() {
         <h2 className="st-hm-name font-serif text-[var(--fg-primary)]">{siteConfig.name}</h2>
 
         {/* the years are left as the sum, on purpose: the joke is that you do the maths */}
-        <Lede className="st-lede-wide">
-          {t.rich("lede", {
-            b: strong,
-            // the chain of arrows stays on one line: broken in the middle it stops reading as a path
-            flow: (words) => <span className="st-lede-flow">{words}</span>,
-            now: String(now.getFullYear()),
-            since: String(CAREER_START_YEAR),
-          })}
-        </Lede>
+        {/* the sum of the years, and beside it the seal that says what it was built in */}
+        <div className="st-seal-beside">
+          <Lede className="st-lede-wide">
+            {t.rich("lede", {
+              b: strong,
+              // the chain of arrows stays on one line: broken in the middle it stops reading as a path
+              flow: (words) => <span className="st-lede-flow">{words}</span>,
+              now: String(now.getFullYear()),
+              since: String(CAREER_START_YEAR),
+            })}
+          </Lede>
+          <SealSpot ids={["dark"]} />
+        </div>
 
         <ul className="st-hm-hints">
           <Hint as="li" icon={<CursorClickIcon aria-hidden size={13} />}>

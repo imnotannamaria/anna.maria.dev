@@ -128,8 +128,7 @@ export default function ClaimForm({
       >
         {problem ?? (
           <>
-            <RequiredMark />
-            {t("help", { max: NAME_MAX })}
+            <RequiredMark /> {t("help", { max: NAME_MAX })}
           </>
         )}
       </p>

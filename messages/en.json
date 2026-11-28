@@ -904,8 +904,6 @@
     "shipped": "shipped",
     "pixel": "pixel perfect-ish",
     "dark": "dark first · light too",
-    "end": "built end to end",
-    "endCenter": "UI → AI",
     "sides": "front · back · ai",
     "cat": "the other cat is in the corner",
     "notFound": "404 · she pushed this page off the table",
@@ -916,7 +914,6 @@
     "notAi": "not made with AI in 30 minutes",
     "lang": "English · Português",
     "since": "since {year}",
-    "honeypot": "no bots · there is a honeypot",
     "quiet": "quiet person · expressive work",
     "cherry": "Cherry Colby"
   }

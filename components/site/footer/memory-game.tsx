@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  SignpostIcon,
   ArrowUpRightIcon,
   CardsIcon,
   FireIcon,
@@ -14,6 +15,8 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } f
 import { Cat, CatHappy } from "@/components/site/abimaela/abimaela"
 import { Burst } from "@/components/site/click-burst"
 import { Hint } from "@/components/site/hint"
+import { SealStick } from "@/components/site/seal/seals"
+import { Tile } from "@/components/site/tile"
 import type { PageId } from "@/components/site/pages"
 import { ScreenLink } from "@/components/site/screen-link"
 import { playSoundEffect } from "@/components/ui/sound-feedback"
@@ -49,7 +52,7 @@ type Face = PageId | "cat"
 const ClaimForm = dynamic(() => import("./claim-form"))
 const PEEK_MS = 1300
 
-export function MemoryGame() {
+export function MemoryGame({ label, note }: { label: string; note: string }) {
   const t = useTranslations("footer.game")
   const places = usePlaces()
   const faces: Face[] = [...places.map((place) => place.id), "cat"]
@@ -196,159 +199,169 @@ export function MemoryGame() {
         ? t("officialRank", { time: formatMs(result.ms), rank: result.rank })
         : t("official", { time: formatMs(result.ms) })
 
+  // the seal shows the time to beat: the board's first row, once the board is read
+  const record = board.rows?.[0] ? formatMs(board.rows[0].ms) : undefined
+
   return (
-    <div ref={root} className="st-ft-game">
-      {/* what this is, before anyone has to guess: a game, and a board for the fastest */}
-      <ul className="st-ft-hints">
-        <Hint as="li" icon={<CardsIcon aria-hidden size={13} />}>
-          <span>
-            {t.rich("introGame", {
-              b: (words) => <strong className="font-medium">{words}</strong>,
-            })}
-          </span>
-        </Hint>
-        <Hint as="li" icon={<TrophyIcon aria-hidden size={13} />}>
-          <span>
-            {t.rich("introBoard", {
-              b: (words) => <strong className="font-medium">{words}</strong>,
-            })}
-          </span>
-        </Hint>
-      </ul>
-      <div className="st-ft-layout">
-        <div className="st-ft-game">
-          <div className="relative">
-            <div
-              key={round}
-              ref={grid}
-              role="group"
-              aria-label={t("label")}
-              className="st-mg"
-              data-won={done || undefined}
-              data-peek={peeking || undefined}
-              onKeyDown={walk}
-            >
-              {deck.map((face, index) => {
-                const place = places.find((item) => item.id === face)
-                const isFound = found.includes(face)
-                const up = peeking || open.includes(index) || isFound
-                const props = {
-                  className: "st-mg-card focus-ring",
-                  "data-index": index,
-                  "data-up": up || undefined,
-                  "data-found": isFound || undefined,
-                  "data-just": just === face || undefined,
-                  "data-wrong": wrong.includes(index) || undefined,
+    <div className="relative">
+      <Tile label={label} icon={<SignpostIcon />} note={note} size="md">
+        <div ref={root} className="st-ft-game">
+          {/* what this is, before anyone has to guess: a game, and a board for the fastest */}
+          <ul className="st-ft-hints">
+            <Hint as="li" icon={<CardsIcon aria-hidden size={13} />}>
+              <span>
+                {t.rich("introGame", {
+                  b: (words) => <strong className="font-medium">{words}</strong>,
+                })}
+              </span>
+            </Hint>
+            <Hint as="li" icon={<TrophyIcon aria-hidden size={13} />}>
+              <span>
+                {t.rich("introBoard", {
+                  b: (words) => <strong className="font-medium">{words}</strong>,
+                })}
+              </span>
+            </Hint>
+          </ul>
+          <div className="st-ft-layout">
+            <div className="st-ft-game">
+              <div className="relative">
+                <div
+                  key={round}
+                  ref={grid}
+                  role="group"
+                  aria-label={t("label")}
+                  className="st-mg"
+                  data-won={done || undefined}
+                  data-peek={peeking || undefined}
+                  onKeyDown={walk}
+                >
+                  {deck.map((face, index) => {
+                    const place = places.find((item) => item.id === face)
+                    const isFound = found.includes(face)
+                    const up = peeking || open.includes(index) || isFound
+                    const props = {
+                      className: "st-mg-card focus-ring",
+                      "data-index": index,
+                      "data-up": up || undefined,
+                      "data-found": isFound || undefined,
+                      "data-just": just === face || undefined,
+                      "data-wrong": wrong.includes(index) || undefined,
+                    }
+                    const inner = (
+                      <span className="st-mg-inner" aria-hidden>
+                        <span className="st-mg-back">
+                          <PawPrintIcon size={22} weight="duotone" />
+                        </span>
+                        <span className="st-mg-face">
+                          {place ? (
+                            <>
+                              <place.Icon size={24} weight={isFound ? "fill" : "duotone"} />
+                              <span className="text-mono-xs w-full truncate px-1 text-center font-mono">
+                                {place.short}
+                              </span>
+                              {isFound ? (
+                                <ArrowUpRightIcon className="st-mg-go" size={12} weight="bold" />
+                              ) : null}
+                            </>
+                          ) : just === "cat" ? (
+                            <CatHappy height={46} />
+                          ) : (
+                            <Cat height={46} />
+                          )}
+                        </span>
+                      </span>
+                    )
+                    // The slot holds the entrance and stays put. The card in it is a button until its
+                    // pair is found and a link after, which React mounts as a new element: with the
+                    // entrance on the card itself, every pair found dealt that card in again.
+                    return (
+                      <span
+                        key={index}
+                        className="st-mg-slot"
+                        style={{ "--i": index } as CSSProperties}
+                      >
+                        {/* the end of the round: the click's burst, from every card in a wave */}
+                        {done ? <Burst scale={1.8} delay={index * 45} /> : null}
+                        {isFound && place ? (
+                          <ScreenLink
+                            to={place.id}
+                            data-sound="click"
+                            aria-label={t("goTo", { page: place.label })}
+                            {...props}
+                          >
+                            {inner}
+                          </ScreenLink>
+                        ) : (
+                          <button
+                            type="button"
+                            aria-label={
+                              up ? (place?.label ?? t("cat")) : t("card", { n: index + 1 })
+                            }
+                            onClick={() => flip(index)}
+                            {...props}
+                          >
+                            {inner}
+                          </button>
+                        )}
+                      </span>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <GameBar
+                seconds={seconds}
+                chips={
+                  <>
+                    <Chip icon={<CardsIcon aria-hidden size={14} />} label={t("moves")}>
+                      {String(moves).padStart(3, "0")}
+                    </Chip>
+                    {streak >= 2 ? (
+                      <Chip
+                        tone="brand"
+                        label={t("streak")}
+                        icon={<FireIcon aria-hidden size={14} weight="fill" />}
+                      >
+                        x{streak}
+                      </Chip>
+                    ) : null}
+                  </>
                 }
-                const inner = (
-                  <span className="st-mg-inner" aria-hidden>
-                    <span className="st-mg-back">
-                      <PawPrintIcon size={22} weight="duotone" />
-                    </span>
-                    <span className="st-mg-face">
-                      {place ? (
-                        <>
-                          <place.Icon size={24} weight={isFound ? "fill" : "duotone"} />
-                          <span className="text-mono-xs w-full truncate px-1 text-center font-mono">
-                            {place.short}
-                          </span>
-                          {isFound ? (
-                            <ArrowUpRightIcon className="st-mg-go" size={12} weight="bold" />
-                          ) : null}
-                        </>
-                      ) : just === "cat" ? (
-                        <CatHappy height={46} />
-                      ) : (
-                        <Cat height={46} />
-                      )}
-                    </span>
-                  </span>
-                )
-                // The slot holds the entrance and stays put. The card in it is a button until its
-                // pair is found and a link after, which React mounts as a new element: with the
-                // entrance on the card itself, every pair found dealt that card in again.
-                return (
-                  <span
-                    key={index}
-                    className="st-mg-slot"
-                    style={{ "--i": index } as CSSProperties}
-                  >
-                    {/* the end of the round: the click's burst, from every card in a wave */}
-                    {done ? <Burst scale={1.8} delay={index * 45} /> : null}
-                    {isFound && place ? (
-                      <ScreenLink
-                        to={place.id}
-                        data-sound="click"
-                        aria-label={t("goTo", { page: place.label })}
-                        {...props}
-                      >
-                        {inner}
-                      </ScreenLink>
-                    ) : (
-                      <button
-                        type="button"
-                        aria-label={up ? (place?.label ?? t("cat")) : t("card", { n: index + 1 })}
-                        onClick={() => flip(index)}
-                        {...props}
-                      >
-                        {inner}
-                      </button>
-                    )}
-                  </span>
-                )
-              })}
+              >
+                <BarButton label={t("shuffle")} onClick={again}>
+                  <ShuffleIcon aria-hidden size={18} weight="bold" />
+                </BarButton>
+              </GameBar>
+
+              <Prize place={!done && just && just !== "cat" ? lastPlace : null}>
+                {done
+                  ? `${t("done", { pairs: faces.length, time: formatClock(seconds), moves })} ${official}`
+                  : peeking
+                    ? t("peeking")
+                    : just === "cat"
+                      ? t("foundCat")
+                      : just && lastPlace
+                        ? t("found", { page: lastPlace.label })
+                        : t("hint")}
+              </Prize>
+              {claimId && result?.qualifies ? (
+                <ClaimForm
+                  key={claimId}
+                  id={claimId}
+                  result={result}
+                  onClaimed={(mine) => {
+                    board.claimed(mine)
+                    void board.load()
+                  }}
+                />
+              ) : null}
             </div>
+            <Board rows={board.rows} mine={board.mine} />
           </div>
-
-          <GameBar
-            seconds={seconds}
-            chips={
-              <>
-                <Chip icon={<CardsIcon aria-hidden size={14} />} label={t("moves")}>
-                  {String(moves).padStart(3, "0")}
-                </Chip>
-                {streak >= 2 ? (
-                  <Chip
-                    tone="brand"
-                    label={t("streak")}
-                    icon={<FireIcon aria-hidden size={14} weight="fill" />}
-                  >
-                    x{streak}
-                  </Chip>
-                ) : null}
-              </>
-            }
-          >
-            <BarButton label={t("shuffle")} onClick={again}>
-              <ShuffleIcon aria-hidden size={18} weight="bold" />
-            </BarButton>
-          </GameBar>
-
-          <Prize place={!done && just && just !== "cat" ? lastPlace : null}>
-            {done
-              ? `${t("done", { pairs: faces.length, time: formatClock(seconds), moves })} ${official}`
-              : peeking
-                ? t("peeking")
-                : just === "cat"
-                  ? t("foundCat")
-                  : just && lastPlace
-                    ? t("found", { page: lastPlace.label })
-                    : t("hint")}
-          </Prize>
-          {claimId && result?.qualifies ? (
-            <ClaimForm
-              key={claimId}
-              id={claimId}
-              result={result}
-              onClaimed={(mine) => {
-                board.claimed(mine)
-                void board.load()
-              }}
-            />
-          ) : null}
         </div>
-        <Board rows={board.rows} mine={board.mine} />
-      </div>
+      </Tile>
+      <SealStick id="top" corner="br" index={1} value={record} />
     </div>
   )
 }

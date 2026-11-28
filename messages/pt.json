@@ -904,8 +904,6 @@
     "shipped": "entregue",
     "pixel": "pixel perfeito, quase",
     "dark": "escuro primeiro · claro também",
-    "end": "feito de ponta a ponta",
-    "endCenter": "UI → IA",
     "sides": "front · back · ia",
     "cat": "a outra gata tá no canto",
     "notFound": "404 · ela derrubou essa página da mesa",
@@ -916,7 +914,6 @@
     "notAi": "não foi feito com IA em 30 minutos",
     "lang": "Português · English",
     "since": "desde {year}",
-    "honeypot": "sem bots · tem um honeypot aqui",
     "quiet": "pessoa quieta · trabalho expressivo",
     "cherry": "Cherry Colby"
   }

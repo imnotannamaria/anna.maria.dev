@@ -11,7 +11,7 @@ import { History } from "./history"
 import { STACK } from "./stack-data"
 import { Stack } from "./stack"
 import "./professional.css"
-import { SealStick } from "@/components/site/seal/seals"
+import { SealSpot, SealStick } from "@/components/site/seal/seals"
 
 export function Professional() {
   const t = useTranslations("professional")
@@ -31,16 +31,21 @@ export function Professional() {
             label={t("label")}
           />
 
-          <Lede className="st-lede-wide">
-            {t.rich("lede", {
-              b: (words) => <span className="st-lede-keep text-[var(--fg-primary)]">{words}</span>,
-              // the chain of arrows stays on one line: broken in the middle it stops reading as a path
-              flow: (words) => <span className="st-lede-flow">{words}</span>,
-              // the years are left as the sum, on purpose: the joke is that you do the maths
-              now: String(now.getFullYear()),
-              since: String(CAREER_START_YEAR),
-            })}
-          </Lede>
+          <div className="st-seal-beside">
+            <Lede className="st-lede-wide">
+              {t.rich("lede", {
+                b: (words) => (
+                  <span className="st-lede-keep text-[var(--fg-primary)]">{words}</span>
+                ),
+                // the chain of arrows stays on one line: broken in the middle it stops reading as a path
+                flow: (words) => <span className="st-lede-flow">{words}</span>,
+                // the years are left as the sum, on purpose: the joke is that you do the maths
+                now: String(now.getFullYear()),
+                since: String(CAREER_START_YEAR),
+              })}
+            </Lede>
+            <SealSpot ids={["since"]} />
+          </div>
         </div>
 
         <dl className="st-prof-now text-mono-sm font-mono">
@@ -59,23 +64,20 @@ export function Professional() {
         </dl>
       </header>
 
-      <div className="relative">
-        <Reveal index={0}>
-          <History entries={CAREER} today={today} careerYears={years} />
-        </Reveal>
-        <SealStick id="since" corner="tr" />
-      </div>
+      <Reveal index={0}>
+        <History entries={CAREER} today={today} careerYears={years} />
+      </Reveal>
+
+      <Reveal index={1}>
+        <Suspense fallback={<ContributionsLoading />}>
+          <Contributions />
+        </Suspense>
+      </Reveal>
 
       <div className="relative">
-        <Reveal index={1}>
-          <Suspense fallback={<ContributionsLoading />}>
-            <Contributions />
-          </Suspense>
-        </Reveal>
-        <SealStick id="pixel" corner="bl" index={2} />
+        <Stack groups={STACK} />
+        <SealStick id="pixel" corner="br" index={2} />
       </div>
-
-      <Stack groups={STACK} />
       <Apps />
     </article>
   )

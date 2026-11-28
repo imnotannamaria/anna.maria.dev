@@ -4,7 +4,6 @@ import {
   EnvelopeSimpleIcon,
   GithubLogoIcon,
   LinkedinLogoIcon,
-  SignpostIcon,
   XLogoIcon,
 } from "@phosphor-icons/react"
 import Image from "next/image"
@@ -15,7 +14,6 @@ import icon from "@/app/icon.png"
 import { SITE_CHANNELS, channelLinks, type ChannelId } from "@/components/site/channels"
 import type { PageId } from "@/components/site/pages"
 import { ScreenLink } from "@/components/site/screen-link"
-import { Tile } from "@/components/site/tile"
 import { calcYearsOfExp } from "@/lib/experience"
 import { siteConfig } from "@/lib/site-config"
 import { MemoryGame } from "./memory-game"
@@ -45,7 +43,7 @@ export function Footer({ page }: { page: PageId }) {
   return (
     <footer className="st-footer">
       <div className="st-ft-inner">
-        <SealStick id="forkable" corner="tr" />
+        <SealStick id="forkable" corner="tl" />
         <div className="st-ft-grid">
           <div className="st-ft-who">
             <div className="flex items-center gap-3">
@@ -117,12 +115,7 @@ export function Footer({ page }: { page: PageId }) {
           </nav>
         </div>
 
-        <div className="relative">
-          <Tile label={t("label")} icon={<SignpostIcon />} note={t("note")} size="md">
-            <MemoryGame />
-          </Tile>
-          <SealStick id="top" corner="tr" index={1} />
-        </div>
+        <MemoryGame label={t("label")} note={t("note")} />
 
         <Signoff />
       </div>

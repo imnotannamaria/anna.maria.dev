@@ -16,7 +16,6 @@ export const SEAL_IDS = [
   "shipped",
   "pixel",
   "dark",
-  "end",
   "sides",
   "cat",
   "notFound",
@@ -26,7 +25,6 @@ export const SEAL_IDS = [
   "notAi",
   "lang",
   "since",
-  "honeypot",
   "quiet",
   "cherry",
 ] as const
@@ -34,7 +32,7 @@ export type SealId = (typeof SEAL_IDS)[number]
 
 type Art = { hover: SealHover; oval?: boolean; text: string; art: ReactNode }
 
-function useSeal(id: SealId): Art {
+function useSeal(id: SealId, value?: string): Art {
   const t = useTranslations("seals")
   const pt = useLocale() === "pt"
   switch (id) {
@@ -141,31 +139,6 @@ function useSeal(id: SealId): Art {
           </>
         ),
       }
-    case "end":
-      return {
-        hover: "ring",
-        text: t("end"),
-        art: (
-          <>
-            <Disc face="light" inner="line" />
-            <Ring text={t("end")} />
-            <text x="80" y="86" textAnchor="middle" fontSize="15" className="ink mono">
-              {t("endCenter")
-                .split("→")
-                .flatMap((part, index) =>
-                  index === 0
-                    ? [part]
-                    : [
-                        <tspan key="arrow" className="accent">
-                          →
-                        </tspan>,
-                        part,
-                      ],
-                )}
-            </text>
-          </>
-        ),
-      }
     case "sides":
       return {
         hover: "slide",
@@ -255,7 +228,7 @@ function useSeal(id: SealId): Art {
             <Disc face="light" inner="line" />
             <Ring text={t("top")} />
             <text className="b ink mono" x="80" y="87" textAnchor="middle" fontSize="19">
-              00:00
+              {value ?? "--:--"}
             </text>
             <text className="a accent mono" x="80" y="87" textAnchor="middle" fontSize="19">
               {t("topHover")}
@@ -333,22 +306,6 @@ function useSeal(id: SealId): Art {
         ),
       }
     }
-    case "honeypot":
-      return {
-        hover: "pulse",
-        text: t("honeypot"),
-        art: (
-          <>
-            <Disc face="light" inner="line" />
-            <Ring text={t("honeypot")} />
-            <path
-              className="a accent st-seal-outline"
-              d="M80 56 L101 68 V92 L80 104 L59 92 V68Z"
-              strokeWidth="3"
-            />
-          </>
-        ),
-      }
     case "quiet":
       return {
         hover: "ring",
@@ -434,14 +391,16 @@ export function SealStick({
   id,
   corner,
   index,
+  value,
 }: {
   id: SealId
   corner: "tl" | "tr" | "bl" | "br"
   index?: number
+  value?: string
 }) {
   return (
     <span className="st-seal-stick" data-corner={corner}>
-      <SiteSeal id={id} index={index} />
+      <SiteSeal id={id} index={index} value={value} />
     </span>
   )
 }
@@ -452,9 +411,12 @@ export function SiteSeal({
   index,
   size,
   still = false,
+  value,
   className,
 }: {
   id: SealId
+  /** what the seal shows that only the page knows: the top 10's record */
+  value?: string
   shine?: SealShine
   index?: number
   size?: number
@@ -463,7 +425,7 @@ export function SiteSeal({
   className?: string
 }) {
   const t = useTranslations("seals")
-  const seal = useSeal(id)
+  const seal = useSeal(id, value)
   return (
     <Seal
       label={t("aria", { text: seal.text })}
