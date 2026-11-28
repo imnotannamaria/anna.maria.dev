@@ -5,6 +5,7 @@ import { adminWall } from "./routes/admin-wall"
 import { ai } from "./routes/ai"
 import { bug } from "./routes/bug"
 import { memory } from "./routes/memory"
+import { notes } from "./routes/notes"
 import { poster } from "./routes/poster"
 import { site } from "./routes/site"
 import { wall } from "./routes/wall"
@@ -30,6 +31,7 @@ app.route("/admin/memory", adminMemory)
 app.route("/invite", wallInvite)
 app.route("/wall", wall)
 app.route("/memory", memory)
+app.route("/notes", notes)
 
 app.onError((err, c) => {
   console.error("[api]", err)

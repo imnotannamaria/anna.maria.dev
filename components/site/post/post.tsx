@@ -5,7 +5,8 @@ import { tileClass } from "@/components/site/tile"
 import { Badge } from "@/app/components/entrepta/badge"
 import { MDXContent } from "@/components/blog/mdx-content"
 import { getPostReadingStats, getPostToc, getPublishedPosts } from "@/lib/velite"
-import { Tape } from "@/components/site/tape"
+import { NoteCounter } from "./note-counter"
+import { NoteOutline } from "./note-outline"
 import { ScreenLink } from "@/components/site/screen-link"
 import { PageHeader } from "@/components/site/page-header"
 import "./post.css"
@@ -39,20 +40,10 @@ export function Post({ slug }: { slug: string }) {
       </ul>
     </header>
   )
-  const list = (
-    <ol className="st-ps-toc text-mono-sm font-mono">
-      {toc.map((item) => (
-        <li key={item.id}>
-          <a href={`#${item.id}`} className="focus-ring">
-            {item.label}
-          </a>
-        </li>
-      ))}
-    </ol>
-  )
   const body = (
     <div className="st-ps-body">
       <MDXContent code={post.body} />
+      <NoteCounter slug={post.slug} />
     </div>
   )
 
@@ -77,14 +68,11 @@ export function Post({ slug }: { slug: string }) {
           {head}
           {body}
         </div>
-        <aside className="st-ps-slip">
-          <Tape />
-          <div className={tileClass({ size: "sm" }, "gap-3")}>
-            <h3 className="text-mono-xs font-mono tracking-widest text-[var(--fg-muted)] uppercase">
-              {t("inThisNote")}
-            </h3>
-            {list}
-          </div>
+        <aside className="st-ps-aside">
+          <NoteOutline
+            label={t("inThisNote")}
+            items={toc.map((item) => ({ id: item.id, label: item.label }))}
+          />
         </aside>
       </div>
     </article>

@@ -267,7 +267,8 @@
     "howItStarts": "how it starts",
     "read": "read",
     "aNote": "a note",
-    "inThisNote": "in this note"
+    "inThisNote": "in this note",
+    "reader": "You're the <b>{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}</b> person to read this note"
   },
   "projects": {
     "label": "projects",

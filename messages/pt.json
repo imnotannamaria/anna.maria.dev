@@ -267,7 +267,8 @@
     "howItStarts": "como começa",
     "read": "ler",
     "aNote": "uma nota",
-    "inThisNote": "nessa nota"
+    "inThisNote": "nessa nota",
+    "reader": "Você é a <b>{n, number}ª</b> pessoa a ler esta nota"
   },
   "projects": {
     "label": "projetos",
