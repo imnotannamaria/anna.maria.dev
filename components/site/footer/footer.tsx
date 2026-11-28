@@ -120,8 +120,8 @@ export function Footer({ page }: { page: PageId }) {
 
         <MemoryGame label={t("label")} note={t("note")} />
 
-        {/* the last line: on the left what the site has been up to, a month of contributions
-            and its own last commit, and the license on the right */}
+        {/* the last line: what the site has been up to, a month of contributions and its own
+            last commit, and the license under it */}
         <div ref={end} className="st-ft-end">
           <div className="st-ft-activity">
             <Strip data={activity} />
