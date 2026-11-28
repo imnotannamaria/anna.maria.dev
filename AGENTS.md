@@ -239,7 +239,8 @@ the cat in the corner. Below 768px the sidebar gives way to entrepta's `MobileNa
   and shown once Anna approves the name in `/admin/memory`. Under it all, the signature: the
   license line, "all rights ~~reserved~~ forkable", with a link to fork the site.
 - **The screens nobody plans to see** (loading, 404, error, a removed page) are
-  `components/site/frame/screen-state.tsx`: the cat doing something about it.
+  `components/site/frame/screen-state.tsx`: the cat doing something about it, except while a
+  page loads, when the loading seal bounces around like a DVD screensaver (`frame/dvd.tsx`).
 - **A click draws a small burst** where it landed (`click-burst.tsx`), and plays a click.
 
 ---
