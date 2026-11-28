@@ -3,7 +3,7 @@ import type { SiteData } from "@/components/site/frame/site-data"
 import { AiSide, BackSide } from "@/components/site/frame/sides"
 import { SiteFrame } from "@/components/site/frame/site-frame"
 import { APP_LIST } from "@/components/site/professional/app-list"
-import { CAREER } from "@/components/site/professional/career"
+import { CAREER, isCurrent } from "@/components/site/professional/career"
 import { STACK } from "@/components/site/professional/stack-data"
 import { calcYearsOfExp } from "@/lib/experience"
 import { siteConfig } from "@/lib/site-config"
@@ -24,18 +24,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const locale = useLocale()
   const career = useTranslations("career")
   const professional = useTranslations("professional")
+  const today = new Date()
   const data: SiteData = {
     years: calcYearsOfExp(),
     email: siteConfig.email,
     socials: siteConfig.socials,
     // the same career "Anna, the professional" draws
-    jobs: CAREER.map(({ id, org, from, until, current, type }) => ({
-      org,
-      role: career(`${id}.role`),
-      from: from[0],
-      until: until?.[0] ?? new Date().getFullYear(),
-      current,
-      type,
+    jobs: CAREER.map((entry) => ({
+      org: entry.org,
+      role: career(`${entry.id}.role`),
+      from: entry.from[0],
+      until: entry.until?.[0] ?? new Date().getFullYear(),
+      // a job announced for a date to come is not the current one yet
+      current: isCurrent(entry, [today.getFullYear(), today.getMonth() + 1, today.getDate()]),
+      type: entry.type,
     })),
     apps: APP_LIST.map(({ name }) => ({ name, what: professional(`app.${name}`) })),
     stack: STACK_GROUPS,

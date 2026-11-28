@@ -150,3 +150,8 @@ button.st-tl-study {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* a job that has not begun yet: an outline, dashed, until its first day */
+.st-tl-card[data-upcoming] {
+  border-style: dashed;
+  background: transparent;
+}

@@ -1,7 +1,7 @@
 "use client"
 
 import { useLocale, useTranslations } from "next-intl"
-import type { Entry, EntryId, Month } from "./career"
+import { isCurrent, startLabel, type Entry, type EntryId, type Month } from "./career"
 import "./career-column.css"
 
 const YEAR_PX = 64
@@ -28,17 +28,27 @@ export function CareerColumn({
   const career = useTranslations("career")
   const locale = useLocale()
   const first = Math.min(...entries.map((entry) => entry.from[0]))
-  // the top is the January after the last thing that ends (or now): nothing hangs empty above
+  // the top is the January after the last thing that ends, and at least a year past now, the
+  // same span as the timeline: room above now for what is still going on
   const ends = entries.map((entry) => (entry.until ? entry.until[0] : today[0]))
-  const last = Math.max(today[0], ...ends) + 1
+  const last = Math.max(today[0] + 1, ...ends) + 1
   const years = Array.from({ length: last - first + 1 }, (_, i) => last - i)
-  const now: Month = [today[0], today[1]]
-  // a month's distance from the top edge
-  const y = ([year, month]: Month) => ((last - year) * 12 - (month - 1)) * (YEAR_PX / 12)
+  const now: Month = today
+  const daysIn = (year: number, month: number) => new Date(Date.UTC(year, month, 0)).getUTCDate()
+  // the distance from the top edge, by the day where a date has one; an end includes its last day
+  // (or its last month, without a day)
+  const y = ([year, month, day]: Month, edge: "start" | "end" = "start") => {
+    const into =
+      day === undefined
+        ? edge === "start"
+          ? 0
+          : 1
+        : (edge === "start" ? day - 1 : day) / daysIn(year, month)
+    return ((last - year) * 12 - (month - 1) - into) * (YEAR_PX / 12)
+  }
   const span = (entry: Entry) => {
-    const end = entry.until ? ([entry.until[0], entry.until[1] + 1] as Month) : now
-    const top = y(end)
-    return { top, height: y(entry.from) - top }
+    const top = entry.until ? y(entry.until, "end") : y(now)
+    return { top, height: Math.max(0, y(entry.from) - top), upcoming: y(entry.from) < y(now) }
   }
   const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" })
   const label = ([year, m]: Month) =>
@@ -52,7 +62,7 @@ export function CareerColumn({
         </div>
       ))}
       {/* now: a dot on the axis, not a line across the cards */}
-      <span className="st-tl-now" style={{ top: y([today[0], today[1] + 1]) }} aria-hidden />
+      <span className="st-tl-now" style={{ top: y(now) }} aria-hidden />
       {entries
         .filter((entry) => entry.type === "study")
         .map((entry) => {
@@ -62,7 +72,7 @@ export function CareerColumn({
               key={entry.id}
               type="button"
               className="st-tl-study focus-ring"
-              data-current={entry.current || undefined}
+              data-current={isCurrent(entry, today) || undefined}
               aria-pressed={entry.id === open}
               aria-controls={`hist-${entry.id}`}
               aria-label={t("entryLabel", { org: entry.org, role: career(`${entry.id}.role`) })}
@@ -79,17 +89,18 @@ export function CareerColumn({
         .filter((entry) => entry.type === "work")
         .map((entry) => {
           const box = span(entry)
-          // a job that just began is too short for a card: a one-line pill, grown up from its
-          // start into the room above now
+          // a job that just began, or has not begun, is too short for a card: a one-line pill,
+          // grown up from its start into the room above now, its future
           const pill = box.height < PILL
-          if (pill) box.top = box.top + box.height - PILL
+          if (pill) box.top = y(entry.from) - PILL
           return (
             <button
               key={entry.id}
               type="button"
               className="st-tl-card focus-ring"
-              data-current={entry.current || undefined}
+              data-current={isCurrent(entry, today) || undefined}
               data-pill={pill || undefined}
+              data-upcoming={box.upcoming || undefined}
               aria-pressed={entry.id === open}
               aria-controls={`hist-${entry.id}`}
               onClick={() => onOpen(entry.id)}
@@ -99,7 +110,9 @@ export function CareerColumn({
               <span className="st-tl-what">
                 <span className="text-heading-md font-serif">{career(`${entry.id}.role`)}</span>
                 <span className="st-tl-dates text-mono-xs font-mono">
-                  {label(entry.from)} – {entry.until ? label(entry.until) : t("now")}
+                  {box.upcoming
+                    ? t("startsOn", { date: startLabel(entry, locale) })
+                    : `${label(entry.from)} – ${entry.until ? label(entry.until) : t("now")}`}
                 </span>
               </span>
             </button>

@@ -244,13 +244,35 @@
   border-color: var(--border-brand-strong);
   background: var(--bg-surface-brand);
 }
-/* A short bar sits above the now line, on an opaque layer, so the line does not cut its name. */
-.st-hm-bars > i[data-short] {
+/* An ongoing job's future is a dashed tail on to the end of the axis, over the bar from --solid
+   on; one that has not begun is all tail. Too short for its name, the name sits before the bar. */
+.st-hm-bars > i[data-ongoing] {
+  position: relative;
+  overflow: visible;
+}
+.st-hm-bars > i[data-ongoing]::after {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: var(--solid);
+  border: 1px dashed var(--border-brand-strong);
+  border-radius: 0 5px 5px 0;
+  background: var(--bg-canvas);
+  content: "";
+}
+.st-hm-bars > i[data-upcoming]::after {
+  left: -1px;
+  border-radius: 5px;
+}
+.st-hm-bars > i[data-ongoing] > span {
   position: relative;
   z-index: 1;
 }
-.st-hm-bars > i[data-short][data-current] {
-  background: linear-gradient(var(--bg-surface-brand), var(--bg-surface-brand)), var(--bg-canvas);
+.st-hm-bars > i[data-short] > span {
+  position: absolute;
+  right: calc(100% + 6px);
+  color: var(--fg-secondary);
 }
 .st-hm-bars > i[data-type="study"] {
   background:

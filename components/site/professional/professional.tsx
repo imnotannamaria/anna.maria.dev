@@ -5,7 +5,7 @@ import { Suspense } from "react"
 import { Reveal } from "@/app/components/entrepta/reveal"
 import { CAREER_START_YEAR, calcYearsOfExp } from "@/lib/experience"
 import { Apps } from "./apps"
-import { CAREER } from "./career"
+import { CAREER, isCurrent } from "./career"
 import { Contributions, ContributionsLoading } from "./contributions"
 import { History } from "./history"
 import { STACK } from "./stack-data"
@@ -20,7 +20,7 @@ export function Professional() {
 
   const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()] as const
   const years = calcYearsOfExp(now)
-  const ongoing = CAREER.filter((entry) => entry.current)
+  const ongoing = CAREER.filter((entry) => isCurrent(entry, today))
 
   return (
     <article className="st-room st-prof">

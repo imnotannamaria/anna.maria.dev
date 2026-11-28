@@ -110,19 +110,41 @@
     display: none;
   }
 }
-/* A short bar (a job that just began) is sized by its name instead of its months, so it holds
-   the name and nothing else. It sits above the now line, on an opaque layer, so the line does
-   not cut through the name; the period is in the entry below. */
-.st-hist-bar[data-short] {
+/* An ongoing job: what happened is the bar, its future a dashed tail on to the end of the axis,
+   drawn over the bar from --solid on. A job that has not begun yet is all tail. The name stays
+   above the tail. */
+.st-hist-bar[data-ongoing] {
+  position: relative;
+}
+.st-hist-bar[data-ongoing]::after {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: var(--solid);
+  border: 1px dashed var(--border-brand-strong);
+  border-radius: 0 8px 8px 0;
+  background: var(--bg-canvas);
+  content: "";
+}
+.st-hist-bar[data-upcoming]::after {
+  left: -1px;
+  border-radius: 8px;
+}
+.st-hist-bar[data-ongoing] > * {
   position: relative;
   z-index: 1;
-  background-image: linear-gradient(var(--bg-surface), var(--bg-surface));
 }
-.st-hist-bar[data-short][aria-pressed="true"] {
-  background: linear-gradient(var(--bg-surface-brand), var(--bg-surface-brand)), var(--bg-canvas);
+/* too short for its name: the name goes before the bar, outside it, where the row is empty */
+.st-hist-bar[data-short] {
+  overflow: visible;
 }
-.st-hist-bar[data-short] .st-hist-role,
-.st-hist-bar[data-short] .st-hist-when {
+.st-hist-bar[data-short] .st-hist-label {
+  position: absolute;
+  right: calc(100% + 8px);
+  flex: none;
+}
+.st-hist-bar[data-short] .st-hist-role {
   display: none;
 }
 .st-hist-bar[data-type="study"] {

@@ -22,7 +22,7 @@ import { Cat } from "@/components/site/abimaela/abimaela"
 import { findBrand } from "@/components/site/brand-data"
 import { PAGES, type PageId } from "@/components/site/pages"
 import { ROLLS } from "@/components/site/person/rolls"
-import { CAREER, axis } from "@/components/site/professional/career"
+import { CAREER, axis, isCurrent } from "@/components/site/professional/career"
 import { Folder } from "@/components/site/folder"
 import { Hint } from "@/components/site/hint"
 import { Lede, PageHeader } from "@/components/site/page-header"
@@ -59,7 +59,8 @@ export function Home() {
     <span className="st-lede-keep text-[var(--fg-primary)]">{words}</span>
   )
   const now = new Date()
-  const ruler = axis(CAREER, [now.getFullYear(), now.getMonth() + 1, now.getDate()])
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()] as const
+  const ruler = axis(CAREER, today)
   const locale = useLocale()
   const posts = getPublishedPosts(locale)
   const note = posts.find((post) => post.featured) ?? posts[0]
@@ -97,20 +98,24 @@ export function Home() {
         </span>
         <span className="st-hm-bars">
           {CAREER.map((entry) => {
-            const { left, width } = ruler.range(entry)
-            // A job that just began is too short for its name: it keeps its start and is sized
-            // by the name, never past the end of the axis.
-            const short = width < 10
+            const { left, width, reach, upcoming } = ruler.range(entry)
+            // from its real start: an ongoing job's future is a dashed tail, and a name too long
+            // for its bar is written before the bar, never the bar moved back to fit it
+            const short = reach < 22
             return (
               <i
                 key={entry.id}
                 data-type={entry.type}
-                data-current={(entry.current && entry.type === "work") || undefined}
+                data-current={(isCurrent(entry, today) && entry.type === "work") || undefined}
+                data-ongoing={entry.until ? undefined : ""}
+                data-upcoming={upcoming || undefined}
                 data-short={short || undefined}
                 style={
-                  short
-                    ? { marginLeft: `min(${left}%, calc(100% - 84px))`, width: "max-content" }
-                    : { marginLeft: `${left}%`, width: `${width}%` }
+                  {
+                    marginLeft: `${left}%`,
+                    width: `${reach}%`,
+                    "--solid": reach ? `${(width / reach) * 100}%` : "0%",
+                  } as CSSProperties
                 }
               >
                 <span className="text-mono-xs font-mono">{entry.org}</span>

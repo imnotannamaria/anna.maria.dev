@@ -1,6 +1,6 @@
 "use client"
 
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Hint } from "@/components/site/hint"
 import { tileClass } from "@/components/site/tile"
 import { ClockCounterClockwiseIcon, CursorClickIcon } from "@phosphor-icons/react"
@@ -10,19 +10,16 @@ import { CardFooter, CardHeader, CardLabel } from "@/app/components/entrepta/car
 import { SegmentedControl } from "@/app/components/entrepta/segmented-control"
 import { TechBadge } from "@/components/about/tech-badge"
 import { EASE_OUT, revealViewport } from "@/lib/motion"
-import { axis, period, type Entry } from "./career"
+import { axis, hasStarted, isCurrent, period, startLabel, type Entry } from "./career"
 import { CareerColumn } from "./career-column"
 
 type Mode = "timeline" | "byYear"
 
 /**
- * Below this share of the axis (about 90px at its narrowest) a bar cannot hold its name. Such a
- * bar, a job that just began, keeps its start and grows forward until the name fits, never past
- * the end of the axis.
+ * Below this share of the axis (about 90px at its narrowest) a bar cannot hold its name, and the
+ * name is written outside it, just before its start.
  */
 const SHORT_BAR = 14
-/** The room a short bar keeps from the axis's right edge: the longest name, padding included. */
-const SHORT_ROOM = "120px"
 
 /**
  * Work and study on one axis of years: a bar per period, a line for now, and a line that follows
@@ -48,11 +45,15 @@ export function History({
   const t = useTranslations("professional")
   const career = useTranslations("career")
   const date = useTranslations("date")
+  const locale = useLocale()
   const monthName = (index: number) =>
     date(`months.${(index + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}`)
   const [mode, setMode] = useState<Mode>("timeline")
   const [open, setOpen] = useState(
-    entries.find((entry) => entry.current && entry.type === "work")?.id ?? entries[0]?.id,
+    // the job of today, or else the latest that has begun: never one still to come
+    entries.find((entry) => isCurrent(entry, today) && entry.type === "work")?.id ??
+      entries.find((entry) => entry.type === "work" && hasStarted(entry, today))?.id ??
+      entries[0]?.id,
   )
   const ruler = axis(entries, today)
 
@@ -144,9 +145,12 @@ export function History({
 
             <div className="st-hist-lines">
               {entries.map((entry) => {
-                const { left, width } = ruler.range(entry)
+                const { left, width, reach, upcoming } = ruler.range(entry)
                 const selected = entry.id === open
-                const short = width < SHORT_BAR
+                // the bar runs from its real start: what happened is filled, an ongoing job's
+                // future is a dashed tail to the end of the axis. Too short for its name, the
+                // name sits outside, before the bar, never the bar moved back to fit it
+                const short = reach < SHORT_BAR
                 return (
                   <motion.div key={entry.id} variants={line}>
                     <motion.button
@@ -156,17 +160,18 @@ export function History({
                       className="st-hist-bar focus-ring text-mono-sm font-mono"
                       data-type={entry.type}
                       data-short={short || undefined}
+                      data-ongoing={entry.until ? undefined : ""}
+                      data-upcoming={upcoming || undefined}
                       aria-pressed={selected}
                       aria-controls={`hist-${entry.id}`}
                       onClick={() => setOpen(entry.id)}
                       style={
-                        short
-                          ? {
-                              marginLeft: `min(${left}%, calc(100% - ${SHORT_ROOM}))`,
-                              width: "max-content",
-                              borderRadius: 8,
-                            }
-                          : { marginLeft: `${left}%`, width: `${width}%`, borderRadius: 8 }
+                        {
+                          marginLeft: `${left}%`,
+                          width: `${reach}%`,
+                          borderRadius: 8,
+                          "--solid": reach ? `${(width / reach) * 100}%` : "0%",
+                        } as CSSProperties
                       }
                     >
                       <motion.span layout={reduce ? false : "position"} className="st-hist-label">
@@ -179,6 +184,10 @@ export function History({
                         <span className="st-hist-when text-mono-xs ml-auto shrink-0 text-[var(--fg-muted)]">
                           {entry.until ? (
                             period(entry)
+                          ) : upcoming ? (
+                            <span className="text-[var(--fg-brand-text)]">
+                              {t("startsOn", { date: startLabel(entry, locale) })}
+                            </span>
                           ) : (
                             <>
                               {entry.from[0]} –{" "}
