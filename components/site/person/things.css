@@ -1,149 +1,156 @@
-/* The everyday things, as a carousel that turns on its own: the thing on its mat, and beside it
-   what it is. */
+/* The everyday things, as a carousel that turns on its own. Its classes are `st-tc-`: `st-roll`
+   belongs to the camera rolls on the same page, and sharing it broke both. */
 
 /* the pages, in the card's head: dots, and the one showing a pill that fills with the timer */
-.st-roll-dots {
+.st-tc-dots {
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 4px 0;
 }
-.st-roll-dot {
+.st-tc-dot {
   position: relative;
   width: 8px;
   height: 8px;
   border-radius: var(--radius-full);
   background: var(--fg-muted);
-  opacity: 0.55;
+  opacity: 0.5;
   transition:
     width 320ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 200ms ease;
 }
 /* the dot is small; what answers the pointer is a little bigger */
-.st-roll-dot::before {
+.st-tc-dot::before {
   position: absolute;
   inset: -8px -3px;
   content: "";
 }
-.st-roll-dot:hover {
+.st-tc-dot:hover {
   opacity: 1;
 }
-.st-roll-dot[aria-current] {
+.st-tc-dot[aria-current] {
   width: 32px;
   overflow: hidden;
   background: color-mix(in srgb, var(--fg-brand) 28%, var(--border-strong));
   opacity: 1;
 }
-.st-roll-fill {
+.st-tc-fill {
   position: absolute;
   inset: 0;
   background: var(--fg-brand);
   transform-origin: left;
-  animation: st-roll-fill var(--stay) linear forwards;
+  animation: st-tc-fill var(--stay) linear forwards;
 }
-.st-roll-fill[data-paused] {
+.st-tc-fill[data-paused] {
   animation-play-state: paused;
 }
-@keyframes st-roll-fill {
+@keyframes st-tc-fill {
   from {
     transform: scaleX(0);
   }
 }
 /* with reduced motion the pill does not fill: it is simply the current page */
 @media (prefers-reduced-motion: reduce) {
-  .st-roll-fill {
+  .st-tc-fill {
     animation: none;
   }
 }
 
 /* the thing and its words side by side; on a narrow card, one over the other */
-.st-roll {
+.st-tc {
   display: flex;
   flex: 1;
   container-type: inline-size;
 }
-.st-roll-grid {
+.st-tc-grid {
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 18px;
 }
 @container (min-width: 460px) {
-  .st-roll-grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: stretch;
-    gap: 20px;
+  .st-tc-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px;
   }
 }
 
-/* the photo: the thing on a cutting mat, a fine grid and a stronger line every five squares */
-.st-roll-photo {
-  --sq: 12px;
+/* the stage: the thing large on a soft light of the brand, a shadow on the floor under it */
+.st-tc-stage {
   position: relative;
-  min-height: 220px;
+  min-height: 240px;
   overflow: hidden;
   border-radius: var(--radius-md);
   background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 calc(var(--sq) * 5 - 1px),
-      var(--border-strong) calc(var(--sq) * 5 - 1px) calc(var(--sq) * 5)
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 calc(var(--sq) * 5 - 1px),
-      var(--border-strong) calc(var(--sq) * 5 - 1px) calc(var(--sq) * 5)
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 calc(var(--sq) - 1px),
-      var(--border-subtle) 0 var(--sq)
-    ),
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 calc(var(--sq) - 1px),
-      var(--border-subtle) 0 var(--sq)
-    ),
-    color-mix(in srgb, var(--fg-brand) 7%, var(--bg-card));
+    radial-gradient(
+        circle at 1px 1px,
+        color-mix(in srgb, var(--fg-muted) 30%, transparent) 1px,
+        transparent 0
+      )
+      0 0 / 14px 14px,
+    color-mix(in srgb, var(--fg-brand) 5%, var(--bg-card));
   box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
-.st-roll-thing {
+.st-tc-glow {
   position: absolute;
-  inset: 14% 14%;
+  inset: 10% 10% 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--fg-brand) 26%, transparent),
+    transparent
+  );
+  filter: blur(8px);
+}
+.st-tc-floor {
+  position: absolute;
+  bottom: 13%;
+  left: 50%;
+  width: 46%;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.35), transparent);
+  translate: -50% 0;
+}
+.st-tc-thing {
+  position: absolute;
+  inset: 10% 14% 16%;
+  z-index: 1;
   display: block;
 }
 /* small things are drawn smaller, as they are */
-.st-roll-thing[data-thing="airpods"] {
-  inset: 24% 28%;
+.st-tc-thing[data-thing="airpods"] {
+  inset: 24% 28% 18%;
 }
-.st-roll-thing[data-thing="cup"] {
-  inset: 14% 32%;
+.st-tc-thing[data-thing="cup"] {
+  inset: 12% 32% 16%;
 }
-.st-roll-thing[data-thing="guitar"] {
-  inset: 6% 32%;
+.st-tc-thing[data-thing="guitar"] {
+  inset: 4% 32% 14%;
 }
 /* the skin that lifts on hover, inside the box that holds still */
-.st-roll-lift {
+.st-tc-lift {
   position: absolute;
   inset: 0;
   display: block;
+  filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.3));
   transition:
     translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
     scale 320ms cubic-bezier(0.22, 1, 0.36, 1),
     filter 320ms ease;
-  filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.32));
 }
-.st-roll-lift img {
+.st-tc-lift img {
   object-fit: contain;
+  object-position: center bottom;
 }
-.st-roll-photo:hover .st-roll-lift {
+.st-tc-stage:hover .st-tc-lift {
   translate: 0 -6px;
   scale: 1.05;
-  filter: drop-shadow(0 22px 18px rgb(0 0 0 / 0.36));
+  filter: drop-shadow(0 22px 18px rgb(0 0 0 / 0.34));
 }
 
 /* the arrows: there on hover or keyboard, out of the way otherwise; always there on touch */
-.st-roll-arrow {
+.st-tc-arrow {
   position: absolute;
   top: 50%;
   z-index: 2;
@@ -161,29 +168,29 @@
     translate 240ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 160ms ease;
 }
-.st-roll-arrow[data-side="prev"] {
+.st-tc-arrow[data-side="prev"] {
   left: 10px;
 }
-.st-roll-arrow[data-side="next"] {
+.st-tc-arrow[data-side="next"] {
   right: 10px;
 }
-.st-roll-arrow:hover {
+.st-tc-arrow:hover {
   border-color: var(--border-brand-strong);
 }
 @media (hover: hover) {
-  .st-roll-photo:not(:hover) .st-roll-arrow:not(:focus-visible) {
+  .st-tc-stage:not(:hover) .st-tc-arrow:not(:focus-visible) {
     opacity: 0;
   }
-  .st-roll-photo:not(:hover) .st-roll-arrow[data-side="prev"]:not(:focus-visible) {
+  .st-tc-stage:not(:hover) .st-tc-arrow[data-side="prev"]:not(:focus-visible) {
     translate: -6px -50%;
   }
-  .st-roll-photo:not(:hover) .st-roll-arrow[data-side="next"]:not(:focus-visible) {
+  .st-tc-stage:not(:hover) .st-tc-arrow[data-side="next"]:not(:focus-visible) {
     translate: 6px -50%;
   }
 }
 
-/* the counter, on the photo's corner like a camera roll's, with the pause beside it */
-.st-roll-badge {
+/* the counter, on the stage's corner like a camera roll's, with the pause beside it */
+.st-tc-badge {
   position: absolute;
   bottom: 10px;
   left: 10px;
@@ -198,7 +205,7 @@
   color: var(--fg-secondary);
   font-variant-numeric: tabular-nums;
 }
-.st-roll-pause {
+.st-tc-pause {
   display: grid;
   width: 20px;
   height: 20px;
@@ -207,14 +214,66 @@
   background: color-mix(in srgb, var(--fg-brand) 18%, transparent);
   color: var(--fg-primary);
 }
-.st-roll-pause:hover {
+.st-tc-pause:hover {
   background: color-mix(in srgb, var(--fg-brand) 32%, transparent);
 }
 
-.st-roll-words {
+/* the side: the number large, the name, the line, and the thumbnails at the bottom */
+.st-tc-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+}
+.st-tc-words {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
+  flex: 1;
   min-width: 0;
+}
+.st-tc-no {
+  color: var(--fg-brand);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.st-tc-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.st-tc-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+.st-tc-thumb img {
+  padding: 16%;
+  object-fit: contain;
+  opacity: 0.55;
+  transition:
+    opacity 180ms ease,
+    scale 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.st-tc-thumb:hover img {
+  opacity: 0.9;
+  scale: 1.06;
+}
+.st-tc-thumb[aria-current] {
+  border-style: solid;
+  border-color: var(--border-brand-strong);
+  background: color-mix(in srgb, var(--fg-brand) 12%, transparent);
+}
+.st-tc-thumb[aria-current] img {
+  opacity: 1;
 }
