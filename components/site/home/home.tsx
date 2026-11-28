@@ -103,7 +103,7 @@ export function Home() {
             const { left, width, reach, upcoming } = ruler.range(entry)
             // from its real start: an ongoing job's future is a dashed tail, and a name too long
             // for its bar is written before the bar, never the bar moved back to fit it
-            const short = reach < 22
+            const short = reach < 12
             return (
               <i
                 key={entry.id}

@@ -50,9 +50,17 @@ export function CareerColumn({
     const top = entry.until ? y(entry.until, "end") : y(now)
     return { top, height: Math.max(0, y(entry.from) - top), upcoming: y(entry.from) < y(now) }
   }
-  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" })
-  const label = ([year, m]: Month) =>
-    `${month.format(new Date(Date.UTC(year, m - 1, 1))).replace(".", "")} ${String(year).slice(2)}`
+  // the year in full, and the day where the date has one ("30 Nov 2026"): a two-digit year
+  // after a month ("nov 26") reads as a day
+  const label = ([year, m, day]: Month) =>
+    new Intl.DateTimeFormat(locale, {
+      ...(day === undefined ? {} : { day: "numeric" }),
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    })
+      .format(new Date(Date.UTC(year, m - 1, day ?? 1)))
+      .replace(/\./g, "")
 
   return (
     <div className="st-tl" style={{ height: (years.length - 1) * YEAR_PX }}>
