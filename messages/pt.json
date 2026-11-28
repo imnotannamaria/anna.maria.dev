@@ -403,7 +403,9 @@
       "next": "Próxima música",
       "album": "Do álbum {album}",
       "albumYear": "Do álbum {album}, {year}",
-      "progress": "Progresso: {song}, de {artist}"
+      "progress": "Progresso: {song}, de {artist}",
+      "rack": "A playlist inteira, como um rack de CDs",
+      "pick": "Tocar {song}, de {artist}"
     },
     "favorites": {
       "label": "emojis e gifs que eu uso (até demais)",

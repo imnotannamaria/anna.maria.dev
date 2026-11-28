@@ -1,102 +1,172 @@
-.st-player {
+/* Me as a playlist, as a rack of CDs. A CD and its case are real things, so they are drawn in
+   zinc, with the faint rainbow a disc throws. */
+
+.st-deck {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+/* ── a CD in its case ─────────────────────────────────────────────────────── */
+
+.st-cd {
   position: relative;
   display: block;
-  width: 144px;
-  height: 92px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
 }
-.st-player-cover {
+.st-cd-disc {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 92px;
-  height: 92px;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: 3px;
-  /* a tint of the brand over the card, not the page's surface colour, which is white in light mode */
-  background: color-mix(in srgb, var(--fg-brand) 12%, var(--bg-card));
-  box-shadow: 2px 0 10px rgb(0 0 0 / 0.45);
-  transition: scale 160ms var(--ease-out);
-}
-.st-player-cover > svg {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  color: var(--fg-brand-text);
-  opacity: 0.55;
-}
-.st-player-cover[data-empty] > svg {
-  animation: st-player-breathe 1.6s ease-in-out infinite;
-}
-@keyframes st-player-breathe {
-  50% {
-    opacity: 0.25;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .st-player-cover[data-empty] > svg {
-    animation: none;
-  }
-}
-.st-player-cover img {
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 240ms var(--ease-out);
-}
-.st-player-cover:not([data-empty]) img {
-  opacity: 1;
-}
-.st-player:active .st-player-cover {
-  scale: 0.97;
-}
-.st-player-vinyl {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 92px;
-  height: 92px;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: var(--radius-full);
+  inset: 4%;
+  border-radius: 50%;
   background:
     radial-gradient(
       circle,
-      var(--bg-card) 0 3.5%,
-      color-mix(in srgb, var(--fg-brand) 55%, #101014) 4% 17%,
+      var(--bg-card) 0 8%,
+      var(--zinc-400) 8.5% 15%,
+      rgb(255 255 255 / 0.3) 15.5% 17%,
       transparent 17.5%
     ),
     conic-gradient(
       from 20deg,
-      transparent 0 8%,
-      rgb(255 255 255 / 0.13) 13%,
-      transparent 18% 58%,
-      rgb(255 255 255 / 0.13) 63%,
-      transparent 68%
-    ),
-    repeating-radial-gradient(circle, #0c0c10 0 2px, #17171c 2px 3px);
-  translate: 20px 0;
-  transition: translate 500ms var(--ease-out);
-  animation: st-tilt 3.2s linear infinite paused;
+      var(--zinc-300),
+      var(--zinc-100) 10%,
+      #f5d0fe 18%,
+      var(--zinc-300) 26%,
+      #bae6fd 36%,
+      var(--zinc-200) 46%,
+      var(--zinc-400) 55%,
+      var(--zinc-100) 62%,
+      #fef3c7 70%,
+      var(--zinc-300) 80%,
+      #ddd6fe 90%,
+      var(--zinc-300)
+    );
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+  transition: translate 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.st-player:focus-visible .st-player-vinyl {
-  translate: 30px 0;
+.st-cd[data-out] .st-cd-disc {
+  translate: 42% 0;
 }
-.st-player[data-playing] .st-player-vinyl {
-  translate: 44px 0;
-  animation-play-state: running;
+.st-cd[data-rise][data-out] .st-cd-disc {
+  translate: 0 -38%;
 }
-.st-player[data-playing]:focus-visible .st-player-vinyl {
-  translate: 52px 0;
+.st-cd[data-spinning] .st-cd-disc {
+  animation: st-cd-spin 2.4s linear infinite;
 }
-/* a tap leaves `:hover` stuck, so the nudge is for a pointer that can hover */
-@media (hover: hover) {
-  .st-player:hover .st-player-vinyl {
-    translate: 30px 0;
+@keyframes st-cd-spin {
+  to {
+    rotate: 360deg;
   }
-  .st-player[data-playing]:hover .st-player-vinyl {
-    translate: 52px 0;
+}
+.st-cd-case {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 3px;
+  /* a tint of the brand over the card, not the page's surface colour, which is white in light mode */
+  background: color-mix(in srgb, var(--fg-brand) 12%, var(--bg-card));
+  color: var(--fg-brand-text);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    3px 2px 10px rgb(0 0 0 / 0.45);
+  transition: box-shadow 200ms ease;
+}
+.st-cd-case > svg {
+  opacity: 0.55;
+}
+.st-cd-case[data-empty] > svg {
+  animation: st-cd-breathe 1.6s ease-in-out infinite;
+}
+@keyframes st-cd-breathe {
+  50% {
+    opacity: 0.25;
   }
+}
+.st-cd-case img {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+.st-cd-case:not([data-empty]) img {
+  opacity: 1;
+}
+/* the hinge of the case: a strip of grey plastic with its ridges */
+.st-cd-hinge {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 9%;
+  background:
+    repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.18) 0 1px, transparent 1px 4px),
+    color-mix(in srgb, var(--zinc-700) 75%, transparent);
+  box-shadow: 1px 0 0 rgb(0 0 0 / 0.3);
+}
+/* the plastic over the cover */
+.st-cd-gloss {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgb(255 255 255 / 0.28),
+    rgb(255 255 255 / 0.04) 38%,
+    transparent 40%,
+    transparent 70%,
+    rgb(255 255 255 / 0.08)
+  );
+}
+
+/* ── what is playing ──────────────────────────────────────────────────────── */
+
+.st-np {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+/* the disc slides out to the right of the case: the words keep clear of it */
+.st-np-row {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+  min-width: 0;
+}
+.st-np-case {
+  flex: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.st-np-case:active .st-cd-case {
+  scale: 0.97;
+}
+.st-np-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.st-np-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.st-np-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--border-subtle);
+}
+.st-np-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--fg-brand);
+  transform-origin: left;
+  transition: transform 1s linear;
 }
 
 /* the title, before there is one */
@@ -112,8 +182,49 @@
     opacity: 0.45;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .st-player-bar {
-    animation: none;
+
+/* ── the rack ─────────────────────────────────────────────────────────────── */
+
+/* the rack scrolls inside the card, its edges fading, so the card keeps the bento's height */
+.st-rack-scroll {
+  flex: 1;
+  min-height: 180px;
+  max-height: 420px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  mask: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 18px), transparent);
+  scrollbar-width: thin;
+}
+.st-rack {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 6px;
+  margin: 0;
+  /* room above the first row for a disc that rises out of its case */
+  padding: 28px 6px 18px;
+  list-style: none;
+}
+/* each case on a ledge of the rack */
+.st-rack-slot {
+  display: grid;
+  place-items: center start;
+  width: 100%;
+  padding-bottom: 6px;
+  border-radius: 4px;
+  background: linear-gradient(var(--zinc-700), var(--zinc-800)) bottom / 100% 5px no-repeat;
+  transition: translate 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-mode="light"] .st-rack-slot {
+  background: linear-gradient(var(--zinc-300), var(--zinc-400)) bottom / 100% 5px no-repeat;
+}
+/* a tap leaves `:hover` stuck, so the lift is for a pointer that can hover */
+@media (hover: hover) {
+  .st-rack-slot:hover {
+    translate: 0 -3px;
   }
+}
+.st-rack-slot[aria-current] .st-cd-case {
+  box-shadow:
+    0 0 0 2px var(--fg-brand),
+    3px 2px 10px rgb(0 0 0 / 0.45);
 }

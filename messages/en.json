@@ -403,7 +403,9 @@
       "next": "Next song",
       "album": "From the album {album}",
       "albumYear": "From the album {album}, {year}",
-      "progress": "Progress: {song} by {artist}"
+      "progress": "Progress: {song} by {artist}",
+      "rack": "The whole playlist, as a rack of CDs",
+      "pick": "Play {song} by {artist}"
     },
     "favorites": {
       "label": "emojis & gifs I use (maybe too much)",

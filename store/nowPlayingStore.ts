@@ -19,6 +19,9 @@ type NowPlayingState = {
   toggle: () => void
   next: () => void
   prev: () => void
+  /** A CD taken from the rack: that song from its start, turning. The one already playing is a
+   *  pause or a play, like the button. */
+  pick: (index: number) => void
   /** Playback position, set from the <audio> element when a preview is actually playing. */
   setElapsed: (ms: number) => void
 }
@@ -77,6 +80,15 @@ export const useNowPlayingStore = create<NowPlayingState>((set, get) => ({
         s.tracks.length === 0 ? 0 : (s.currentIndex - 1 + s.tracks.length) % s.tracks.length,
       elapsedMs: 0,
     })),
+
+  pick: (index) =>
+    set((s) =>
+      index === s.currentIndex
+        ? { running: !s.running }
+        : index >= 0 && index < s.tracks.length
+          ? { currentIndex: index, elapsedMs: 0, running: true }
+          : {},
+    ),
 
   setElapsed: (ms) => set({ elapsedMs: ms }),
 }))
