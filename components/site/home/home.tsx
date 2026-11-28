@@ -11,7 +11,6 @@ import {
   UserIcon,
 } from "@phosphor-icons/react/dist/ssr"
 import { useLocale, useTranslations } from "next-intl"
-import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
 import { Reveal } from "@/app/components/entrepta/reveal"
 import { CAREER_START_YEAR } from "@/lib/experience"
@@ -21,14 +20,12 @@ import { getPublishedPosts, getPublishedProjects } from "@/lib/velite"
 import { Cat } from "@/components/site/abimaela/abimaela"
 import { findBrand } from "@/components/site/brand-data"
 import { PAGES, type PageId } from "@/components/site/pages"
-import selfie from "@/components/site/person/photos/01-selfie.jpg"
-import cat from "@/components/site/person/photos/02-abimaela.jpg"
-import palmTrees from "@/components/site/person/photos/03-palm-trees.jpg"
+import { ROLLS } from "@/components/site/person/rolls"
 import { CAREER, axis } from "@/components/site/professional/career"
 import { Folder } from "@/components/site/folder"
 import { Hint } from "@/components/site/hint"
 import { Lede, PageHeader } from "@/components/site/page-header"
-import { POLAROID } from "@/components/site/polaroid"
+import { Polaroid } from "@/components/site/polaroid"
 import { Tape } from "@/components/site/tape"
 import { Door } from "./door"
 import "./home.css"
@@ -47,6 +44,7 @@ export function Home() {
   const t = useTranslations("home")
   const pages = useTranslations("pages")
   const wall = useTranslations("wall")
+  const person = useTranslations("person")
   const strong = (words: ReactNode) => (
     <span className="st-lede-keep text-[var(--fg-primary)]">{words}</span>
   )
@@ -68,10 +66,15 @@ export function Home() {
   const thumb: Record<Exclude<PageId, "home">, ReactNode> = {
     person: (
       <span className="st-hm-photos">
-        {[palmTrees, cat, selfie].map((photo, index) => (
-          <span key={photo.src} className={POLAROID} style={{ "--i": index } as CSSProperties}>
-            <Image src={photo} alt="" width={84} height={84} sizes="100px" />
-          </span>
+        {[ROLLS.anna[2], ROLLS.abimaela[0], ROLLS.anna[0]].map((photo, index) => (
+          <Polaroid
+            key={photo.alt}
+            src={photo.src}
+            emoji={photo.emoji}
+            caption={person(`captions.${photo.alt}`)}
+            sizes="100px"
+            style={{ "--i": index } as CSSProperties}
+          />
         ))}
       </span>
     ),

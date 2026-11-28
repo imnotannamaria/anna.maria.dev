@@ -319,11 +319,23 @@
     "avatarAlt": "Anna Maria",
     "wristkit": "View wristkit",
     "bio": "Well, I'm not much for talking about myself, so I built this playground. Just looking at the page tells you a lot about me :)",
-    "roll": "Camera roll, {roll}. {alt}. Photo {n} of {total}; click for the next one.",
+    "roll": "{caption}. Camera roll, {roll}. {alt}. Photo {n} of {total}; click for the next one.",
     "rolls": {
       "anna": "Me and my sister",
       "food": "Food",
       "abimaela": "Abimaela"
+    },
+    "captions": {
+      "selfie": "me",
+      "desk": "me, again",
+      "palms": "beach day reset",
+      "little": "little me, rock on",
+      "glasses": "me again x3",
+      "lunch": "nordeste on a plate",
+      "burger": "burger day",
+      "abimaela": "posing for the photo",
+      "bed": "asleep on the bed",
+      "snout": "too close"
     },
     "photos": {
       "selfie": "A selfie, in an Olivia Rodrigo t-shirt",

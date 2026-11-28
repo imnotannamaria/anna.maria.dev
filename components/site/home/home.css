@@ -173,7 +173,9 @@
   display: flex;
 }
 .st-hm-photos > .st-polaroid {
+  --strip: 18px;
   width: 88px;
+  height: calc(83px + var(--strip));
   margin-inline: -16px;
   rotate: calc((var(--i) - 1) * 7deg);
   translate: 0 calc((1 - var(--i)) * (1 - var(--i)) * 6px);
@@ -181,11 +183,10 @@
     rotate 320ms var(--ease-out),
     translate 320ms var(--ease-out);
 }
-.st-hm-photos img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+/* at 88px the caption takes the smallest step */
+.st-hm-photos .st-polaroid-pen {
+  font-size: var(--text-mono-xs);
+  line-height: var(--text-mono-xs--line-height);
 }
 .st-hm-door:hover .st-hm-photos > .st-polaroid,
 .st-hm-door:focus-visible .st-hm-photos > .st-polaroid {
