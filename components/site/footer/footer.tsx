@@ -8,7 +8,7 @@ import {
 } from "@phosphor-icons/react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
-import { useId, type ReactNode } from "react"
+import { useId, useRef, type ReactNode } from "react"
 import { ArrowLink } from "@/app/components/entrepta/arrow-link"
 import icon from "@/app/icon.png"
 import { SITE_CHANNELS, channelLinks, type ChannelId } from "@/components/site/channels"
@@ -16,6 +16,7 @@ import type { PageId } from "@/components/site/pages"
 import { ScreenLink } from "@/components/site/screen-link"
 import { calcYearsOfExp } from "@/lib/experience"
 import { siteConfig } from "@/lib/site-config"
+import { LastCommit, Strip, useActivity } from "./activity"
 import { MemoryGame } from "./memory-game"
 import { usePlaces } from "./parts"
 import { Signoff } from "./signoff"
@@ -40,6 +41,8 @@ export function Footer({ page }: { page: PageId }) {
   const places = usePlaces()
   const pagesHeading = useId()
   const elsewhereHeading = useId()
+  const end = useRef<HTMLDivElement>(null)
+  const activity = useActivity(end)
   return (
     <footer className="st-footer">
       <div className="st-ft-inner">
@@ -117,7 +120,15 @@ export function Footer({ page }: { page: PageId }) {
 
         <MemoryGame label={t("label")} note={t("note")} />
 
-        <Signoff />
+        {/* the last line: the license on the left, and on the right what the site has been up
+            to, a month of contributions and its own last commit */}
+        <div ref={end} className="st-ft-end">
+          <Signoff />
+          <div className="st-ft-activity">
+            <Strip data={activity} />
+            <LastCommit data={activity} />
+          </div>
+        </div>
       </div>
     </footer>
   )

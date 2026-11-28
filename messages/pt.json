@@ -170,6 +170,15 @@
       "in": "forkáveis",
       "fork": "faz o seu fork",
       "changes": "uma linha mudou na licença"
+    },
+    "activity": {
+      "aria": "Contribuições no GitHub, dia a dia, nos últimos 30 dias. As setas passam de um dia para o outro.",
+      "range": "últimos 30 dias",
+      "total": "{count, plural, one {# contribuição} other {# contribuições}}",
+      "day": "{date} · {count, plural, =0 {nada} one {# contribuição} other {# contribuições}}",
+      "commit": "último commit {when}",
+      "added": "{count} linhas adicionadas",
+      "removed": "{count} linhas removidas"
     }
   },
   "wall": {

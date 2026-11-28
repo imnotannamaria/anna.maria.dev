@@ -170,6 +170,15 @@
       "in": "forkable",
       "fork": "fork your own",
       "changes": "one line changed in the license"
+    },
+    "activity": {
+      "aria": "Contributions on GitHub, day by day, in the last 30 days. Arrow keys move between days.",
+      "range": "last 30 days",
+      "total": "{count, plural, one {# contribution} other {# contributions}}",
+      "day": "{date} · {count, plural, =0 {nothing} one {# contribution} other {# contributions}}",
+      "commit": "last commit {when}",
+      "added": "{count} lines added",
+      "removed": "{count} lines removed"
     }
   },
   "wall": {

@@ -1,0 +1,132 @@
+/* The footer's strip: a month of contributions as thirty bars, and the site's last commit.
+   The bars' shades derive from --fg-brand; the commit's numbers wear the license line's
+   colours, the same diff. */
+
+.st-ac {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 440px);
+}
+/* room above the bars for the wave to rise into */
+.st-ac-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 40px;
+  padding-top: 8px;
+  border-radius: 4px;
+}
+.st-ac-bar {
+  flex: 1;
+  min-width: 4px;
+  max-width: 11px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--border-subtle);
+  transform-origin: bottom;
+  transition:
+    opacity 200ms ease,
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.st-ac-bar[data-level="1"] {
+  background: color-mix(in srgb, var(--fg-brand) 35%, var(--border-subtle));
+}
+.st-ac-bar[data-level="2"] {
+  background: color-mix(in srgb, var(--fg-brand) 60%, var(--border-subtle));
+}
+.st-ac-bar[data-level="3"] {
+  background: color-mix(in srgb, var(--fg-brand) 82%, var(--border-subtle));
+}
+.st-ac-bar[data-level="4"] {
+  background: var(--fg-brand);
+}
+/* while a day is picked it rises, its neighbours rise less the further they are, and the rest
+   step back: a wave that follows the pointer */
+.st-ac-bars[data-active] .st-ac-bar {
+  opacity: 0.4;
+}
+.st-ac-bar[data-near="0"] {
+  opacity: 1 !important;
+  transform: scaleY(1.25);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fg-brand) 35%, transparent);
+}
+.st-ac-bar[data-near="1"] {
+  opacity: 0.8 !important;
+  transform: scaleY(1.12);
+}
+.st-ac-bar[data-near="2"] {
+  opacity: 0.6 !important;
+  transform: scaleY(1.05);
+}
+
+/* loading: a pulse runs along the empty bars, left to right, until the data lands */
+.st-ac[data-loading] .st-ac-bar {
+  animation: st-ac-load 1400ms ease-in-out calc(var(--i) * 40ms) infinite;
+}
+@keyframes st-ac-load {
+  0%,
+  60%,
+  100% {
+    background: var(--border-subtle);
+    transform: scaleY(1);
+  }
+  30% {
+    background: color-mix(in srgb, var(--fg-brand) 40%, var(--border-subtle));
+    transform: scaleY(1.12);
+  }
+}
+.st-ac-ghost {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  width: 22ch;
+  height: 0.9em;
+  border-radius: var(--radius-full);
+  background: var(--border-subtle);
+}
+/* a fixed band of light, translated across: it composites, nothing repaints */
+.st-ac-ghost::after {
+  position: absolute;
+  inset: 0;
+  animation: st-ac-shimmer 1400ms linear infinite;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--fg-brand) 30%, transparent),
+    transparent
+  );
+  content: "";
+  transform: translateX(-100%);
+}
+@keyframes st-ac-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+/* two halves that may not fit: the range wraps under the total, neither truncates */
+.st-ac-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  min-height: calc(var(--text-mono-xs--line-height) * 1em);
+  color: var(--fg-muted);
+}
+.st-ac-day {
+  color: var(--fg-primary);
+}
+
+.st-ac-commit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1ch;
+  color: var(--fg-secondary);
+}
+.st-ac-plus {
+  color: var(--status-success-fg);
+}
+.st-ac-minus {
+  color: var(--status-error-fg);
+}
