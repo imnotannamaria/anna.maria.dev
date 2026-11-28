@@ -6,9 +6,14 @@ import {
 } from "@phosphor-icons/react/dist/ssr"
 import { useTranslations } from "next-intl"
 import { Avatar } from "@/app/components/entrepta/avatar"
+import { Flag } from "@/components/wall/flag"
+import { WALL_LANGS, type WallLang } from "@/lib/wall/constants"
 import type { Letter } from "./letters"
 import { Reactions } from "./reactions"
 import "./wall.css"
+
+const isWallLang = (lang: string | undefined): lang is WallLang =>
+  WALL_LANGS.includes(lang as WallLang)
 
 /** One letter as one message: who wrote it, where they are from, the words, the reactions. */
 function Message({ letter, readOnly }: { letter: Letter; readOnly: boolean }) {
@@ -18,8 +23,10 @@ function Message({ letter, readOnly }: { letter: Letter; readOnly: boolean }) {
       <Avatar name={letter.name || "?"} src={letter.photo} size="lg" shape="square" />
       <div className="flex min-w-0 flex-col gap-2">
         <header className="st-wl-head">
-          <h2 className="text-body-lg font-sans font-semibold text-[var(--fg-primary)]">
+          <h2 className="st-wl-name text-body-lg font-sans font-semibold text-[var(--fg-primary)]">
             {letter.name}
+            {/* the language the letter was written in, as its flag: Brazil or the US */}
+            {isWallLang(letter.lang) ? <Flag lang={letter.lang} size={18} /> : null}
           </h2>
           <p className="text-mono-sm min-w-0 font-mono text-[var(--fg-muted)]">
             {[letter.role, letter.company, letter.when].filter(Boolean).join(" · ")}
