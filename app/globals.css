@@ -64,3 +64,26 @@ label > span[aria-hidden="true"].text-\[var\(--fg-brand\)\]:not([style]),
 .st-required {
   margin-inline-start: 0.25em;
 }
+
+/* ============================================================
+   THE SITE'S TWO OTHER COLOURS
+   wristkit's three, in order of use: the brand (Move), green (Exercise), yellow (Steps). No new
+   colour: they are entrepta's status tokens, given the role they have here.
+   - green is activity and growth, as on GitHub: contributions, the commit strip, code.
+   - yellow is value, and stays rare: the stars of a rating.
+   On white the fills fall to 2.4:1 (green) and 2.1:1 (yellow), under the 3:1 a mark that means
+   something needs, so light mode takes entrepta's dark inks of the same colours (5.3 and 6.8).
+   ============================================================ */
+
+:root {
+  --st-green: var(--status-success);
+  --st-yellow: var(--status-warning);
+}
+:root[data-mode="light"] {
+  --st-green: var(--status-success-fg);
+  --st-yellow: var(--status-warning-fg);
+}
+[data-surface="dark"] {
+  --st-green: var(--status-success);
+  --st-yellow: var(--status-warning);
+}

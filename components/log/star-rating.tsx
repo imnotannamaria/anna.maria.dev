@@ -9,6 +9,9 @@ import { useTranslations } from "next-intl"
  *
  * Only `ceil(rating)` stars are drawn, so 3.5 is four glyphs and 4 is four glyphs —
  * matching the design, which never shows empty stars.
+ *
+ * The stars are yellow, the site's colour for value (--st-yellow): amber on dark, a darker amber
+ * on white, where the bright one would fall to 2:1.
  */
 export function StarRating({ rating, size = 18 }: { rating: number | null; size?: number }) {
   const t = useTranslations("log")
@@ -41,7 +44,7 @@ export function StarRating({ rating, size = 18 }: { rating: number | null; size?
             >
               <span
                 className="grid place-items-center"
-                style={{ ...box, color: "var(--fg-brand)" }}
+                style={{ ...box, color: "var(--st-yellow)" }}
               >
                 ★
               </span>
