@@ -2,8 +2,9 @@
 
 import { useTranslations } from "next-intl"
 import { BackpackIcon } from "@phosphor-icons/react"
-import { motion, useReducedMotion, type Variants } from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import Image, { type StaticImageData } from "next/image"
+import { useState } from "react"
 import { Tile } from "@/components/site/tile"
 import airpods from "@/components/site/person/objects/airpods.png"
 import cup from "@/components/site/person/objects/cup.png"
@@ -20,65 +21,103 @@ const THINGS: { id: "airpods" | "cup" | "mac" | "guitar"; brand?: string; img: S
     { id: "guitar", img: guitar },
   ]
 
-const MAT: Variants = { hidden: {}, shown: { transition: { staggerChildren: 0.1 } } }
-const DROP: Variants = {
-  hidden: (tilt: number) => ({ opacity: 0, y: -34, rotate: tilt }),
-  shown: {
-    opacity: 1,
-    y: 0,
-    rotate: 0,
-    transition: { type: "spring", stiffness: 320, damping: 22 },
-  },
-}
-const TILTS = [-9, 7, -5, 8]
-
 /**
- * Knolling: the things laid out square on a cutting mat, each in a cell of the same size, its
- * number at the top, the thing in the middle, its name and line at the bottom on one shared line.
- * They drop into place, one by one, the first time the mat is seen; the trigger is the mat, which
- * has a box of its own, and the things follow through variants.
+ * The everyday things as a carousel that turns on its own: one at a time, the thing on its mat on
+ * one side and what it is on the other. The dots in the head are the pages; the one showing is a
+ * pill that fills while the thing is up, and its end is what turns to the next, so pausing is
+ * only stopping that fill. It pauses under the pointer or the keyboard, and does not turn by
+ * itself at all for someone who asked for reduced motion: the dots are how it moves then.
  */
 export function Things() {
   const t = useTranslations("person.things")
   const reduce = useReducedMotion()
+  const [index, setIndex] = useState(0)
+  const [held, setHeld] = useState(false)
   const things = THINGS.map((item) => ({
     ...item,
     name: item.brand ?? t(item.id === "cup" ? "cupName" : "guitarName"),
     tagline: t(item.id),
   }))
+  const thing = things[index] ?? things[0]!
+  const turn = () => setIndex((at) => (at + 1) % things.length)
 
   return (
-    <Tile label={t("label")} icon={<BackpackIcon />} note={t("note")}>
-      <div className="st-knoll">
-        <motion.ol
-          className="st-mat"
-          variants={MAT}
-          initial={reduce ? false : "hidden"}
-          whileInView="shown"
-          viewport={{ once: true, amount: 0.3 }}
-        >
+    <Tile
+      label={t("label")}
+      icon={<BackpackIcon />}
+      note={
+        <span className="st-roll-dots">
           {things.map((item, i) => (
-            <li key={item.id} className="st-mat-cell">
-              <span className="st-mat-no text-mono-xs font-mono" aria-hidden>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <motion.span
-                className="st-mat-thing"
-                data-thing={item.id}
-                custom={TILTS[i]}
-                variants={DROP}
-              >
-                <Image src={item.img} alt="" fill sizes="240px" />
-              </motion.span>
-              <span className="st-mat-label">
-                <span className="text-mono-sm font-mono text-[var(--fg-primary)]">{item.name}</span>
-                <span className="text-body-md font-sans text-[var(--fg-muted)]">
-                  {item.tagline}
-                </span>
-              </span>
-            </li>
+            <button
+              key={item.id}
+              type="button"
+              className="st-roll-dot focus-ring"
+              aria-label={t("show", { name: item.name })}
+              aria-current={i === index || undefined}
+              onClick={() => setIndex(i)}
+            >
+              {i === index && !reduce ? (
+                <span
+                  key={index}
+                  className="st-roll-fill"
+                  data-held={held || undefined}
+                  onAnimationEnd={turn}
+                />
+              ) : null}
+            </button>
           ))}
-        </motion.ol>
+        </span>
+      }
+    >
+      <div
+        className="st-roll"
+        onPointerEnter={() => setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+        onFocus={() => setHeld(true)}
+        onBlur={() => setHeld(false)}
+      >
+        <div className="st-roll-grid">
+          <div className="st-roll-photo">
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.span
+                key={thing.id}
+                className="st-roll-thing"
+                data-thing={thing.id}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, x: 48, scale: 0.94 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, x: -48, scale: 0.94 }}
+                transition={
+                  reduce ? { duration: 0.15 } : { type: "spring", stiffness: 260, damping: 28 }
+                }
+              >
+                <Image src={thing.img} alt="" fill sizes="(min-width: 940px) 300px, 60vw" />
+              </motion.span>
+            </AnimatePresence>
+          </div>
+
+          <div className="st-roll-words" aria-live="polite">
+            <span className="st-roll-count text-mono-xs font-mono" aria-hidden>
+              {String(index + 1).padStart(2, "0")} / {String(things.length).padStart(2, "0")}
+            </span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={thing.id}
+                className="flex flex-col gap-2"
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+              >
+                <p className="text-heading-lg m-0 font-serif text-[var(--fg-primary)]">
+                  {thing.name}
+                </p>
+                <p className="text-body-md m-0 font-sans text-[var(--fg-secondary)]">
+                  {thing.tagline}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
     </Tile>
   )
