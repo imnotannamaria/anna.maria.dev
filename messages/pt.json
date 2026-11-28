@@ -424,13 +424,13 @@
     },
     "things": {
       "label": "coisas que eu uso todo dia",
-      "aria": "{name}: {tagline}",
       "airpods": "Praticamente meus companheiros",
       "cup": "Café, geralmente",
       "mac": "Onde a maior parte disso é feita",
       "guitar": "Mal, mas feliz",
       "cupName": "Copo térmico",
-      "guitarName": "Violão"
+      "guitarName": "Violão",
+      "note": "tudo no esquadro"
     },
     "activity": {
       "title": "Atividade / Hoje",
@@ -455,6 +455,19 @@
       "syncedAt": "Sincronizado {when}",
       "install": "Instale o Atalho pra conectar.",
       "later": "Tenta de novo mais tarde."
+    },
+    "weather": {
+      "now": "{time} lá agora",
+      "phase": {
+        "dawn": "amanhecer",
+        "day": "dia",
+        "dusk": "pôr do sol",
+        "night": "noite"
+      },
+      "feels": "sensação {n}°",
+      "wind": "vento {n} km/h",
+      "humidity": "umidade {n}%",
+      "noAnswer": "A previsão do tempo não respondeu."
     }
   },
   "professional": {

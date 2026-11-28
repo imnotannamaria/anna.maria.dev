@@ -1,38 +1,113 @@
-.st-things {
-  display: grid;
+/* The everyday things, knolled on a cutting mat. */
+
+.st-knoll {
   flex: 1;
+  container-type: inline-size;
+}
+/* the mat: a fine grid, a stronger line every five squares, and a ruler along its top edge */
+.st-mat {
+  --sq: 12px;
+  display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: center;
-  gap: 4px;
+  gap: var(--sq);
+  height: 100%;
   margin: 0;
-  padding: 0;
+  padding: calc(var(--sq) * 2.5) var(--sq) var(--sq);
   list-style: none;
-}
-.st-thing {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 12px 8px 14px;
   border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: background-color 200ms var(--ease-out);
+  background:
+    repeating-linear-gradient(90deg, var(--border-strong) 0 1px, transparent 1px var(--sq)) 0 0 /
+      100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--fg-brand) 0 1px, transparent 1px calc(var(--sq) * 5)) 0
+      0 / 100% 12px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(var(--sq) * 5 - 1px),
+      var(--border-strong) calc(var(--sq) * 5 - 1px) calc(var(--sq) * 5)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 calc(var(--sq) * 5 - 1px),
+      var(--border-strong) calc(var(--sq) * 5 - 1px) calc(var(--sq) * 5)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(var(--sq) - 1px),
+      var(--border-subtle) 0 var(--sq)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 calc(var(--sq) - 1px),
+      var(--border-subtle) 0 var(--sq)
+    ),
+    color-mix(in srgb, var(--fg-brand) 5%, var(--bg-card));
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
-.st-thing-img {
+@container (max-width: 480px) {
+  .st-mat {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* a cell: the same size for every thing, marked at its corners like a cut sheet */
+.st-mat-cell {
+  --c: var(--border-brand-strong);
+  --m: 10px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 4px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--m) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px var(--m) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--m) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1px var(--m) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--m) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px var(--m) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--m) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px var(--m) no-repeat,
+    color-mix(in srgb, var(--bg-canvas) 70%, transparent);
+}
+.st-mat-no {
+  color: var(--fg-brand-text);
+}
+.st-mat-thing {
   position: relative;
   display: block;
-  height: 128px;
-  transition:
-    translate 260ms var(--ease-out),
-    scale 260ms var(--ease-out);
+  min-height: 118px;
+  transition: translate 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.st-thing-img img {
+.st-mat-thing img {
   object-fit: contain;
-  filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.2));
+  object-position: center bottom;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.3));
+  transition: filter 260ms ease;
 }
-.st-thing[aria-pressed="true"] {
-  background: var(--bg-hover-soft);
+/* small things are drawn smaller, as they are */
+.st-mat-thing[data-thing="airpods"] img {
+  padding: 18% 14% 0;
 }
-.st-thing[aria-pressed="true"] .st-thing-img {
-  translate: 0 -3px;
-  scale: 1.07;
+.st-mat-thing[data-thing="cup"] img {
+  padding: 4% 0 0;
+}
+.st-mat-cell:hover .st-mat-thing {
+  translate: 0 -5px;
+}
+.st-mat-cell:hover .st-mat-thing img {
+  filter: drop-shadow(0 14px 10px rgb(0 0 0 / 0.28));
+}
+.st-mat-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+}
+/* the name stays on one line; the line under it wraps, so nothing is cut */
+.st-mat-label > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

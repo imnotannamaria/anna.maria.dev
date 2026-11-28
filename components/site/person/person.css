@@ -74,12 +74,14 @@
       "stickers stickers stickers stickers";
   }
 }
+/* the weather takes the two rows on the right: the live sky needs the height for its number,
+   its sky and the sun's arc */
 @container (min-width: 940px) {
   .st-bento {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-areas:
-      "list list list rings rings rings rings rings favorites favorites favorites favorites"
       "list list list rings rings rings rings rings weather weather weather weather"
+      "list list list favorites favorites favorites favorites favorites weather weather weather weather"
       "stickers stickers stickers stickers stickers stickers shelf shelf shelf shelf shelf shelf"
       "stickers stickers stickers stickers stickers stickers things things things things things things";
   }

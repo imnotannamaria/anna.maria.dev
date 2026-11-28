@@ -424,13 +424,13 @@
     },
     "things": {
       "label": "everyday things",
-      "aria": "{name}: {tagline}",
       "airpods": "Practically my companions",
       "cup": "Coffee, usually",
       "mac": "Where most of this gets made",
       "guitar": "Badly, but happily",
       "cupName": "Thermal cup",
-      "guitarName": "Guitar"
+      "guitarName": "Guitar",
+      "note": "laid out square"
     },
     "activity": {
       "title": "Today / Activity",
@@ -455,6 +455,19 @@
       "syncedAt": "Synced {when}",
       "install": "Install Shortcut to connect.",
       "later": "Please try again later."
+    },
+    "weather": {
+      "now": "{time} there right now",
+      "phase": {
+        "dawn": "dawn",
+        "day": "day",
+        "dusk": "dusk",
+        "night": "night"
+      },
+      "feels": "feels {n}°",
+      "wind": "wind {n} km/h",
+      "humidity": "humidity {n}%",
+      "noAnswer": "The weather did not answer."
     }
   },
   "professional": {

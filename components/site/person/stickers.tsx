@@ -6,6 +6,7 @@ import { StickerIcon } from "@phosphor-icons/react"
 import { motion, useMotionValue } from "motion/react"
 import Image, { type StaticImageData } from "next/image"
 import { useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react"
+import { siApple } from "simple-icons"
 import { Tip } from "@/components/ui/tip"
 import { STICKER } from "@/components/site/sticker"
 import { Tile } from "@/components/site/tile"
@@ -17,80 +18,68 @@ import galadriel from "@/components/site/person/stickers/galadriel.png"
 import pernambuco from "@/components/site/person/stickers/pernambuco.png"
 import "./stickers.css"
 
-const cutout = (src: StaticImageData, width: number) => (
-  <Image src={src} alt="" width={width} sizes={`${width}px`} draggable={false} />
-)
-
 type Sticker = {
   /** Also the key of its caption in the messages. */
   id: "pe" | "galadriel" | "dany" | "bosco" | "cherry" | "cherryColby"
-
   art: ReactNode
-
   diecut?: boolean
+  /** where it sits on the lid, in % of it, and its tilt */
   x: string
   y: string
   tilt: number
 }
 
+/** A cut-out picture, with a streak of gloss masked to its own outline. */
+const cutout = (src: StaticImageData, width: number) => (
+  <span className="st-vinyl">
+    <Image src={src} alt="" width={width} sizes={`${width * 2}px`} draggable={false} />
+    <span
+      className="st-gloss"
+      aria-hidden
+      style={{ "--mask": `url(${src.src})` } as CSSProperties}
+    />
+  </span>
+)
+
+/* Around the logo, the way people leave it showing. */
 const STICKERS: Sticker[] = [
   {
     id: "pe",
     // the real flag, a rectangle: it sits on the sticker's white backing, which is its border
     art: (
-      <Image
-        src={pernambuco}
-        alt=""
-        width={80}
-        sizes="80px"
-        draggable={false}
-        className="rounded-[8px]"
-      />
+      <span className="st-vinyl">
+        <Image
+          src={pernambuco}
+          alt=""
+          width={80}
+          sizes="160px"
+          draggable={false}
+          className="rounded-[8px]"
+        />
+        <span className="st-gloss" data-shape="flag" aria-hidden />
+      </span>
     ),
-    x: "4%",
-    y: "4%",
-    tilt: -6,
+    x: "6%",
+    y: "10%",
+    tilt: -8,
   },
-  {
-    id: "galadriel",
-    art: cutout(galadriel, 90),
-    diecut: true,
-    x: "56%",
-    y: "2%",
-    tilt: 5,
-  },
-  {
-    id: "dany",
-    art: cutout(dany, 90),
-    diecut: true,
-    x: "30%",
-    y: "30%",
-    tilt: -3,
-  },
-  {
-    id: "bosco",
-    art: cutout(bosco, 90),
-    diecut: true,
-    x: "2%",
-    y: "56%",
-    tilt: 4,
-  },
-  {
-    id: "cherry",
-    art: cutout(cherry, 90),
-    diecut: true,
-    x: "60%",
-    y: "54%",
-    tilt: -5,
-  },
+  { id: "galadriel", art: cutout(galadriel, 86), diecut: true, x: "70%", y: "8%", tilt: 7 },
+  { id: "dany", art: cutout(dany, 86), diecut: true, x: "8%", y: "52%", tilt: 4 },
+  { id: "bosco", art: cutout(bosco, 86), diecut: true, x: "70%", y: "54%", tilt: -5 },
+  { id: "cherry", art: cutout(cherry, 86), diecut: true, x: "38%", y: "62%", tilt: -3 },
   {
     id: "cherryColby",
     // the gamer tag, as a seal: still here, since the sticker itself is what moves
-    art: <SiteSeal id="cherry" still size={84} />,
+    art: (
+      <span className="st-vinyl">
+        <SiteSeal id="cherry" still size={82} />
+        <span className="st-gloss" data-shape="round" aria-hidden />
+      </span>
+    ),
     diecut: true,
-    x: "30%",
-    y: "70%",
-    tilt: 4,
+    x: "38%",
+    y: "4%",
+    tilt: 9,
   },
 ]
 
@@ -174,34 +163,45 @@ function Sticker({
   )
 }
 
+/**
+ * The stickers on the lid of her MacBook, closed and seen from above: space black, the hinge at
+ * the back, the notch for a thumb at the front, the logo in the middle. Drag them around it.
+ */
 export function Stickers() {
-  const stage = useRef<HTMLDivElement>(null)
+  const lid = useRef<HTMLDivElement>(null)
   const [order, setOrder] = useState<Record<string, number>>({})
   const topmost = useRef(1)
   const t = useTranslations("person.stickers")
 
   return (
     <Tile label={t("label")} icon={<StickerIcon />} note={t("note")}>
-      <div ref={stage} className="relative min-h-[320px] flex-1">
-        {STICKERS.map((item) => (
-          <Sticker
-            key={item.id}
-            caption={t(item.id)}
-            diecut={item.diecut}
-            bounds={stage}
-            front={order[item.id] ?? 1}
-            x={item.x}
-            y={item.y}
-            tilt={item.tilt}
-            onGrab={() => {
-              topmost.current += 1
-              const z = topmost.current
-              setOrder((before) => ({ ...before, [item.id]: z }))
-            }}
-          >
-            {item.art}
-          </Sticker>
-        ))}
+      <div className="st-desk">
+        <div ref={lid} className="st-mac">
+          <span className="st-mac-hinge" aria-hidden />
+          <span className="st-mac-notch" aria-hidden />
+          <svg className="st-mac-logo" viewBox="0 0 24 24" aria-hidden>
+            <path d={siApple.path} />
+          </svg>
+          {STICKERS.map((item) => (
+            <Sticker
+              key={item.id}
+              caption={t(item.id)}
+              diecut={item.diecut}
+              bounds={lid}
+              front={order[item.id] ?? 1}
+              x={item.x}
+              y={item.y}
+              tilt={item.tilt}
+              onGrab={() => {
+                topmost.current += 1
+                const z = topmost.current
+                setOrder((before) => ({ ...before, [item.id]: z }))
+              }}
+            >
+              {item.art}
+            </Sticker>
+          ))}
+        </div>
       </div>
     </Tile>
   )
