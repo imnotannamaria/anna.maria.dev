@@ -131,7 +131,11 @@
 .st-tl-card:hover {
   border-color: var(--fg-brand);
 }
+/* the company: its mark on a plate, then its name */
 .st-tl-org {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--fg-brand-text);
   letter-spacing: 0.08em;
   text-transform: uppercase;

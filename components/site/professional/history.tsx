@@ -11,6 +11,7 @@ import { SegmentedControl } from "@/app/components/entrepta/segmented-control"
 import { TechBadge } from "@/components/about/tech-badge"
 import { EASE_OUT, revealViewport } from "@/lib/motion"
 import { axis, hasStarted, isCurrent, period, type Entry } from "./career"
+import { OrgMark } from "./org-mark"
 import { CareerColumn } from "./career-column"
 
 type Mode = "timeline" | "byYear"
@@ -174,6 +175,7 @@ export function History({
                       }
                     >
                       <motion.span layout={reduce ? false : "position"} className="st-hist-label">
+                        <OrgMark id={entry.id} size={22} />
                         <span className="shrink-0 font-medium text-[var(--fg-primary)]">
                           {entry.org}
                         </span>

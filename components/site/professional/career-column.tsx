@@ -1,6 +1,7 @@
 "use client"
 
 import { useLocale, useTranslations } from "next-intl"
+import { OrgMark } from "./org-mark"
 import { isCurrent, type Entry, type EntryId, type Month } from "./career"
 import "./career-column.css"
 
@@ -115,7 +116,10 @@ export function CareerColumn({
               onClick={() => onOpen(entry.id)}
               style={{ top: box.top + 4, height: (pill ? PILL : box.height) - 8 }}
             >
-              <span className="st-tl-org text-mono-xs font-mono">{entry.org}</span>
+              <span className="st-tl-org text-mono-xs font-mono">
+                <OrgMark id={entry.id} size={20} />
+                {entry.org}
+              </span>
               <span className="st-tl-what">
                 <span className="text-heading-md font-serif">{career(`${entry.id}.role`)}</span>
                 <span className="st-tl-dates text-mono-xs font-mono">
