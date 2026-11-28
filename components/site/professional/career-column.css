@@ -79,6 +79,21 @@
     color-mix(in srgb, var(--fg-brand) 22%, transparent) 2px 8px
   );
 }
+/* on white the brand weighs more: the stripes go softer, so the name over them reads */
+:root[data-mode="light"] .st-tl-study {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--fg-brand) 20%, transparent) 0 2px,
+    color-mix(in srgb, var(--fg-brand) 6%, transparent) 2px 8px
+  );
+}
+:root[data-mode="light"] .st-tl-study[data-current] {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--fg-brand) 32%, transparent) 0 2px,
+    color-mix(in srgb, var(--fg-brand) 10%, transparent) 2px 8px
+  );
+}
 .st-tl-study-name {
   position: absolute;
   bottom: 12px;

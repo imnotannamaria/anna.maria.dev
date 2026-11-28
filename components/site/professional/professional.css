@@ -156,6 +156,14 @@
     color-mix(in srgb, var(--fg-brand) 14%, transparent) 2px 8px
   );
 }
+/* on white the brand weighs more: the stripes go softer, so the name over them reads */
+:root[data-mode="light"] .st-hist-bar[data-type="study"] {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--fg-brand) 20%, transparent) 0 2px,
+    color-mix(in srgb, var(--fg-brand) 6%, transparent) 2px 8px
+  );
+}
 .st-hist-bar:hover {
   border-color: var(--fg-brand);
 }
