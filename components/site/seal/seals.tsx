@@ -22,7 +22,6 @@ export const SEAL_IDS = [
   "notYou",
   "bugs",
   "top",
-  "notAi",
   "since",
   "quiet",
   "cherry",
@@ -233,26 +232,6 @@ function useSeal(id: SealId, value?: string): Art {
             <text className="a accent mono" x="80" y="87" textAnchor="middle" fontSize="19">
               {t("topHover")}
             </text>
-          </>
-        ),
-      }
-    case "notAi":
-      return {
-        hover: "show",
-        text: t("notAi"),
-        art: (
-          <>
-            <Disc face="dark" inner="line" />
-            <Ring text={t("notAi")} />
-            <text x="80" y="96" textAnchor="middle" fontSize="40" className="ink serif">
-              30&apos;
-            </text>
-            <path
-              className="a accent-line"
-              d="M54 88 L106 72"
-              strokeWidth="7"
-              strokeLinecap="round"
-            />
           </>
         ),
       }

@@ -8,7 +8,6 @@ import { getPostReadingStats, getPublishedPosts } from "@/lib/velite"
 import { readDate, type Note } from "./note"
 import { NoteSlips } from "./note-slips"
 import "./notes.css"
-import { SealSpot } from "@/components/site/seal/seals"
 
 function readOpening(slug: string, locale: Locale): string | undefined {
   const file = (...parts: string[]) => join(process.cwd(), "content", "blog", ...parts)
@@ -58,7 +57,6 @@ export function Notes() {
   return (
     <article className="st-room st-notes">
       <header className="relative flex flex-col gap-4">
-        <SealSpot ids={["notAi"]} corner />
         <PageLabel
           icon={<NotePencilIcon aria-hidden size={13} weight="bold" />}
           label={t("label")}

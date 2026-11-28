@@ -449,10 +449,10 @@
       "error": "erro",
       "stale": "desatualizado",
       "ok": "Atualizado",
-      "syncing": "Sincronizando sua atividade…",
-      "noData": "Ainda sem dados. Roda o Atalho no seu iPhone.",
+      "syncing": "Sincronizando a atividade dela…",
+      "noData": "Nenhuma atividade ainda hoje.",
       "failed": "Algo deu errado. Não consegui carregar a atividade de hoje.",
-      "lastSync": "Última sincronização há {hours}h. Roda o Atalho pra atualizar.",
+      "lastSync": "Última sincronização há {hours}h.",
       "move": "Mover",
       "exercise": "Exercício",
       "steps": "Passos",
@@ -460,8 +460,8 @@
       "min": "min",
       "stepsUnit": "passos",
       "syncedAt": "Sincronizado {when}",
-      "install": "Instale o Atalho pra conectar.",
-      "later": "Tenta de novo mais tarde."
+      "install": "Volta mais tarde.",
+      "later": "Tenta de novo daqui a pouco."
     },
     "weather": {
       "now": "{time} lá agora",
@@ -971,7 +971,6 @@
     "bugs": "Abimaela caça bugs",
     "top": "top 10 · rodadas mais rápidas",
     "topHover": "você?",
-    "notAi": "não foi feito com IA em 30 minutos",
     "since": "desde {year}",
     "quiet": "pessoa quieta · trabalho expressivo",
     "cherry": "Cherry Colby",

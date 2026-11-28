@@ -449,10 +449,10 @@
       "error": "error",
       "stale": "stale",
       "ok": "Up to date",
-      "syncing": "Syncing your activity…",
-      "noData": "No data yet. Run the Shortcut on your iPhone.",
-      "failed": "Something went wrong. We couldn't load today's activity.",
-      "lastSync": "Last sync {hours}h ago. Run the Shortcut to update.",
+      "syncing": "Syncing her activity…",
+      "noData": "No activity yet today.",
+      "failed": "Today's activity didn't load.",
+      "lastSync": "Last synced {hours}h ago.",
       "move": "Move",
       "exercise": "Exercise",
       "steps": "Steps",
@@ -460,8 +460,8 @@
       "min": "min",
       "stepsUnit": "steps",
       "syncedAt": "Synced {when}",
-      "install": "Install Shortcut to connect.",
-      "later": "Please try again later."
+      "install": "Check back later today.",
+      "later": "Try again in a bit."
     },
     "weather": {
       "now": "{time} there right now",
@@ -587,12 +587,12 @@
     },
     "fiap": {
       "role": "postgrad in ai engineering",
-      "text": "A postgrad certificate in AI Engineering that covers pretty much the whole modern AI stack, from machine learning fundamentals and computer vision to LLMs, generative AI, prompt engineering, fine-tuning, RAG and LangChain. I should wrap it up around march 2027.",
+      "text": "A postgrad certificate in AI Engineering that covers pretty much the whole modern AI stack, from machine learning fundamentals and computer vision to LLMs, generative AI, prompt engineering, fine-tuning, RAG and LangChain. I should wrap it up around March 2027.",
       "stats": {}
     },
     "descomplica": {
       "role": "bs in information systems",
-      "text": "My bachelor's in Information Systems, finished in december 2025. It covered a bit of everything, from data structures, databases and cloud computing to software design, AI algorithms and data science, which gave me the base to work across the whole product lifecycle.",
+      "text": "My bachelor's in Information Systems, finished in December 2025. It covered a bit of everything, from data structures, databases and cloud computing to software design, AI algorithms and data science, which gave me the base to work across the whole product lifecycle.",
       "stats": {}
     }
   },
@@ -971,7 +971,6 @@
     "bugs": "Abimaela hunts bugs",
     "top": "top 10 · fastest rounds",
     "topHover": "you?",
-    "notAi": "not made with AI in 30 minutes",
     "since": "since {year}",
     "quiet": "quiet person · expressive work",
     "cherry": "Cherry Colby",
