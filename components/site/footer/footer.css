@@ -85,7 +85,7 @@
 }
 
 /* the signature: the license line, centred, and the way to fork */
-/* the last line: the license on the left, the activity on the right; stacked when the two
+/* the last line: the activity on the left, the license on the right; stacked when the two
    stop fitting, both then on the left */
 .st-ft-end {
   display: flex;
@@ -101,19 +101,22 @@
   flex: 1 1 22rem;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 0 0.5ch;
   color: var(--fg-secondary);
+  text-align: right;
 }
 .st-ft-activity {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 10px;
   width: min(100%, 440px);
 }
 @container (max-width: 760px) {
-  .st-ft-activity {
-    align-items: flex-start;
+  .st-ft-license {
+    justify-content: flex-start;
+    text-align: left;
   }
 }
 .st-ft-license del {

@@ -49,7 +49,6 @@
 .st-ac-bar[data-near="0"] {
   opacity: 1 !important;
   transform: scaleY(1.25);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fg-brand) 35%, transparent);
 }
 .st-ac-bar[data-near="1"] {
   opacity: 0.8 !important;
