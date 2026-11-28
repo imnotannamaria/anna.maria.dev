@@ -1,282 +1,212 @@
-"use client"
-
-import { FlaskIcon } from "@phosphor-icons/react"
-import { useState, type ReactNode } from "react"
+import { FlaskIcon, UserIcon } from "@phosphor-icons/react/dist/ssr"
+import { useTranslations } from "next-intl"
+import { getTranslations } from "next-intl/server"
+import Image from "next/image"
+import Link from "next/link"
+import { Suspense, type ReactNode } from "react"
+import { Reveal } from "@/app/components/entrepta/reveal"
 import { Hint } from "@/components/site/hint"
-import { PageLabel, Lede } from "@/components/site/page-header"
+import { Lede, PageLabel } from "@/components/site/page-header"
+import { CameraRoll } from "@/components/site/person/camera-roll"
+import { Favorites } from "@/components/site/person/favorites"
+import { Playlist } from "@/components/site/person/playlist"
+import { Shelf } from "@/components/site/person/shelf"
+import { TILE_SURFACE } from "@/components/site/tile"
+import { TodayActivityCard } from "@/components/wristkit/today-activity-card"
+import { loadTodayActivity } from "@/components/wristkit/today-activity-card/load"
+import type { LogEntry } from "@/lib/log/validation"
+import { cn } from "@/lib/utils"
 import type { Sky, SkyReading } from "./sky-data"
-import { StickerHolo, StickerLid, StickerSlap } from "./stickers-options"
-import { ThingsKnoll, ThingsOrbit, ThingsStories } from "./things-options"
-import { WeatherForecast, WeatherSky, WeatherWindow } from "./weather-options"
+import { StickerLid } from "./stickers-options"
 import { TheBox } from "./the-box"
+import { ThingsKnoll } from "./things-options"
+import { WeatherSky } from "./weather-options"
+import "@/components/site/person/person.css"
 import "./person-lab.css"
 
-type Option = { id: string; name: string; idea: string; good: string; cost: string }
+export type Preview = { sky: Sky | null; at: number | null }
 
-/** One card's round: the legend (recommendation first), then today's next to the options. */
-function Round({
-  n,
-  title,
-  problem,
-  pick,
-  why,
-  options,
-  current,
-  boards,
-  tools,
+/** The rings, as on /person (copied: the page does not export them). */
+async function Rings() {
+  const t = await getTranslations("person")
+  const state = await loadTodayActivity({ tz: "America/Sao_Paulo", goals: { exerciseMinutes: 90 } })
+  return (
+    <Link
+      href="https://wristkit-web.vercel.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t("wristkit")}
+      className="flex h-full flex-col"
+    >
+      <TodayActivityCard state={state} className={cn(TILE_SURFACE, "flex-1 p-4 max-sm:p-4")} />
+    </Link>
+  )
+}
+
+/** /person as it would be, with the picked cards: the bento (version 1) or the box (version 2). */
+function Variant({
+  box,
+  log,
+  sky,
+  preview,
 }: {
-  n: string
-  title: string
-  problem: string
-  pick: string
-  why: string
-  options: Option[]
-  current: ReactNode
-  boards: ReactNode[]
-  tools?: ReactNode
+  box: boolean
+  log: LogEntry[] | null
+  sky: SkyReading | null
+  preview: Preview
 }) {
+  const t = useTranslations("person")
+  const area = (name: string, index: number, child: ReactNode) => (
+    <Reveal index={index} className="st-area" style={{ gridArea: name }}>
+      {child}
+    </Reveal>
+  )
   return (
-    <section className="st-pl-round" id={`round-${n}`}>
-      <header className="st-pl-head">
-        <span className="st-pl-n text-mono-sm font-mono">{n}</span>
-        <h2 className="text-display-md font-serif">{title}</h2>
-        <p className="text-body-lg font-sans text-[var(--fg-secondary)]">{problem}</p>
+    <article className="st-room st-person">
+      <header className="st-me">
+        <div className="st-me-photo">
+          <Image
+            src="/images/avatar.png"
+            alt={t("avatarAlt")}
+            width={280}
+            height={280}
+            sizes="280px"
+            className="st-me-avatar"
+          />
+        </div>
+        <div className="flex flex-col justify-center gap-4">
+          <PageLabel icon={<UserIcon aria-hidden size={13} weight="bold" />} label={t("label")} />
+          <Lede>{t("bio")}</Lede>
+        </div>
+        <div className="st-rolls">
+          <CameraRoll roll="anna" />
+          <CameraRoll roll="food" />
+          <CameraRoll roll="abimaela" />
+        </div>
       </header>
-      <div className="st-pl-legend">
-        <p className="st-pl-pick text-body-md font-sans">
-          <strong className="text-mono-sm font-mono">recomendo {pick}</strong> {why}
-        </p>
-        <ul className="st-pl-options">
-          {options.map((option) => (
-            <li key={option.id}>
-              <span className="st-pl-tag text-mono-sm font-mono">{option.id}</span>
-              <div>
-                <p className="text-mono-sm m-0 font-mono text-[var(--fg-primary)]">{option.name}</p>
-                <p className="text-body-md m-0 font-sans text-[var(--fg-secondary)]">
-                  {option.idea}
-                </p>
-                <p className="text-mono-xs m-0 mt-1 font-mono text-[var(--fg-muted)]">
-                  bom em: {option.good} · custa: {option.cost}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+
+      <div className={box ? "st-bento st-plv-box" : "st-bento st-plv-bento"}>
+        {area("list", 0, <Playlist />)}
+        {area(
+          "rings",
+          1,
+          <Suspense
+            fallback={
+              <TodayActivityCard
+                state={{ kind: "loading" }}
+                className={cn(TILE_SURFACE, "p-4 max-sm:p-4")}
+              />
+            }
+          >
+            <Rings />
+          </Suspense>,
+        )}
+        {area("favorites", 2, <Favorites />)}
+        {area("weather", 3, <WeatherSky reading={sky} preview={preview} />)}
+        <div className="st-area" style={{ gridArea: "shelf" }}>
+          <Shelf entries={log} />
+        </div>
+        {box ? (
+          area("box", 0, <TheBox />)
+        ) : (
+          <>
+            {area("stickers", 0, <StickerLid />)}
+            {area("things", 1, <ThingsKnoll />)}
+          </>
+        )}
       </div>
-      {tools}
-      <div className="st-pl-boards">
-        <Board label="Hoje">{current}</Board>
-        {boards.map((board, i) => (
-          <Board key={options[i]?.id} label={`${options[i]?.id} · ${options[i]?.name}`}>
-            {board}
-          </Board>
-        ))}
-      </div>
-    </section>
+    </article>
   )
 }
 
-function Board({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <figure className="st-pl-board">
-      <figcaption className="text-mono-xs font-mono">{label}</figcaption>
-      <div className="st-pl-frame">{children}</div>
-    </figure>
-  )
-}
-
-const SKIES: (Sky | "real")[] = ["real", "clear", "clouds", "rain", "thunder", "fog"]
-const TIMES = ["agora", "amanhecer", "meio-dia", "pôr do sol", "noite"] as const
-const TIME_AT: Record<(typeof TIMES)[number], number | null> = {
-  agora: null,
-  amanhecer: 5 * 60 + 20,
-  "meio-dia": 12 * 60,
-  "pôr do sol": 17 * 60 + 25,
-  noite: 22 * 60,
-}
+const SKIES = ["clear", "clouds", "rain", "thunder", "fog"] as const
+const TIMES = {
+  amanhecer: "dawn",
+  "meio-dia": "noon",
+  "pôr do sol": "dusk",
+  noite: "night",
+} as const
 
 export function PersonLab({
+  log,
   sky,
-  current,
+  preview,
+  query,
 }: {
+  log: LogEntry[] | null
   sky: SkyReading | null
-  current: { stickers: ReactNode; things: ReactNode; weather: ReactNode }
+  preview: Preview
+  query: { sky?: string; at?: string }
 }) {
-  const [weather, setWeather] = useState<Sky | "real">("real")
-  const [time, setTime] = useState<(typeof TIMES)[number]>("agora")
-  const preview = { sky: weather === "real" ? null : weather, at: TIME_AT[time] }
-
+  const href = (next: { sky?: string; at?: string }) => {
+    const params = new URLSearchParams()
+    const merged = { ...query, ...next }
+    if (merged.sky) params.set("sky", merged.sky)
+    if (merged.at) params.set("at", merged.at)
+    const search = params.toString()
+    return search ? `?${search}` : "?"
+  }
   return (
-    <article className="st-pl">
-      <header className="flex flex-col gap-4">
-        <PageLabel icon={<FlaskIcon aria-hidden size={13} weight="bold" />} label="lab · /person" />
+    <div className="st-pl">
+      <header className="st-pl-intro">
+        <PageLabel
+          icon={<FlaskIcon aria-hidden size={13} weight="bold" />}
+          label="lab · /person, rodada 2"
+        />
         <Lede>
-          Os cartões que estavam simples demais, cada um com três caminhos, e um caminho ousado para
-          a página inteira.
+          As suas escolhas montadas na página inteira, de dois jeitos: no bento, e com os stickers e
+          os everyday things juntos numa caixa.
         </Lede>
         <Hint icon={<FlaskIcon aria-hidden size={13} />}>
-          Tudo aqui é de verdade: arraste, passe o mouse, clique. Só existe em dev e some quando
-          você escolher.
+          Só existe em dev. Arraste, passe o mouse, clique; na caixa, experimente o tidy up.
         </Hint>
-        <nav className="st-pl-nav text-mono-sm font-mono" aria-label="rounds">
-          <a href="#round-01">01 stickers</a>
-          <a href="#round-02">02 everyday things</a>
-          <a href="#round-03">03 o tempo</a>
-          <a href="#round-04">04 a página inteira: a caixa</a>
+        <nav className="st-pl-tools text-mono-xs font-mono" aria-label="weather preview">
+          <span>céu</span>
+          <Link href={href({ sky: "" })} aria-current={!query.sky || undefined}>
+            o de agora
+          </Link>
+          {SKIES.map((value) => (
+            <Link
+              key={value}
+              href={href({ sky: value })}
+              aria-current={query.sky === value || undefined}
+            >
+              {value}
+            </Link>
+          ))}
+          <span>hora</span>
+          <Link href={href({ at: "" })} aria-current={!query.at || undefined}>
+            agora
+          </Link>
+          {Object.entries(TIMES).map(([label, value]) => (
+            <Link
+              key={value}
+              href={href({ at: value })}
+              aria-current={query.at === value || undefined}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <nav className="st-pl-jump text-mono-sm font-mono" aria-label="versions">
+          <a href="#v1">1 · bento: Mac, knolling, céu ao vivo</a>
+          <a href="#v2">2 · a caixa: stickers e coisas juntos</a>
         </nav>
       </header>
 
-      <Round
-        n="01"
-        title="Stickers"
-        problem="Hoje são figurinhas soltas num cartão tracejado: dá pra arrastar, mas nada nelas diz que são adesivos. Sem brilho, sem papel, sem o prazer de descolar."
-        pick="B"
-        why="porque é a que mais parece adesivo de verdade (vinil holográfico que pega a luz quando você mexe) e cada um vira, mostrando o porquê dele no verso. A tampa do Mac (A) é a mais bonita parada; dá pra juntar as duas: holográficos colados na tampa."
-        options={[
-          {
-            id: "A",
-            name: "A tampa do Mac",
-            idea: "Os adesivos colados na tampa de um notebook de alumínio, onde adesivo mora. Arraste para recolar; no hover o vinil brilha e a ponta levanta.",
-            good: "um objeto real, conversa com o Mac do everyday things",
-            cost: "a tampa ocupa o cartão todo, menos espaço para os adesivos respirarem",
-          },
-          {
-            id: "B",
-            name: "Folha holográfica",
-            idea: "Uma cartela de adesivos holográficos: cada um inclina em 3D para o ponteiro, o brilho arco-íris corre por cima, e um clique vira o adesivo e mostra o verso escrito.",
-            good: "o efeito “uau”, e o verso dá lugar para a história de cada um",
-            cost: "não é mais arrastável; o arco-íris é a única cor fora dos tokens (é o próprio material)",
-          },
-          {
-            id: "C",
-            name: "Pode colar",
-            idea: "Uma parede vazia: cada clique cola o próximo adesivo onde você clicou, com um tapa (achata e assenta). Eles se acumulam, tortos, como numa porta de banheiro de bar.",
-            good: "o mais divertido, cada visita faz uma parede diferente",
-            cost: "a parede começa vazia; quem não clica não vê os adesivos",
-          },
-        ]}
-        current={current.stickers}
-        boards={[<StickerLid key="a" />, <StickerHolo key="b" />, <StickerSlap key="c" />]}
-      />
-
-      <Round
-        n="02"
-        title="Everyday things"
-        problem="Quatro objetos em fila e uma linha de texto que muda no hover. Parado, parece uma vitrine sem ninguém olhando. Você pediu algo que ande sozinho."
-        pick="A"
-        why="porque é o carrossel automático que você pediu, com um objeto por vez em destaque e a barra de progresso de stories, que todo mundo já sabe ler. B é a ousada: um carrossel que gira como uma bandeja."
-        options={[
-          {
-            id: "A",
-            name: "Stories",
-            idea: "Um objeto por vez, grande, entrando de lado com mola; quatro barrinhas em cima enchem e passam para o próximo. Pausa no hover, clique nas metades para voltar e avançar.",
-            good: "anda sozinho, cada objeto tem o palco e o nome em serifa",
-            cost: "só se vê um por vez",
-          },
-          {
-            id: "B",
-            name: "A bandeja",
-            idea: "Os objetos numa roda que gira devagar em 3D, o da frente maior e nítido, os de trás menores e no escuro. Clique num para trazê-lo para a frente.",
-            good: "o mais vivo, e mostra os quatro ao mesmo tempo",
-            cost: "mais movimento contínuo na página (para com reduced motion e no hover)",
-          },
-          {
-            id: "C",
-            name: "Knolling",
-            idea: "Os objetos arrumados em ângulo reto sobre uma base de corte, com linhas que puxam uma etiqueta numerada para cada um. Entram caindo um por um.",
-            good: "o mais “objeto real”, lê tudo de uma vez",
-            cost: "não anda sozinho depois da entrada",
-          },
-        ]}
-        current={current.things}
-        boards={[<ThingsStories key="a" />, <ThingsOrbit key="b" />, <ThingsKnoll key="c" />]}
-      />
-
-      <Round
-        n="03"
-        title="O tempo em Pernambuco"
-        problem="Uma foto da praia e a temperatura. Ele lê o tempo de verdade, mas a foto é a mesma de dia, de noite, com sol ou com chuva."
-        pick="A"
-        why="porque é o que mais diz “agora, lá”: a hora correndo, o sol (ou a lua) no arco do dia, e a foto tingida e com chuva ou nuvens de acordo com o tempo real. B é a ousada: um vidro embaçado que você limpa com o mouse."
-        options={[
-          {
-            id: "A",
-            name: "Céu ao vivo",
-            idea: "A foto muda com a hora de lá (amanhecer, dia, pôr do sol, noite com estrelas) e com o tempo (chuva caindo, nuvens passando). A hora corre, e um arco mostra onde o sol está entre o nascer e o pôr.",
-            good: "nunca é o mesmo cartão duas vezes",
-            cost: "mais camadas sobre a foto",
-          },
-          {
-            id: "B",
-            name: "A janela",
-            idea: "A praia vista por uma janela de vidro embaçado (é Pernambuco, é úmido). Passe o mouse para limpar o vidro; ele embaça de volta devagar. A temperatura está escrita no vidro.",
-            good: "a mais tátil, a pessoa brinca",
-            cost: "a foto fica escondida até alguém mexer; em celular é com o dedo",
-          },
-          {
-            id: "C",
-            name: "Previsão",
-            idea: "As próximas doze horas como uma curva de temperatura sobre a foto escurecida, com o ícone de cada hora e a hora de agora em destaque.",
-            good: "a mais útil, de longe",
-            cost: "a mais “app de tempo”, menos você",
-          },
-        ]}
-        tools={
-          <div className="st-pl-tools text-mono-xs font-mono">
-            <span>prévia do céu</span>
-            {SKIES.map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={weather === value}
-                onClick={() => setWeather(value)}
-              >
-                {value === "real" ? "o de agora" : value}
-              </button>
-            ))}
-            <span>hora</span>
-            {TIMES.map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={time === value}
-                onClick={() => setTime(value)}
-              >
-                {value}
-              </button>
-            ))}
-          </div>
-        }
-        current={current.weather}
-        boards={[
-          <WeatherSky key="a" reading={sky} preview={preview} />,
-          <WeatherWindow key="b" reading={sky} preview={preview} />,
-          <WeatherForecast key="c" reading={sky} preview={preview} />,
-        ]}
-      />
-
-      <section className="st-pl-round" id="round-04">
-        <header className="st-pl-head">
-          <span className="st-pl-n text-mono-sm font-mono">04</span>
-          <h2 className="text-display-md font-serif">A página inteira: a caixa</h2>
-          <p className="text-body-lg font-sans text-[var(--fg-secondary)]">
-            A direção ousada, da sua referência: em vez de um bento de cartões, uma caixa de sapato
-            vista de cima com as suas coisas dentro. Fotos, adesivos, os objetos, um cartão-postal
-            com o tempo, o ingresso da música. Tudo se arrasta, e um clique pega a coisa na mão e
-            mostra de perto.
-          </p>
-        </header>
-        <div className="st-pl-legend">
-          <p className="st-pl-pick text-body-md font-sans">
-            <strong className="text-mono-sm font-mono">minha leitura</strong> é a que mais deixa a
-            página com cara de você, e a que mais custa: os cartões ao vivo (playlist, anéis, log)
-            viram objetos dentro da caixa, e no celular a caixa vira uma pilha. Dá para começar
-            menor: a caixa no lugar do topo da página (foto, frase, rolos), e o bento continua
-            embaixo com os cartões novos das rodadas 1 a 3.
-          </p>
-        </div>
-        <TheBox reading={sky} />
+      <section id="v1" className="st-pl-version">
+        <h2 className="st-pl-version-title text-mono-sm font-mono">
+          versão 1 · bento com as escolhas
+        </h2>
+        <Variant box={false} log={log} sky={sky} preview={preview} />
       </section>
-    </article>
+
+      <section id="v2" className="st-pl-version">
+        <h2 className="st-pl-version-title text-mono-sm font-mono">
+          versão 2 · a caixa no lugar dos stickers e dos everyday things
+        </h2>
+        <Variant box log={log} sky={sky} preview={preview} />
+      </section>
+    </div>
   )
 }

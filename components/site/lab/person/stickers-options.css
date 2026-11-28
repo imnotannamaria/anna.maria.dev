@@ -1,4 +1,4 @@
-/* Lab only: the three sticker options. */
+/* Lab only: the stickers on the Mac's lid, and the vinyl the box reuses. */
 
 .st-so-vinyl {
   position: relative;
@@ -16,12 +16,12 @@
   mask: var(--mask) center / contain no-repeat;
   pointer-events: none;
 }
-.st-so-gloss[data-flag],
-.st-so-gloss[data-round] {
+.st-so-gloss[data-flag] {
   mask: none;
   border-radius: 8px;
 }
 .st-so-gloss[data-round] {
+  mask: none;
   border-radius: 50%;
 }
 .st-so-gloss::before {
@@ -36,7 +36,6 @@
   );
   content: "";
   translate: -70% 0;
-  transition: translate 0ms;
 }
 button:hover .st-so-gloss::before,
 button:focus-visible .st-so-gloss::before {
@@ -44,58 +43,66 @@ button:focus-visible .st-so-gloss::before {
   transition: translate 760ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---------------------------------------------------------------- A: the lid */
+/* ---------------------------------------------------------------- the lid */
 
-.st-so-lid {
-  position: relative;
+.st-so-desk {
+  display: grid;
   flex: 1;
-  min-height: 320px;
-  overflow: hidden;
-  border-radius: 18px;
+  place-items: center;
+  padding: 8px 4px 14px;
+}
+/* her Mac is space black, so the lid is the same in both modes: a real object, like a photo.
+   A 14" lid is about 31 × 22 cm */
+.st-so-mac {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.41;
+  border-radius: 4.5% / 6.4%;
   background:
-    radial-gradient(120% 90% at 28% 8%, rgb(255 255 255 / 0.09), transparent 55%),
-    linear-gradient(160deg, var(--zinc-700), var(--zinc-800) 45%, var(--zinc-900));
+    linear-gradient(118deg, transparent 32%, rgb(255 255 255 / 0.05) 44%, transparent 58%),
+    radial-gradient(90% 70% at 30% 20%, rgb(255 255 255 / 0.06), transparent 60%),
+    linear-gradient(165deg, #2e2f33, #232427 45%, #1b1b1e);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.12),
-    inset 0 -1px 0 rgb(0 0 0 / 0.4),
-    0 14px 30px rgb(0 0 0 / 0.3);
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    inset 0 1.5px 0 rgb(255 255 255 / 0.14),
+    inset 0 -2px 3px rgb(0 0 0 / 0.55),
+    0 1px 0 #0d0d0f,
+    0 22px 34px -10px rgb(0 0 0 / 0.55);
 }
-:root[data-mode="light"] .st-so-lid {
-  background:
-    radial-gradient(120% 90% at 28% 8%, rgb(255 255 255 / 0.7), transparent 55%),
-    linear-gradient(160deg, var(--zinc-200), var(--zinc-300) 50%, var(--zinc-400));
-}
-/* brushed aluminium: hairlines, very faint */
-.st-so-lid::before {
+/* the hinge along the back edge */
+.st-so-mac-hinge {
   position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px);
-  content: "";
-  pointer-events: none;
+  top: 0;
+  right: 9%;
+  left: 9%;
+  height: 3.4%;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(#0e0e10, #1f1f22);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
 }
-/* where a logo would be: a soft glow, the brand's */
-.st-so-lid-mark {
+/* the notch for a thumb on the front edge */
+.st-so-mac-notch {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 15%;
+  height: 2.6%;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(#141416, #0b0b0c);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.6);
+  translate: -50% 0;
+}
+/* the logo: polished into the matte metal, catching a little light */
+.st-so-mac-logo {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 46px;
-  height: 46px;
-  margin: -23px 0 0 -23px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--fg-brand) 55%, transparent),
-    transparent 70%
-  );
-  opacity: 0.7;
+  width: 11%;
+  translate: -50% -54%;
+  fill: #3c3d42;
+  filter: drop-shadow(0 -0.5px 0 rgb(255 255 255 / 0.12)) drop-shadow(0 1px 0 rgb(0 0 0 / 0.6));
 }
-.st-so-lid-hinge {
-  position: absolute;
-  inset: auto 14% 0;
-  height: 6px;
-  border-radius: 6px 6px 0 0;
-  background: rgb(0 0 0 / 0.35);
-}
+
 .st-so-lid-item {
   position: absolute;
   display: block;
@@ -107,31 +114,24 @@ button:focus-visible .st-so-gloss::before {
 .st-so-lid-item:active {
   cursor: grabbing;
 }
-.st-so-lid-item > .st-sticker,
-.st-so-lid-item > .st-so-vinyl {
-  transition:
-    translate 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 260ms ease;
+.st-so-lid-item > :first-child {
+  transition: translate 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* the corner lifts: the sticker rises a hair off the lid */
-.st-so-lid-item:hover > .st-sticker,
-.st-so-lid-item:hover > .st-so-vinyl {
+.st-so-lid-item:hover > :first-child {
   translate: 0 -3px;
 }
 .st-so-lid-caption {
   position: absolute;
-  top: calc(100% + 4px);
+  top: calc(100% + 6px);
   left: 50%;
-  padding: 2px 10px;
+  padding: 3px 10px;
   border-radius: var(--radius-full);
   background: var(--bg-overlay);
   color: var(--fg-primary);
-  font-style: italic;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
   translate: -50% -4px;
-  rotate: calc(var(--tilt, 0deg) * -1);
   transition:
     opacity 180ms ease,
     translate 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -140,241 +140,4 @@ button:focus-visible .st-so-gloss::before {
 .st-so-lid-item:focus-visible .st-so-lid-caption {
   opacity: 1;
   translate: -50% 0;
-}
-
-/* ---------------------------------------------------------------- B: holo sheet */
-
-.st-so-sheet {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px;
-  border-radius: 14px;
-  background:
-    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 0) 0 0 / 12px 12px,
-    var(--zinc-900);
-  box-shadow: inset 0 0 0 1px var(--zinc-800);
-}
-:root[data-mode="light"] .st-so-sheet {
-  background:
-    radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.05) 1px, transparent 0) 0 0 / 12px 12px,
-    var(--zinc-100);
-  box-shadow: inset 0 0 0 1px var(--zinc-200);
-}
-.st-so-sheet-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0;
-  color: var(--fg-muted);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.st-so-sheet-grid {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.st-so-slot {
-  display: grid;
-  place-items: center;
-  min-height: 128px;
-  border: 1px dashed var(--border-strong);
-  border-radius: 16px;
-}
-.st-so-holo {
-  --px: 0.5;
-  --py: 0.5;
-  display: block;
-  border-radius: 12px;
-  perspective: 600px;
-}
-.st-so-holo-turn {
-  position: relative;
-  display: grid;
-  place-items: center;
-  transform-style: preserve-3d;
-  transform: rotateX(calc((0.5 - var(--py)) * 22deg)) rotateY(calc((var(--px) - 0.5) * 26deg));
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.st-so-holo:hover .st-so-holo-turn {
-  transition-duration: 90ms;
-}
-.st-so-holo[data-flipped] .st-so-holo-turn {
-  transform: rotateY(180deg);
-  transition-duration: 620ms;
-}
-.st-so-holo-face,
-.st-so-holo-back {
-  grid-area: 1 / 1;
-  backface-visibility: hidden;
-}
-.st-so-holo-face {
-  transition: filter 200ms ease;
-}
-.st-so-holo:hover .st-so-holo-face {
-  filter: drop-shadow(0 14px 14px rgb(0 0 0 / 0.35));
-}
-.st-so-holo-back {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 118px;
-  min-height: 110px;
-  padding: 10px;
-  border-radius: 12px;
-  background: var(--zinc-50);
-  color: var(--zinc-900);
-  text-align: center;
-  transform: rotateY(180deg);
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.3);
-}
-.st-so-holo-back > .font-serif {
-  font-style: italic;
-  line-height: 1.15;
-}
-.st-so-holo-no {
-  color: var(--zinc-500);
-  letter-spacing: 0.1em;
-}
-/* the foil: a rainbow masked to the sticker, dodged into the picture, sliding with the pointer;
-   at rest it shimmers on its own, faintly. The rainbow is the material itself, the one colour
-   here that is not a token */
-.st-so-foil {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  mask: var(--mask) center / contain no-repeat;
-  mix-blend-mode: color-dodge;
-  opacity: 0.32;
-  pointer-events: none;
-  transition: opacity 220ms ease;
-}
-.st-so-foil[data-flag] {
-  mask: none;
-  border-radius: 8px;
-}
-.st-so-foil[data-round] {
-  mask: none;
-  border-radius: 50%;
-}
-.st-so-foil::before,
-.st-so-foil::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-}
-.st-so-foil::before {
-  background: linear-gradient(
-    115deg,
-    #ff7ac6 0%,
-    #ffd36e 18%,
-    #7cf9c7 36%,
-    #6ecbff 54%,
-    #b28dff 72%,
-    #ff7ac6 90%
-  );
-  background-size: 300% 300%;
-  background-position: calc(var(--px) * 100%) calc(var(--py) * 100%);
-  animation: st-so-shimmer 7s ease-in-out infinite alternate;
-}
-.st-so-foil::after {
-  background: radial-gradient(
-    circle at calc(var(--px) * 100%) calc(var(--py) * 100%),
-    rgb(255 255 255 / 0.8),
-    transparent 45%
-  );
-  mix-blend-mode: overlay;
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-.st-so-holo:hover .st-so-foil {
-  opacity: 0.75;
-}
-.st-so-holo:hover .st-so-foil::before {
-  animation: none;
-}
-.st-so-holo:hover .st-so-foil::after {
-  opacity: 1;
-}
-@keyframes st-so-shimmer {
-  to {
-    background-position: 100% 100%;
-  }
-}
-
-/* ---------------------------------------------------------------- C: slap */
-
-.st-so-wall {
-  position: relative;
-  flex: 1;
-  min-height: 320px;
-  overflow: hidden;
-  border-radius: 12px;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 39px, var(--border-subtle) 39px 40px),
-    repeating-linear-gradient(90deg, transparent 0 79px, var(--border-subtle) 79px 80px);
-}
-.st-so-wall-hit {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  cursor: crosshair;
-}
-.st-so-wall-empty {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin: 0;
-  color: var(--fg-secondary);
-  font-style: italic;
-  pointer-events: none;
-}
-.st-so-wall-empty > span {
-  color: var(--fg-muted);
-  font-style: normal;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.st-so-slapped {
-  position: absolute;
-  z-index: 1;
-  translate: -50% -50%;
-  pointer-events: none;
-}
-.st-so-wall-said {
-  position: absolute;
-  bottom: 10px;
-  left: 12px;
-  z-index: 2;
-  margin: 0;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  background: var(--bg-overlay);
-  color: var(--fg-secondary);
-  pointer-events: none;
-}
-.st-so-wall-said:empty {
-  display: none;
-}
-.st-so-peel {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--fg-secondary);
-}
-.st-so-peel:hover {
-  color: var(--fg-primary);
 }

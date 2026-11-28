@@ -1,28 +1,44 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { PersonLab } from "@/components/site/lab/person/person-lab"
-import { readSky } from "@/components/site/lab/person/sky-data"
-import { Stickers } from "@/components/site/person/stickers"
-import { Things } from "@/components/site/person/things"
-import { Weather } from "@/components/site/person/weather"
+import { readSky, type Sky } from "@/components/site/lab/person/sky-data"
+import { entriesIn } from "@/lib/log/locale"
+import { getPublishedEntries } from "@/lib/log/queries"
 import { pageLocale, type LocaleParams } from "@/lib/i18n/page"
 
 /**
- * Throwaway discovery: /person with more life. Three options for each of the three cards Anna
- * named (stickers, everyday things, the weather) against today's, and one bold direction for the
- * whole page. Dev only, deleted once she picks.
+ * Throwaway discovery, round 2: /person with the cards Anna picked (the Mac lid, the knolling,
+ * the live sky), as the bento and as a box. Dev only, deleted once she picks.
  */
 export const metadata: Metadata = { robots: { index: false, follow: false } }
 export const dynamic = "force-dynamic"
 
-export default async function Page({ params }: LocaleParams) {
-  await pageLocale(params)
+const SKIES: Sky[] = ["clear", "clouds", "fog", "rain", "thunder"]
+const AT: Record<string, number> = {
+  dawn: 5 * 60 + 20,
+  noon: 12 * 60,
+  dusk: 17 * 60 + 25,
+  night: 22 * 60,
+}
+
+export default async function Page({
+  params,
+  searchParams,
+}: LocaleParams & { searchParams: Promise<{ sky?: string; at?: string }> }) {
+  const locale = await pageLocale(params)
   if (process.env.NODE_ENV === "production") notFound()
-  const sky = await readSky()
+  const query = await searchParams
+  const [sky, entries] = await Promise.all([readSky(), getPublishedEntries().catch(() => null)])
+  const preview = {
+    sky: SKIES.find((value) => value === query.sky) ?? null,
+    at: query.at ? (AT[query.at] ?? null) : null,
+  }
   return (
     <PersonLab
+      log={entriesIn(entries, locale)}
       sky={sky}
-      current={{ stickers: <Stickers />, things: <Things />, weather: <Weather /> }}
+      preview={preview}
+      query={{ sky: query.sky, at: query.at }}
     />
   )
 }

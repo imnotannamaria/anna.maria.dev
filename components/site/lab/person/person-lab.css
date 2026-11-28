@@ -1,153 +1,110 @@
-/* Lab only: the discovery's frame. Deleted with it. */
+/* Lab only: the frame around the two versions, and the two bentos. Deleted with the lab. */
 
 .st-pl {
-  container-type: inline-size;
   display: flex;
   flex-direction: column;
-  gap: 72px;
+  gap: 64px;
+}
+.st-pl-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
   max-width: var(--st-width);
   margin-inline: auto;
 }
-.st-pl-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.st-pl-nav a {
-  padding: 5px 12px;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-full);
-  color: var(--fg-secondary);
-  transition:
-    border-color 160ms var(--ease-out),
-    color 160ms var(--ease-out);
-}
-.st-pl-nav a:hover {
-  border-color: var(--border-brand-strong);
-  color: var(--fg-primary);
-}
-
-.st-pl-round {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  scroll-margin-top: 96px;
-}
-.st-pl-head {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 760px;
-}
-.st-pl-head h2,
-.st-pl-head p {
-  margin: 0;
-}
-.st-pl-n {
-  color: var(--fg-brand-text);
-}
-
-.st-pl-legend {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 18px 20px;
-  border: 1px dashed var(--border-brand-strong);
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--fg-brand) 6%, transparent);
-}
-.st-pl-pick {
-  margin: 0;
-  color: var(--fg-secondary);
-}
-.st-pl-pick strong {
-  margin-right: 6px;
-  color: var(--fg-brand-text);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.st-pl-options {
-  display: grid;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-@container (min-width: 900px) {
-  .st-pl-options {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.st-pl-options li {
-  display: flex;
-  gap: 12px;
-}
-.st-pl-tag {
-  display: grid;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  place-items: center;
-  border-radius: var(--radius-full);
-  background: var(--fg-brand);
-  color: var(--fg-on-brand);
-}
-
-.st-pl-tools {
+.st-pl-tools,
+.st-pl-jump {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   color: var(--fg-muted);
 }
-.st-pl-tools span {
+.st-pl-tools > span {
   margin: 0 4px 0 10px;
-  text-transform: uppercase;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.st-pl-tools span:first-child {
+.st-pl-tools > span:first-child {
   margin-left: 0;
 }
-.st-pl-tools button {
+.st-pl-tools a,
+.st-pl-jump a {
   padding: 4px 10px;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-full);
   color: var(--fg-secondary);
 }
-.st-pl-tools button[aria-pressed="true"] {
+.st-pl-tools a[aria-current],
+.st-pl-jump a:hover {
   border-style: solid;
   border-color: var(--border-brand-strong);
   background: color-mix(in srgb, var(--fg-brand) 14%, transparent);
   color: var(--fg-primary);
 }
-
-/* the boards: today's and the three options, each at the card's real width in the bento */
-.st-pl-boards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px 20px;
+.st-pl-version {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 28px;
+  border-top: 1px dashed var(--border-brand-strong);
+  scroll-margin-top: 80px;
 }
-@container (min-width: 900px) {
-  .st-pl-boards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.st-pl-version-title {
+  width: 100%;
+  max-width: var(--st-width);
+  margin: 0 auto;
+  color: var(--fg-brand-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* version 2: the box takes the whole width under the log */
+.st-bento.st-plv-box {
+  grid-template-areas: "list" "rings" "favorites" "weather" "shelf" "box";
+}
+@container (min-width: 620px) {
+  .st-bento.st-plv-box {
+    grid-template-areas:
+      "list list favorites favorites"
+      "list list weather weather"
+      "rings rings rings rings"
+      "shelf shelf shelf shelf"
+      "box box box box";
   }
 }
-.st-pl-board {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0;
+@container (min-width: 940px) {
+  .st-bento.st-plv-box {
+    grid-template-areas:
+      "list list list rings rings rings rings rings weather weather weather weather"
+      "list list list favorites favorites favorites favorites favorites weather weather weather weather"
+      "shelf shelf shelf shelf shelf shelf shelf shelf shelf shelf shelf shelf"
+      "box box box box box box box box box box box box";
+  }
 }
-.st-pl-board figcaption {
-  color: var(--fg-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.st-bento.st-plv-bento {
+  grid-template-areas: "list" "rings" "favorites" "weather" "shelf" "things" "stickers";
 }
-.st-pl-frame {
-  display: flex;
-  flex-direction: column;
-  min-height: 380px;
+@container (min-width: 620px) {
+  .st-bento.st-plv-bento {
+    grid-template-areas:
+      "list list favorites favorites"
+      "list list weather weather"
+      "rings rings rings rings"
+      "shelf shelf shelf shelf"
+      "things things things things"
+      "stickers stickers stickers stickers";
+  }
 }
-.st-pl-frame > * {
-  flex: 1;
+
+/* version 1, wide (last, so it wins over the narrower ones above): today's grid, with a taller weather cell so the live sky has room */
+@container (min-width: 940px) {
+  .st-bento.st-plv-bento {
+    grid-template-areas:
+      "list list list rings rings rings rings rings weather weather weather weather"
+      "list list list favorites favorites favorites favorites favorites weather weather weather weather"
+      "stickers stickers stickers stickers stickers stickers shelf shelf shelf shelf shelf shelf"
+      "stickers stickers stickers stickers stickers stickers things things things things things things";
+  }
 }

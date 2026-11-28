@@ -5,7 +5,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 380px;
+  min-height: 260px;
   overflow: hidden;
 }
 .st-wo-photo {
@@ -265,201 +265,18 @@
   opacity: 0.85;
 }
 
-/* ---------------------------------------------------------------- B: the window */
-
-.st-wo-window-card {
-  padding: 5px;
+/* in the bento's narrow cell: the number, the sky and the arc; the chips only where there is room */
+.st-wo-card {
+  container-type: inline-size;
 }
-.st-wo-window {
-  position: relative;
-  flex: 1;
-  padding: 10px;
-  border-radius: 8px;
-  background: linear-gradient(160deg, var(--zinc-300), var(--zinc-500));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.4),
-    0 6px 16px rgb(0 0 0 / 0.3);
-}
-:root:not([data-mode="light"]) .st-wo-window {
-  background: linear-gradient(160deg, var(--zinc-600), var(--zinc-800));
-}
-.st-wo-glass {
-  position: relative;
-  height: 100%;
-  min-height: 300px;
-  overflow: hidden;
-  border-radius: 3px;
-  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.5);
-  cursor: grab;
-}
-.st-wo-glass .st-wo-photo {
-  inset: 0;
-  border-radius: 0;
-}
-/* the fogged copy: blurred and pale, masked by the canvas (unmasked, the glass is all fog) */
-.st-wo-fogged {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  pointer-events: none;
-}
-/* scaled a little so the blur's soft edge falls outside the glass */
-.st-wo-fogged > img {
-  filter: blur(9px) brightness(1.25) saturate(0.6);
-  scale: 1.08;
-}
-.st-wo-fogged::after {
-  position: absolute;
-  inset: 0;
-  background: rgb(225 232 240 / 0.38);
-  content: "";
-}
-.st-wo-mullion {
-  position: absolute;
-  inset: 10px;
-  pointer-events: none;
-}
-.st-wo-mullion::before,
-.st-wo-mullion::after {
-  position: absolute;
-  background: inherit;
-  content: "";
-}
-.st-wo-mullion::before {
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 8px;
-  margin-left: -4px;
-  background: linear-gradient(90deg, var(--zinc-500), var(--zinc-400), var(--zinc-500));
-  box-shadow: 0 0 8px rgb(0 0 0 / 0.4);
-}
-.st-wo-mullion::after {
-  top: 50%;
-  right: 0;
-  left: 0;
-  height: 8px;
-  margin-top: -4px;
-  background: linear-gradient(var(--zinc-500), var(--zinc-400), var(--zinc-500));
-  box-shadow: 0 0 8px rgb(0 0 0 / 0.4);
-}
-:root:not([data-mode="light"]) .st-wo-mullion::before {
-  background: linear-gradient(90deg, var(--zinc-700), var(--zinc-600), var(--zinc-700));
-}
-:root:not([data-mode="light"]) .st-wo-mullion::after {
-  background: linear-gradient(var(--zinc-700), var(--zinc-600), var(--zinc-700));
-}
-/* drops on the glass, sliding down now and then */
-.st-wo-drops > i {
-  position: absolute;
-  top: calc(var(--i) * 9%);
-  left: calc(8% + var(--i) * 10%);
-  width: 7px;
-  height: 9px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    rgb(255 255 255 / 0.9),
-    rgb(255 255 255 / 0.15) 60%
-  );
-  box-shadow: 0 1px 1px rgb(0 0 0 / 0.25);
-  animation: st-wo-slide calc(5s + var(--i) * 0.7s) ease-in infinite;
-  animation-delay: calc(var(--i) * -1.3s);
-}
-@keyframes st-wo-slide {
-  0%,
-  40% {
-    translate: 0 0;
+@container (max-width: 460px) {
+  .st-wo-chips {
+    display: none;
   }
-  100% {
-    translate: 0 420px;
+  .st-wo-arc {
+    width: 112px;
   }
-}
-.st-wo-sill {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 0;
-  padding: 10px 6px 4px;
-  color: var(--fg-secondary);
-}
-.st-wo-sill > span:last-child {
-  color: var(--fg-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-/* ---------------------------------------------------------------- C: forecast */
-
-.st-wo-dim > img {
-  filter: brightness(0.42) saturate(0.8);
-}
-.st-wo-fc {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 16px;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
-}
-.st-wo-chart {
-  position: relative;
-}
-.st-wo-chart svg {
-  position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
-  height: 84px;
-  overflow: visible;
-}
-.st-wo-line {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 2;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.st-wo-hours {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.st-wo-hours li {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding-top: 96px;
-  opacity: 0.85;
-}
-.st-wo-dot {
-  position: absolute;
-  top: var(--y);
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
-  border-radius: 50%;
-  background: #ffffff;
-}
-.st-wo-hours li[data-now] {
-  opacity: 1;
-}
-.st-wo-hours li[data-now] .st-wo-dot {
-  width: 13px;
-  height: 13px;
-  margin-top: -6.5px;
-  border: 2px solid #ffffff;
-  background: var(--fg-brand);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg-brand) 35%, transparent);
-}
-@container (max-width: 520px) {
-  .st-wo-hours li:nth-child(even) > :not(.st-wo-dot) {
-    visibility: hidden;
+  .st-wo-bottom {
+    padding-top: 28px;
   }
 }
