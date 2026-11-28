@@ -134,8 +134,11 @@
    A pill with a band of the brand running round its border: a fixed conic gradient, turned,
    so it composites. */
 
+/* the pill keeps its own height: centred in the row, never stretched to it (stretched, its
+   text sat at the top) */
 .st-nc {
   display: flex;
+  align-items: center;
   justify-content: center;
   min-height: 72px;
   margin-top: 56px;
