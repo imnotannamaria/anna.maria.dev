@@ -29,6 +29,7 @@ import { Polaroid } from "@/components/site/polaroid"
 import { Tape } from "@/components/site/tape"
 import { Door } from "./door"
 import "./home.css"
+import { SealSpot } from "@/components/site/seal/seals"
 
 const ICON: Record<PageId, ReactNode> = {
   home: <HouseLineIcon aria-hidden size={13} weight="bold" />,
@@ -161,8 +162,9 @@ export function Home() {
 
   return (
     <article className="st-room st-screen">
-      <header className="flex flex-col gap-4">
+      <header className="relative flex flex-col gap-4">
         <PageHeader icon={ICON.home} label={t("label")} />
+        <SealSpot ids={["end", "lang", "dark"]} corner />
         <h2 className="st-hm-name font-serif text-[var(--fg-primary)]">{siteConfig.name}</h2>
 
         {/* the years are left as the sum, on purpose: the joke is that you do the maths */}

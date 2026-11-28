@@ -9,6 +9,7 @@ import { useRef, useState, type CSSProperties, type ReactNode, type RefObject } 
 import { Tip } from "@/components/ui/tip"
 import { STICKER } from "@/components/site/sticker"
 import { Tile } from "@/components/site/tile"
+import { SiteSeal } from "@/components/site/seal/seals"
 import bosco from "@/components/site/person/stickers/bosco.png"
 import cherry from "@/components/site/person/stickers/cherry.png"
 import dany from "@/components/site/person/stickers/dany.png"
@@ -22,7 +23,7 @@ const cutout = (src: StaticImageData, width: number) => (
 
 type Sticker = {
   /** Also the key of its caption in the messages. */
-  id: "pe" | "galadriel" | "dany" | "bosco" | "cherry"
+  id: "pe" | "galadriel" | "dany" | "bosco" | "cherry" | "cherryColby"
 
   art: ReactNode
 
@@ -81,6 +82,15 @@ const STICKERS: Sticker[] = [
     x: "60%",
     y: "54%",
     tilt: -5,
+  },
+  {
+    id: "cherryColby",
+    // the gamer tag, as a seal: still here, since the sticker itself is what moves
+    art: <SiteSeal id="cherry" still size={84} />,
+    diecut: true,
+    x: "30%",
+    y: "70%",
+    tilt: 4,
   },
 ]
 

@@ -21,6 +21,7 @@ import { QUESTIONS, answer, answerOf, type Answer } from "./answers"
 import { askModel, endsTheDay, isAboutTheQuestion, isLive } from "./ask"
 import { ChatNotice, type NoticeKind } from "./notice"
 import "./chat.css"
+import { SealSpot } from "@/components/site/seal/seals"
 
 const ICONS: Record<string, Icon> = { ...ICON, ...INNER_ICON }
 const NOTICE_KINDS: readonly string[] = ["budget", "visitor", "slow", "scope", "blocked"]
@@ -215,6 +216,7 @@ export function Chat({ data: staticData, stack }: { data: SiteData; stack: Group
             <Hint className="self-center" icon={<CatIcon aria-hidden size={13} />}>
               <span>{live ? t("hintLive") : t("hintScript")}</span>
             </Hint>
+            <SealSpot ids={["sides"]} className="self-center" />
           </div>
         }
       />

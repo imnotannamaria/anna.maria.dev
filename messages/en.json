@@ -328,8 +328,8 @@
     "captions": {
       "selfie": "me",
       "desk": "me, again",
-      "palms": "beach day reset",
-      "little": "little me, rock on",
+      "palms": "me and my sister at the beach",
+      "little": "little me",
       "glasses": "me again x3",
       "lunch": "nordeste on a plate",
       "burger": "burger day",
@@ -369,7 +369,8 @@
       "galadriel": "Galadriel",
       "dany": "Daenerys Targaryen, Queen of the Seven Kingdoms",
       "bosco": "Bosco, from Drag Race",
-      "cherry": "Cheryl Blossom"
+      "cherry": "Cheryl Blossom",
+      "cherryColby": "Cherry Colby, my gamer tag"
     },
     "shelf": {
       "label": "log",
@@ -890,5 +891,33 @@
     "components": "The components page",
     "roadmap": "The roadmap",
     "site": "I build things end to end, from the UI and the front, web or mobile, to shipping. About {years} years in."
+  },
+  "seals": {
+    "aria": "Seal: {text}",
+    "forkable": {
+      "title": "forkable",
+      "sub": "open source",
+      "hover": "fork me ↗"
+    },
+    "pe": "made in Pernambuco",
+    "wall": "wall of love",
+    "shipped": "shipped",
+    "pixel": "pixel perfect-ish",
+    "dark": "dark first · light too",
+    "end": "built end to end",
+    "endCenter": "UI → AI",
+    "sides": "front · back · ai",
+    "cat": "the other cat is in the corner",
+    "notFound": "404 · she pushed this page off the table",
+    "notYou": "it was not you · it might have been her",
+    "bugs": "Abimaela hunts bugs",
+    "top": "top 10 · fastest rounds",
+    "topHover": "you?",
+    "notAi": "not made with AI in 30 minutes",
+    "lang": "English · Português",
+    "since": "since {year}",
+    "honeypot": "no bots · there is a honeypot",
+    "quiet": "quiet person · expressive work",
+    "cherry": "Cherry Colby"
   }
 }

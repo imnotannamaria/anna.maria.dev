@@ -19,6 +19,7 @@ import { Playlist } from "./playlist"
 import { CameraRoll } from "./camera-roll"
 import { Weather } from "./weather"
 import "./person.css"
+import { SealSpot } from "@/components/site/seal/seals"
 
 async function Rings() {
   const t = await getTranslations("person")
@@ -56,6 +57,7 @@ export function Person({ log }: { log: LogEntry[] | null }) {
           <PageLabel icon={<UserIcon aria-hidden size={13} weight="bold" />} label={t("label")} />
           {/* One sentence, on purpose: the page under it is the bio. */}
           <Lede>{t("bio")}</Lede>
+          <SealSpot ids={["quiet"]} />
         </div>
         <div className="st-rolls">
           <CameraRoll roll="anna" />

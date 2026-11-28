@@ -7,6 +7,7 @@ import { Button } from "@/app/components/entrepta/button"
 import { CatAngry, CatSleeping, CatWalking } from "@/components/site/abimaela/abimaela"
 import { ScreenLink } from "@/components/site/screen-link"
 import "./screen-state.css"
+import { SealSpot } from "@/components/site/seal/seals"
 
 /**
  * The screens nobody plans to see: loading, not found, an error, and a page that was removed.
@@ -76,6 +77,7 @@ export function ScreenNotFound() {
       <p className="text-body-md max-w-[44ch] text-center font-sans text-[var(--fg-secondary)]">
         {t("notFoundBody")}
       </p>
+      <SealSpot ids={["notFound"]} />
       <Home />
     </State>
   )
@@ -101,6 +103,7 @@ export function ScreenError({
       <p className="text-body-md max-w-[44ch] text-center font-sans text-[var(--fg-secondary)]">
         {t("errorBody")}
       </p>
+      <SealSpot ids={["notYou"]} />
       <Button onClick={reset}>
         <ArrowCounterClockwiseIcon aria-hidden size={14} weight="bold" />
         {t("retry")}

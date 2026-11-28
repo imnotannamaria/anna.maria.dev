@@ -12,6 +12,7 @@ export function Contact() {
       <PageHeader
         icon={<EnvelopeSimpleIcon aria-hidden size={13} weight="bold" />}
         label={t("label")}
+        seals={["pe", "honeypot"]}
       >
         {t.rich("lede", {
           b: (words) => <span className="text-[var(--fg-primary)]">{words}</span>,

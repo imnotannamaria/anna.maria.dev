@@ -1,0 +1,376 @@
+/* The seals. A real object, like the polaroid: dark and white are the zinc primitives, constant
+   across modes; the accent derives from --fg-brand. */
+
+.st-seal {
+  --size: 140px;
+  position: relative;
+  display: inline-block;
+  width: var(--size);
+  flex: none;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.3));
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.st-seal[data-oval] {
+  width: calc(var(--size) * 1.5);
+}
+.st-seal > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ── faces and inks ──────────────────────────────────────────────────────── */
+
+.st-seal-face-dark,
+.st-seal-face-light,
+.st-seal-face-brand {
+  stroke: var(--zinc-50);
+  stroke-width: 6;
+}
+.st-seal-face-dark {
+  fill: var(--zinc-950);
+}
+.st-seal-face-light {
+  fill: var(--zinc-50);
+}
+.st-seal-face-brand {
+  fill: var(--fg-brand);
+}
+/* Cherry Colby's red is the name's own colour (blossom's cherry, the colour of Cheryl Blossom's
+   hair): art, like a photo, so it stays the same in every theme and mode */
+.st-seal-face-cherry {
+  fill: #cc2e36;
+  stroke: var(--zinc-50);
+  stroke-width: 14;
+}
+.st-seal-inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.35;
+  stroke-width: 2;
+}
+.st-seal-dash {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 3 6;
+  stroke-width: 2;
+}
+/* the ink of a seal follows its face: set once on the seal, read by every piece of it */
+.st-seal:has(.st-seal-face-dark) {
+  color: var(--zinc-50);
+}
+.st-seal:has(.st-seal-face-light) {
+  color: var(--zinc-950);
+}
+.st-seal:has(.st-seal-face-brand) {
+  color: var(--fg-on-brand);
+}
+.st-seal:has(.st-seal-face-cherry) {
+  color: var(--zinc-50);
+}
+.st-seal .ink {
+  fill: currentColor;
+}
+.st-seal .ink-line {
+  fill: none;
+  stroke: currentColor;
+}
+.st-seal .accent {
+  fill: var(--fg-brand);
+}
+.st-seal .accent-line {
+  fill: none;
+  stroke: var(--fg-brand);
+}
+.st-seal .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+}
+.st-seal .mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+.st-seal-ring-text {
+  fill: currentColor;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* ── hover: the seal tilts, and the ring turns on every seal that has one ──
+   It answers to the seal itself, and to a link or button around it that has focus. */
+
+.st-seal .a,
+.st-seal .b,
+.st-seal-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 200ms ease;
+}
+.st-seal-spin {
+  transform-box: view-box;
+  transform-origin: 80px 80px;
+  transition-duration: 1200ms;
+}
+.st-seal:hover,
+:focus-visible > .st-seal {
+  transform: rotate(-5deg) scale(1.08);
+}
+.st-seal:hover .st-seal-spin,
+:focus-visible > .st-seal .st-seal-spin {
+  transform: rotate(-180deg);
+}
+
+/* what appears, swaps or moves, per seal */
+.st-seal:is([data-hover="show"], [data-hover="swap"]) .a {
+  opacity: 0;
+}
+.st-seal:is([data-hover="show"], [data-hover="swap"]):hover .a,
+:focus-visible > .st-seal:is([data-hover="show"], [data-hover="swap"]) .a {
+  opacity: 1;
+}
+.st-seal[data-hover="swap"]:hover .b,
+:focus-visible > .st-seal[data-hover="swap"] .b {
+  opacity: 0;
+}
+.st-seal[data-hover="pulse"]:hover .a,
+:focus-visible > .st-seal[data-hover="pulse"] .a {
+  animation: st-seal-pulse 500ms ease-in-out infinite alternate;
+}
+.st-seal[data-hover="spin"]:hover .a,
+:focus-visible > .st-seal[data-hover="spin"] .a {
+  transform: rotate(180deg);
+}
+.st-seal[data-hover="slide"]:hover .a,
+:focus-visible > .st-seal[data-hover="slide"] .a {
+  transform: translateX(44px);
+}
+.st-seal[data-hover="fall"]:hover .a,
+:focus-visible > .st-seal[data-hover="fall"] .a {
+  transform: translate(16px, 14px) rotate(30deg);
+}
+.st-seal[data-hover="run"]:hover .a,
+:focus-visible > .st-seal[data-hover="run"] .a {
+  transform: translate(22px, -6px) rotate(70deg);
+}
+.st-seal[data-hover="pixel"]:hover .b,
+:focus-visible > .st-seal[data-hover="pixel"] .b {
+  transform: translate(9px, 7px);
+}
+/* Cherry Colby strikes a pose: a bigger tilt the other way, and the name hops */
+.st-seal[data-hover="pose"]:hover,
+:focus-visible > .st-seal[data-hover="pose"] {
+  transform: rotate(6deg) scale(1.1);
+}
+.st-seal[data-hover="pose"]:hover .a,
+:focus-visible > .st-seal[data-hover="pose"] .a {
+  animation: st-seal-hop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes st-seal-pulse {
+  to {
+    transform: scale(1.18);
+  }
+}
+@keyframes st-seal-hop {
+  40% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+}
+
+/* ── the shine, every few seconds ───────────────────────────────────────────
+   Each seal waits its own share of the period (--i), so a page's seals take turns. Every
+   keyframe list ends invisible: under reduced motion the reset plays it once in 0.01ms and
+   it is gone. */
+
+.st-seal-shine {
+  --period: 7s;
+  position: absolute;
+  inset: 3%;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.st-seal[data-oval] .st-seal-shine {
+  inset: 3.5% 2.5%;
+}
+.st-seal-shine::before,
+.st-seal-shine > i {
+  position: absolute;
+  animation: var(--period) ease-in-out calc(var(--i) * 1.7s + 1s) infinite both;
+  content: "";
+}
+
+/* sweep: a band of light crosses the face, like a laminated sticker under a lamp */
+.st-seal[data-shine="sweep"] .st-seal-shine::before {
+  inset: -10% -60%;
+  animation-name: st-seal-sweep;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    color-mix(in srgb, var(--fg-brand) 30%, transparent) 45%,
+    rgb(255 255 255 / 0.7) 50%,
+    color-mix(in srgb, var(--fg-brand) 30%, transparent) 55%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  transform: translateX(-70%);
+}
+@keyframes st-seal-sweep {
+  0% {
+    transform: translateX(-70%);
+  }
+  14%,
+  100% {
+    transform: translateX(70%);
+  }
+}
+
+/* sparkle: three little four-point stars wink near the rim, one after the other */
+.st-seal[data-shine="sparkle"] .st-seal-shine {
+  overflow: visible;
+}
+.st-seal-shine > i {
+  width: 18%;
+  aspect-ratio: 1;
+  animation-name: st-seal-twinkle;
+  background: var(--zinc-50);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 3px var(--fg-brand));
+  opacity: 0;
+}
+.st-seal-shine > i:nth-child(1) {
+  top: 4%;
+  right: 12%;
+}
+.st-seal-shine > i:nth-child(2) {
+  bottom: 14%;
+  left: 2%;
+  width: 12%;
+  animation-delay: calc(var(--i) * 1.7s + 1.25s);
+}
+.st-seal-shine > i:nth-child(3) {
+  top: 30%;
+  left: 14%;
+  width: 9%;
+  animation-delay: calc(var(--i) * 1.7s + 1.5s);
+}
+@keyframes st-seal-twinkle {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  5% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(90deg);
+  }
+}
+
+/* rim: a light runs once around the die-cut edge, in the brand */
+.st-seal[data-shine="rim"] .st-seal-shine {
+  inset: 0;
+  overflow: visible;
+}
+.st-seal[data-shine="rim"] .st-seal-shine::before {
+  inset: 0;
+  animation-name: st-seal-rim;
+  animation-timing-function: linear;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 70%,
+    var(--fg-brand) 88%,
+    var(--zinc-50) 95%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  mask: radial-gradient(closest-side, transparent 86%, #000 89%, #000 96%, transparent 99%);
+  opacity: 0;
+}
+@keyframes st-seal-rim {
+  0% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  16% {
+    opacity: 1;
+    transform: rotate(360deg);
+  }
+  18%,
+  100% {
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
+/* a line drawn on the accent disc, and the outline of a shape on a light face */
+.st-seal .st-seal-on-accent {
+  fill: none;
+  stroke: var(--fg-on-brand);
+}
+.st-seal .st-seal-outline {
+  stroke: currentColor;
+}
+
+/* ── a spot on a page: a row in the flow, or the top right corner on a wide screen ── */
+
+.st-seal-spot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 4px;
+}
+.st-seal-spot > .st-seal {
+  --size: 88px;
+  rotate: -7deg;
+}
+.st-seal-spot > .st-seal:nth-child(2) {
+  margin-left: -14px;
+  rotate: 6deg;
+}
+.st-seal-spot > .st-seal:nth-child(3) {
+  margin-left: -14px;
+  rotate: -3deg;
+}
+@media (min-width: 1024px) {
+  .st-seal-spot > .st-seal {
+    --size: 108px;
+  }
+  .st-seal-spot[data-corner] {
+    position: absolute;
+    z-index: 1;
+    top: -8px;
+    right: 0;
+    padding: 0;
+  }
+}
+
+/* a seal that keeps still: it already moves as something else (a sticker in a hand) */
+.st-seal[data-hover="none"]:hover,
+:focus-visible > .st-seal[data-hover="none"] {
+  transform: none;
+}
+.st-seal[data-hover="none"]:hover .st-seal-spin,
+:focus-visible > .st-seal[data-hover="none"] .st-seal-spin {
+  transform: none;
+}
+
+/* floating over a full-height side (the terminal), on a wide screen only: on a phone the top of
+   the terminal is under the island */
+.st-seal-spot.st-seal-float {
+  position: absolute;
+  top: 72px;
+  right: 24px;
+  display: none;
+}
+@media (min-width: 1024px) {
+  .st-seal-spot.st-seal-float {
+    display: flex;
+  }
+}

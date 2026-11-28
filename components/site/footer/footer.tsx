@@ -22,6 +22,7 @@ import { MemoryGame } from "./memory-game"
 import { usePlaces } from "./parts"
 import { Signoff } from "./signoff"
 import "./footer.css"
+import { SealSpot } from "@/components/site/seal/seals"
 
 const ICONS: Record<ChannelId, ReactNode> = {
   email: <EnvelopeSimpleIcon aria-hidden size={14} />,
@@ -70,6 +71,7 @@ export function Footer({ page }: { page: PageId }) {
             <p className="text-mono-sm m-0 font-mono text-[var(--fg-secondary)]">{t("sides")}</p>
             <p className="text-mono-sm m-0 font-mono text-[var(--fg-secondary)]">{t("cat")}</p>
             <p className="text-mono-sm m-0 font-mono text-[var(--fg-muted)]">{t("built")}</p>
+            <SealSpot ids={["forkable", "top"]} />
           </div>
 
           <nav aria-labelledby={pagesHeading} className="st-ft-col">

@@ -328,8 +328,8 @@
     "captions": {
       "selfie": "eu",
       "desk": "eu, de novo",
-      "palms": "reset de praia",
-      "little": "eu pequena, rock",
+      "palms": "eu e minha irmã na praia",
+      "little": "eu pequena",
       "glasses": "eu de novo x3",
       "lunch": "arrumadão",
       "burger": "dia de hambúrguer",
@@ -369,7 +369,8 @@
       "galadriel": "Galadriel",
       "dany": "Daenerys Targaryen, Rainha dos Sete Reinos",
       "bosco": "Bosco, do Drag Race",
-      "cherry": "Cheryl Blossom"
+      "cherry": "Cheryl Blossom",
+      "cherryColby": "Cherry Colby, minha gamer tag"
     },
     "shelf": {
       "label": "log",
@@ -890,5 +891,33 @@
     "components": "A página de componentes",
     "roadmap": "O roadmap",
     "site": "Eu construo as coisas de ponta a ponta, da UI e do front, web ou mobile, até colocar no ar. Uns {years} anos nisso."
+  },
+  "seals": {
+    "aria": "Selo: {text}",
+    "forkable": {
+      "title": "forkável",
+      "sub": "código aberto",
+      "hover": "faz um fork ↗"
+    },
+    "pe": "feito em Pernambuco",
+    "wall": "mural de carinho",
+    "shipped": "entregue",
+    "pixel": "pixel perfeito, quase",
+    "dark": "escuro primeiro · claro também",
+    "end": "feito de ponta a ponta",
+    "endCenter": "UI → IA",
+    "sides": "front · back · ia",
+    "cat": "a outra gata tá no canto",
+    "notFound": "404 · ela derrubou essa página da mesa",
+    "notYou": "não foi você · pode ter sido ela",
+    "bugs": "Abimaela caça bugs",
+    "top": "top 10 · rodadas mais rápidas",
+    "topHover": "você?",
+    "notAi": "não foi feito com IA em 30 minutos",
+    "lang": "Português · English",
+    "since": "desde {year}",
+    "honeypot": "sem bots · tem um honeypot aqui",
+    "quiet": "pessoa quieta · trabalho expressivo",
+    "cherry": "Cherry Colby"
   }
 }

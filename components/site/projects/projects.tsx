@@ -6,6 +6,7 @@ import { findBrand } from "@/components/site/brand-data"
 import { Explorer } from "./explorer"
 import type { Project } from "./project"
 import "./projects.css"
+import { SealSpot } from "@/components/site/seal/seals"
 
 export function Projects() {
   const t = useTranslations("projects")
@@ -35,7 +36,8 @@ export function Projects() {
 
   return (
     <article className="st-room st-projects">
-      <header className="flex flex-col gap-4">
+      <header className="relative flex flex-col gap-4">
+        <SealSpot ids={["shipped"]} corner />
         <PageLabel
           icon={<FolderIcon aria-hidden size={13} weight="bold" />}
           label={t("label")}
