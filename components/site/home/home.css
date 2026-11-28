@@ -3,6 +3,20 @@
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
+/* the name and its seal on one line; on a narrow screen the seal drops under the name */
+.st-hm-namerow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+.st-hm-namerow > .st-seal-spot {
+  padding: 0;
+}
+/* what she does, under her name: the serif's italic, a step under the name's weight */
+.st-hm-role {
+  font-style: italic;
+}
 .st-hm-doors {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
@@ -33,13 +47,111 @@
   border-color: var(--border-brand-strong);
   background: color-mix(in srgb, var(--fg-brand) 5%, transparent);
 }
+/* The faixa: the door's label stamped in its corner, in the brand's colour, with the track number.
+   It sits just inside the border, not over it: the door clips (overflow: hidden) for its thumbs,
+   so the radius is the border's inner one. When the name stops fitting, the name truncates and
+   the number and the icon stay. */
 .st-hm-label {
   display: flex;
   align-items: center;
+  justify-self: start;
   gap: 8px;
-  color: var(--fg-secondary);
+  min-width: 0;
+  max-width: calc(100% + 18px);
+  margin: -16px 0 0 -18px;
+  padding: 5px 10px;
+  border-radius: calc(var(--radius-lg) - 1px) 0 var(--radius-md) 0;
+  background: var(--fg-brand);
+  color: var(--fg-on-brand);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+.st-hm-label > svg {
+  flex: none;
+}
+.st-hm-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* the number, and the rule between it and the icon */
+.st-hm-track {
+  display: grid;
+  flex: none;
+  order: -2;
+  width: 16px;
+  place-items: center;
+}
+.st-hm-track > * {
+  grid-area: 1 / 1;
+}
+.st-hm-label::after {
+  content: "";
+  flex: none;
+  order: -1;
+  width: 1px;
+  height: 12px;
+  background: color-mix(in srgb, var(--fg-on-brand) 40%, transparent);
+}
+/* on hover the number becomes four bars, and they play */
+.st-hm-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  opacity: 0;
+}
+.st-hm-eq > i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--fg-on-brand);
+  transform: scaleY(var(--h));
+  transform-origin: bottom;
+}
+.st-hm-eq > i:nth-child(1) {
+  --h: 0.45;
+  --t: 520ms;
+}
+.st-hm-eq > i:nth-child(2) {
+  --h: 1;
+  --t: 680ms;
+}
+.st-hm-eq > i:nth-child(3) {
+  --h: 0.65;
+  --t: 440ms;
+}
+.st-hm-eq > i:nth-child(4) {
+  --h: 0.8;
+  --t: 600ms;
+}
+.st-hm-door:hover .st-hm-number,
+.st-hm-door:focus-visible .st-hm-number {
+  opacity: 0;
+}
+.st-hm-door:hover .st-hm-eq,
+.st-hm-door:focus-visible .st-hm-eq {
+  opacity: 1;
+}
+.st-hm-door:hover .st-hm-eq > i,
+.st-hm-door:focus-visible .st-hm-eq > i {
+  animation: st-hm-eq var(--t) ease-in-out infinite alternate;
+}
+@keyframes st-hm-eq {
+  from {
+    transform: scaleY(var(--h));
+  }
+  to {
+    transform: scaleY(calc(1.3 - var(--h)));
+  }
+}
+/* the global reset would play the loop once, to its far end: here the bars simply stand still */
+@media (prefers-reduced-motion: reduce) {
+  .st-hm-door:hover .st-hm-eq > i,
+  .st-hm-door:focus-visible .st-hm-eq > i {
+    animation: none;
+  }
 }
 .st-hm-mini {
   display: grid;
@@ -75,7 +187,9 @@
   display: flex;
 }
 .st-hm-photos > .st-polaroid {
+  --strip: 18px;
   width: 88px;
+  height: calc(83px + var(--strip));
   margin-inline: -16px;
   rotate: calc((var(--i) - 1) * 7deg);
   translate: 0 calc((1 - var(--i)) * (1 - var(--i)) * 6px);
@@ -83,11 +197,10 @@
     rotate 320ms var(--ease-out),
     translate 320ms var(--ease-out);
 }
-.st-hm-photos img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+/* at 88px the caption takes the smallest step */
+.st-hm-photos .st-polaroid-pen {
+  font-size: var(--text-mono-xs);
+  line-height: var(--text-mono-xs--line-height);
 }
 .st-hm-door:hover .st-hm-photos > .st-polaroid,
 .st-hm-door:focus-visible .st-hm-photos > .st-polaroid {
@@ -130,6 +243,40 @@
 .st-hm-bars > i[data-current] {
   border-color: var(--border-brand-strong);
   background: var(--bg-surface-brand);
+}
+/* An ongoing job's future is a dashed tail on to the end of the axis, over the bar from --solid
+   on; one that has not begun is all tail. Too short for its name, the name sits before the bar. */
+.st-hm-bars > i[data-ongoing] {
+  position: relative;
+  overflow: visible;
+}
+.st-hm-bars > i[data-ongoing]::after {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: var(--solid);
+  border: 1px dashed var(--border-brand-strong);
+  border-radius: 0 5px 5px 0;
+  background: var(--bg-canvas);
+  content: "";
+}
+.st-hm-bars > i[data-upcoming]::after {
+  left: -1px;
+  border-radius: 5px;
+}
+.st-hm-bars > i[data-ongoing] > span {
+  position: relative;
+  z-index: 1;
+}
+.st-hm-bars > i[data-short] {
+  position: relative;
+  overflow: visible;
+}
+.st-hm-bars > i[data-short] > span {
+  position: absolute;
+  right: calc(100% + 6px);
+  color: var(--fg-secondary);
 }
 .st-hm-bars > i[data-type="study"] {
   background:
@@ -368,4 +515,8 @@
 }
 .st-hm-hints > li {
   border-radius: 16px;
+}
+/* a door can carry a seal on one of its corners: the cell holds it, since the door clips */
+.st-hm-doors > li {
+  position: relative;
 }

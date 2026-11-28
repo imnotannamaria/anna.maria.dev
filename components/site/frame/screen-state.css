@@ -29,39 +29,73 @@ body > .st-state {
   color: var(--fg-primary);
 }
 
-/* loading: she walks along a dashed line, turns, and comes back */
-.st-state-track {
+/* loading: the DVD screensaver. The field is the whole state area; the seal crosses it, takes a
+   colour from each wall it hits (its face and ring take --dvd, the ink stays dark on all of
+   them), and says "corner!" when it lands in one */
+.st-state:has(.st-dvd) {
   position: relative;
-  width: min(100%, 420px);
-  height: 96px;
-  border-bottom: 2px dashed var(--border-strong);
+  overflow: hidden;
 }
-.st-state-walker {
+.st-dvd {
   position: absolute;
-  bottom: -4px;
-  left: 0;
-  animation: st-state-walk 5.2s linear infinite;
+  inset: 0;
 }
-@keyframes st-state-walk {
+.st-dvd-seal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  will-change: transform;
+}
+.st-dvd[data-still] .st-dvd-seal {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.st-dvd-seal .st-seal {
+  --size: clamp(104px, 16vw, 150px);
+  /* the seal is moving already: no tilt of its own */
+  transform: none;
+}
+.st-dvd-seal .st-seal-face-brand {
+  fill: var(--dvd);
+  transition: fill 260ms ease;
+}
+.st-dvd-seal .st-seal:has(.st-seal-face-brand) {
+  color: var(--zinc-950);
+}
+.st-dvd-corner {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+  background: var(--dvd);
+  color: var(--zinc-950);
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  translate: -50% 0;
+  animation: st-dvd-corner 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes st-dvd-corner {
   0% {
-    left: 0;
-    scale: 1 1;
+    opacity: 0;
+    scale: 0.4;
   }
-  48% {
-    left: calc(100% - 94px);
-    scale: 1 1;
+  15% {
+    opacity: 1;
+    scale: 1.15;
   }
-  50% {
-    left: calc(100% - 94px);
-    scale: -1 1;
+  25% {
+    scale: 1;
   }
-  98% {
-    left: 0;
-    scale: -1 1;
+  80% {
+    opacity: 1;
   }
   100% {
-    left: 0;
-    scale: 1 1;
+    opacity: 0;
+    translate: -50% -18px;
   }
 }
 
@@ -82,4 +116,17 @@ body > .st-state {
   flex: none;
   min-height: 46dvh;
   padding-bottom: 24px;
+}
+
+/* the seal does not tilt under the pointer (it is moving already), and its ring turns on its own */
+.st-dvd-seal .st-seal:hover {
+  transform: none;
+}
+.st-dvd-seal .st-seal-spin {
+  animation: st-dvd-ring 9s linear infinite;
+}
+@keyframes st-dvd-ring {
+  to {
+    transform: rotate(-360deg);
+  }
 }

@@ -56,14 +56,15 @@
   },
   "state": {
     "home": "me leva pro início",
-    "loading": "Ela foi buscar",
+    "loading": "Carregando, espera aí",
     "notFoundTitle": "Ela derrubou essa página da mesa.",
     "notFoundBody": "Não tem nada nesse endereço. Pode ter mudado de lugar, ou nunca existiu.",
     "errorTitle": "Alguma coisa quebrou.",
     "errorBody": "Não foi você. Pode ter sido ela.",
     "retry": "tentar de novo",
     "removedTitle": "{name} se aposentou na v3.",
-    "removedBody": "Ela dorme onde isso ficava. Tudo que ficou está a um clique."
+    "removedBody": "Ela dorme onde isso ficava. Tudo que ficou está a um clique.",
+    "corner": "no canto!"
   },
   "bug": {
     "label": "reportar bug",
@@ -97,6 +98,7 @@
   },
   "home": {
     "label": "início",
+    "role": "Engenheira de Software na <link>Hotglue</link> (YC S21)",
     "lede": "Eu construo as coisas <b>de ponta a ponta</b>: <flow>UI → front (web / mobile) → back → IA → deploy</flow>, e faço isso há uns <b>{now} − {since} anos</b>.",
     "hintCards": "É só clicar em um card se quiser saber mais",
     "hintSides": "Você pode trocar lá em cima: <b>Front</b> é onde você tá agora, <b>Back</b> é uma versão terminal das infos desse site e <b>IA</b> é um chat :)",
@@ -170,6 +172,15 @@
       "in": "forkáveis",
       "fork": "faz o seu fork",
       "changes": "uma linha mudou na licença"
+    },
+    "activity": {
+      "aria": "Contribuições no GitHub, dia a dia, nos últimos 30 dias. As setas passam de um dia para o outro.",
+      "range": "últimos 30 dias",
+      "total": "{count, plural, one {# contribuição} other {# contribuições}}",
+      "day": "{date} · {count, plural, =0 {nada} one {# contribuição} other {# contribuições}}",
+      "commit": "último commit {when}",
+      "added": "{count} linhas adicionadas",
+      "removed": "{count} linhas removidas"
     }
   },
   "wall": {
@@ -224,7 +235,7 @@
     "errors": {
       "name": "Seu nome, por favor",
       "email": "Hmm, isso não parece um email válido",
-      "message": "Me conta um pouco mais (10+ caracteres)"
+      "message": "Me escreve algo, nem que seja curtinho"
     }
   },
   "date": {
@@ -257,7 +268,8 @@
     "howItStarts": "como começa",
     "read": "ler",
     "aNote": "uma nota",
-    "inThisNote": "nessa nota"
+    "inThisNote": "nessa nota",
+    "reader": "Você é a <b>{n, number}ª</b> pessoa a ler esta nota"
   },
   "projects": {
     "label": "projetos",
@@ -319,11 +331,23 @@
     "avatarAlt": "Anna Maria",
     "wristkit": "Ver o wristkit",
     "bio": "Bom, eu não sou muito de falar sobre mim, então montei esse playground. Só de olhar a página dá pra saber muita coisa sobre mim :)",
-    "roll": "Rolo da câmera, {roll}. {alt}. Foto {n} de {total}; clica pra ver a próxima.",
+    "roll": "{caption}. Rolo da câmera, {roll}. {alt}. Foto {n} de {total}; clica pra ver a próxima.",
     "rolls": {
       "anna": "Eu e minha irmã",
       "food": "Comida",
       "abimaela": "Abimaela"
+    },
+    "captions": {
+      "selfie": "eu",
+      "desk": "eu, de novo",
+      "palms": "eu e minha irmã na praia",
+      "little": "eu pequena",
+      "glasses": "eu de novo x3",
+      "lunch": "arrumadão",
+      "burger": "dia de hambúrguer",
+      "abimaela": "pose pra foto",
+      "bed": "dormindo na cama",
+      "snout": "perto demais"
     },
     "photos": {
       "selfie": "Uma selfie, com uma camiseta da Olivia Rodrigo",
@@ -357,7 +381,8 @@
       "galadriel": "Galadriel",
       "dany": "Daenerys Targaryen, Rainha dos Sete Reinos",
       "bosco": "Bosco, do Drag Race",
-      "cherry": "Cheryl Blossom"
+      "cherry": "Cheryl Blossom",
+      "cherryColby": "Cherry Colby, minha gamer tag"
     },
     "shelf": {
       "label": "log",
@@ -379,7 +404,9 @@
       "next": "Próxima música",
       "album": "Do álbum {album}",
       "albumYear": "Do álbum {album}, {year}",
-      "progress": "Progresso: {song}, de {artist}"
+      "progress": "Progresso: {song}, de {artist}",
+      "rack": "A playlist inteira, como um rack de CDs",
+      "pick": "Tocar {song}, de {artist}"
     },
     "favorites": {
       "label": "emojis e gifs que eu uso (até demais)",
@@ -400,13 +427,17 @@
     },
     "things": {
       "label": "coisas que eu uso todo dia",
-      "aria": "{name}: {tagline}",
       "airpods": "Praticamente meus companheiros",
       "cup": "Café, geralmente",
       "mac": "Onde a maior parte disso é feita",
       "guitar": "Mal, mas feliz",
       "cupName": "Copo térmico",
-      "guitarName": "Violão"
+      "guitarName": "Violão",
+      "show": "Mostrar {name}",
+      "previous": "Coisa anterior",
+      "next": "Próxima coisa",
+      "pause": "Parar de passar",
+      "play": "Voltar a passar"
     },
     "activity": {
       "title": "Atividade / Hoje",
@@ -418,10 +449,10 @@
       "error": "erro",
       "stale": "desatualizado",
       "ok": "Atualizado",
-      "syncing": "Sincronizando sua atividade…",
-      "noData": "Ainda sem dados. Roda o Atalho no seu iPhone.",
+      "syncing": "Sincronizando a atividade dela…",
+      "noData": "Nenhuma atividade ainda hoje.",
       "failed": "Algo deu errado. Não consegui carregar a atividade de hoje.",
-      "lastSync": "Última sincronização há {hours}h. Roda o Atalho pra atualizar.",
+      "lastSync": "Última sincronização há {hours}h.",
       "move": "Mover",
       "exercise": "Exercício",
       "steps": "Passos",
@@ -429,8 +460,21 @@
       "min": "min",
       "stepsUnit": "passos",
       "syncedAt": "Sincronizado {when}",
-      "install": "Instale o Atalho pra conectar.",
-      "later": "Tenta de novo mais tarde."
+      "install": "Volta mais tarde.",
+      "later": "Tenta de novo daqui a pouco."
+    },
+    "weather": {
+      "now": "{time} lá agora",
+      "phase": {
+        "dawn": "amanhecer",
+        "day": "dia",
+        "dusk": "pôr do sol",
+        "night": "noite"
+      },
+      "feels": "sensação {n}°",
+      "wind": "vento {n} km/h",
+      "humidity": "umidade {n}%",
+      "noAnswer": "A previsão do tempo não respondeu."
     }
   },
   "professional": {
@@ -440,13 +484,14 @@
     "history": "histórico de trabalho e estudo",
     "view": "Visualização",
     "timeline": "linha do tempo",
-    "list": "lista",
+    "byYear": "por ano",
     "legend": "Cheio é trabalho, listrado é estudo. Clica numa barra pra ler",
     "yearsIn": "{years} anos de estrada",
     "present": "hoje",
     "stack": "Stack",
     "entryLabel": "{org}, {role}",
     "stackLabel": "stack",
+    "stackHint": "Passe o mouse numa linha para ver o logo",
     "tools": "{count} ferramentas",
     "writtenIn": "Linguagens que eu já usei profissionalmente",
     "groups": {
@@ -460,16 +505,13 @@
       "email": "email · design"
     },
     "appsLabel": "apps",
-    "inDock": "{count} no dock",
     "apps": "Apps",
     "macSetupLead": "Tudo isso instala com um comando:",
     "macSetup": "meu mac-setup",
     "app": {
-      "Dia": "navegador com IA",
       "OrbStack": "containers",
       "Ghostty": "terminal",
       "Claude": "IA",
-      "Codex": "IA",
       "Cursor": "editor de código",
       "Notion": "notas e docs",
       "Google Chrome": "navegador",
@@ -477,7 +519,33 @@
       "Spotify": "música",
       "Raycast": "launcher",
       "Granola": "notas de reunião",
-      "Slack": "chat do time"
+      "Slack": "chat do time",
+      "Grok Bot": "rotinas"
+    },
+    "appUse": {
+      "Ghostty": "meu terminal, rápido e quieto",
+      "Claude": "pensar em voz alta, revisão, escrita",
+      "Cursor": "onde o código é escrito",
+      "Notion": "notas, docs e planos",
+      "Google Chrome": "pra testar o que o usuário vê",
+      "OrbStack": "containers e bancos locais",
+      "Google Calendar": "reuniões, e o resto da semana",
+      "Spotify": "algo tocando enquanto trabalho",
+      "Raycast": "launcher, área de transferência, atalhos",
+      "Granola": "notas de toda reunião",
+      "Slack": "falar com o time",
+      "Grok Bot": "agendar minhas rotinas"
+    },
+    "appsSearch": "Busque nos meus apps…",
+    "appsEmpty": "Esse não tem neste Mac.",
+    "appsMove": "navegar",
+    "appsFilter": "digite para filtrar",
+    "appsCount": "{count} apps no meu Mac",
+    "appGroups": {
+      "code": "código",
+      "ai": "ia",
+      "work": "trabalho",
+      "everyday": "dia a dia"
     },
     "contributions": "contribuições",
     "activity": "atividade pública · últimos 12 meses",
@@ -494,9 +562,14 @@
     }
   },
   "career": {
+    "hotglue": {
+      "role": "engenheira full-stack",
+      "text": "A Hotglue é uma plataforma de integrações pra empresas de SaaS. Acabei de entrar, então em breve conto mais.",
+      "stats": {}
+    },
     "cesar": {
       "role": "engenheira full-stack",
-      "text": "O CESAR é um dos principais centros de inovação do Brasil, e foi lá que passei a maior parte do tempo no ESG Carbon, uma plataforma no top 5 de ESGTech do Brasil que atende mais de 140 empresas. Eu ajudei a arquitetar e colocar no ar do zero, com React, Next.js, TypeScript, Python e Django, transformando um labirinto de regras do GHG Protocol numa ferramenta de autoatendimento que derrubou o relatório manual de 3 horas pra 5 minutos. Hoje estou num app de finanças pessoais, trabalhando de ponta a ponta entre um app em React Native e um backend em FastAPI, no fluxo de consentimento do Open Finance.",
+      "text": "O CESAR é um dos principais centros de inovação do Brasil, e foi lá que passei a maior parte do tempo no ESG Carbon, uma plataforma no top 5 de ESGTech do Brasil que atende mais de 140 empresas. Eu ajudei a arquitetar e colocar no ar do zero, com React, Next.js, TypeScript, Python e Django, transformando um labirinto de regras do GHG Protocol numa ferramenta de autoatendimento que derrubou o relatório manual de 3 horas pra 5 minutos. Por último estive num app de finanças pessoais, trabalhando de ponta a ponta entre um app em React Native e um backend em FastAPI, no fluxo de consentimento do Open Finance.",
       "stats": {
         "0": "empresas no ESG Carbon",
         "1": "relatório manual",
@@ -878,5 +951,30 @@
     "components": "A página de componentes",
     "roadmap": "O roadmap",
     "site": "Eu construo as coisas de ponta a ponta, da UI e do front, web ou mobile, até colocar no ar. Uns {years} anos nisso."
+  },
+  "seals": {
+    "aria": "Selo: {text}",
+    "forkable": {
+      "title": "forkável",
+      "sub": "código aberto",
+      "hover": "faz um fork ↗"
+    },
+    "pe": "feito em Pernambuco",
+    "wall": "mural de carinho",
+    "shipped": "entregue",
+    "pixel": "pixel perfeito, quase",
+    "dark": "escuro primeiro · claro também",
+    "sides": "front · back · ia",
+    "cat": "a outra gata tá no canto",
+    "notFound": "404 · ela derrubou essa página da mesa",
+    "notYou": "não foi você · pode ter sido ela",
+    "bugs": "Abimaela caça bugs",
+    "top": "top 10 · rodadas mais rápidas",
+    "topHover": "você?",
+    "since": "desde {year}",
+    "quiet": "pessoa quieta · trabalho expressivo",
+    "cherry": "Cherry Colby",
+    "sent": "enviado · a caminho de Pernambuco",
+    "loading": "carregando · espera aí"
   }
 }

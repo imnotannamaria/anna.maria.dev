@@ -56,7 +56,7 @@ export function Notes() {
 
   return (
     <article className="st-room st-notes">
-      <header className="flex flex-col gap-4">
+      <header className="relative flex flex-col gap-4">
         <PageLabel
           icon={<NotePencilIcon aria-hidden size={13} weight="bold" />}
           label={t("label")}

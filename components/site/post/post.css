@@ -31,28 +31,191 @@
   gap: 36px;
 }
 
-.st-ps-slip {
-  position: relative;
-  padding-top: 10px;
-  rotate: 1deg;
-}
-.st-screen .st-ps-slip > .st-card {
-  background: var(--bg-card);
-}
+/* ── the outline: a rail of dashes ────────────────────────────────────────
+   The section being read is the long, bright dash and its name; the rest show their names while
+   the pointer or the keyboard is on the rail. */
 
-.st-ps-toc {
+.st-no {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
+}
+.st-no-head {
+  margin: 0;
+  color: var(--fg-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.st-no-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.st-ps-toc a {
-  color: var(--fg-secondary);
+.st-no-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 30px;
   border-radius: var(--radius-sm);
-  transition: color 150ms var(--ease-out);
 }
-.st-ps-toc a:hover {
-  color: var(--fg-brand-text);
+.st-no-dash {
+  flex: none;
+  width: 12px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--border-strong);
+  transition:
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease;
+}
+.st-no-label {
+  overflow: hidden;
+  padding: 3px 10px;
+  border: 1px dashed transparent;
+  border-radius: var(--radius-md);
+  color: var(--fg-secondary);
+  opacity: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-6px);
+  transition:
+    opacity 200ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms ease,
+    border-color 160ms ease;
+}
+/* on the rail: every name comes out, each a little after the one above */
+.st-no-rail:is(:hover, :focus-within) .st-no-label {
+  opacity: 1;
+  transform: none;
+}
+.st-no-rail li:nth-child(2) .st-no-label {
+  transition-delay: 20ms;
+}
+.st-no-rail li:nth-child(3) .st-no-label {
+  transition-delay: 40ms;
+}
+.st-no-rail li:nth-child(n + 4) .st-no-label {
+  transition-delay: 60ms;
+}
+.st-no-item:hover .st-no-dash,
+.st-no-item:focus-visible .st-no-dash {
+  width: 18px;
+  background: var(--fg-secondary);
+}
+.st-no-item:hover .st-no-label {
+  border-color: var(--border-strong);
+  color: var(--fg-primary);
+}
+/* the section being read */
+.st-no-item[aria-current] .st-no-dash {
+  width: 26px;
+  background: var(--fg-brand);
+}
+.st-no-item[aria-current] .st-no-label {
+  border-color: color-mix(in srgb, var(--fg-brand) 40%, transparent);
+  background: color-mix(in srgb, var(--fg-brand) 10%, transparent);
+  color: var(--fg-primary);
+  opacity: 1;
+  transform: none;
+}
+/* on a narrow screen the rail sits above the note: every name shows */
+@container (max-width: 899px) {
+  .st-no-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── the counter at the end of a note ─────────────────────────────────────
+   A pill with a band of the brand running round its border: a fixed conic gradient, turned,
+   so it composites. */
+
+/* the pill keeps its own height: centred in the row, never stretched to it (stretched, its
+   text sat at the top) */
+.st-nc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  margin-top: 56px;
+}
+.st-nc-pill {
+  position: relative;
+  isolation: isolate;
+  padding: 14px 28px;
+  border-radius: var(--radius-full);
+  color: var(--fg-secondary);
+  text-align: center;
+}
+.st-nc-pill::after {
+  position: absolute;
+  z-index: -2;
+  border-radius: inherit;
+  content: "";
+}
+/* the border: a ring 2px wide (a mask leaves only the edge), and inside it a large square of
+   conic gradient that turns. The square turns, not the ring, so the pill keeps its shape and the
+   turn composites */
+.st-nc-ring {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  padding: 2px;
+  border-radius: inherit;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.st-nc-ring > i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  margin: -300px 0 0 -300px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 55%,
+    color-mix(in srgb, var(--fg-brand) 70%, transparent) 75%,
+    var(--fg-brand-hover) 85%,
+    transparent 100%
+  );
+  animation: st-nc-turn 4s linear infinite;
+}
+.st-nc-pill::after {
+  inset: 0;
+  border: 1px dashed var(--border-strong);
+  background: radial-gradient(
+    120% 160% at 30% 0%,
+    color-mix(in srgb, var(--fg-brand) 16%, var(--bg-canvas)),
+    var(--bg-canvas) 70%
+  );
+}
+@keyframes st-nc-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.st-nc-n {
+  color: var(--fg-primary);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+/* while the number comes: an empty pill, shimmering */
+.st-nc-wait {
+  width: 280px;
+  height: 52px;
+}
+.st-nc-wait > span {
+  position: absolute;
+  inset: 16px 28px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--border-subtle);
 }

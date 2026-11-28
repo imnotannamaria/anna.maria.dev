@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl"
+import { ArrowLink } from "@/app/components/entrepta/arrow-link"
 import { Hint } from "@/components/site/hint"
 import { tileClass } from "@/components/site/tile"
 import { ClockCounterClockwiseIcon, CursorClickIcon } from "@phosphor-icons/react"
@@ -10,9 +11,17 @@ import { CardFooter, CardHeader, CardLabel } from "@/app/components/entrepta/car
 import { SegmentedControl } from "@/app/components/entrepta/segmented-control"
 import { TechBadge } from "@/components/about/tech-badge"
 import { EASE_OUT, revealViewport } from "@/lib/motion"
-import { axis, period, type Entry } from "./career"
+import { axis, hasStarted, isCurrent, period, type Entry } from "./career"
+import { OrgMark } from "./org-mark"
+import { CareerColumn } from "./career-column"
 
-type Mode = "timeline" | "list"
+type Mode = "timeline" | "byYear"
+
+/**
+ * Below this share of the axis (about 90px at its narrowest) a bar cannot hold its name, and the
+ * name is written outside it, just before its start.
+ */
+const SHORT_BAR = 14
 
 /**
  * Work and study on one axis of years: a bar per period, a line for now, and a line that follows
@@ -42,7 +51,10 @@ export function History({
     date(`months.${(index + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}`)
   const [mode, setMode] = useState<Mode>("timeline")
   const [open, setOpen] = useState(
-    entries.find((entry) => entry.current && entry.type === "work")?.id ?? entries[0]?.id,
+    // the job of today, or else the latest that has begun: never one still to come
+    entries.find((entry) => isCurrent(entry, today) && entry.type === "work")?.id ??
+      entries.find((entry) => entry.type === "work" && hasStarted(entry, today))?.id ??
+      entries[0]?.id,
   )
   const ruler = axis(entries, today)
 
@@ -92,100 +104,116 @@ export function History({
           className="st-hist-mode"
           options={[
             { value: "timeline", label: t("timeline") },
-            { value: "list", label: t("list") },
+            { value: "byYear", label: t("byYear") },
           ]}
           value={mode}
           onValueChange={(value) => setMode(value as Mode)}
         />
       </CardHeader>
+      {/* how it works, before anyone has to guess, as on /projects */}
+      <Hint icon={<CursorClickIcon aria-hidden size={13} />}>
+        <span>{t("legend")}</span>
+      </Hint>
 
-      <div className="st-hist-roll">
-        <motion.div
-          ref={area}
-          className="st-hist-area"
-          style={{ "--years": ruler.years.length } as CSSProperties}
-          initial="hidden"
-          whileInView="shown"
-          viewport={revealViewport}
-          variants={{
-            hidden: {},
+      {mode === "byYear" ? (
+        <div className="st-hist-column">
+          <CareerColumn entries={entries} today={today} open={open} onOpen={setOpen} />
+        </div>
+      ) : (
+        <div className="st-hist-roll">
+          <motion.div
+            ref={area}
+            className="st-hist-area"
+            style={{ "--years": ruler.years.length } as CSSProperties}
+            initial="hidden"
+            whileInView="shown"
+            viewport={revealViewport}
+            variants={{
+              hidden: {},
 
-            shown: {
-              transition: reduce ? {} : { staggerChildren: 0.1, delayChildren: 0.15 },
-            },
-          }}
-          onPointerMove={follow}
-          onPointerLeave={release}
-        >
-          <div className="st-hist-axis text-mono-xs font-mono" aria-hidden>
-            {ruler.years.map((year) => (
-              <span key={year}>{year}</span>
-            ))}
-          </div>
-
-          <div className="st-hist-lines">
-            {entries.map((entry) => {
-              const { left, width } =
-                mode === "timeline" ? ruler.range(entry) : { left: 0, width: 100 }
-              const selected = entry.id === open
-              return (
-                <motion.div key={entry.id} variants={line}>
-                  <motion.button
-                    type="button"
-                    layout={!reduce}
-                    transition={{ layout: { type: "spring", stiffness: 260, damping: 30 } }}
-                    className="st-hist-bar focus-ring text-mono-sm font-mono"
-                    data-type={entry.type}
-                    aria-pressed={selected}
-                    aria-controls={`hist-${entry.id}`}
-                    onClick={() => setOpen(entry.id)}
-                    style={{ marginLeft: `${left}%`, width: `${width}%`, borderRadius: 8 }}
-                  >
-                    <motion.span
-                      layout={reduce ? false : "position"}
-                      className="shrink-0 font-medium text-[var(--fg-primary)]"
-                    >
-                      {entry.org}
-                    </motion.span>
-
-                    <motion.span
-                      layout={reduce ? false : "position"}
-                      className="st-hist-role min-w-0 flex-1 truncate text-left text-[var(--fg-secondary)]"
-                    >
-                      {career(`${entry.id}.role`)}
-                    </motion.span>
-                    <motion.span
-                      layout={reduce ? false : "position"}
-                      className="text-mono-xs ml-auto shrink-0 text-[var(--fg-muted)]"
-                    >
-                      {entry.until ? (
-                        period(entry)
-                      ) : (
-                        <>
-                          {entry.from[0]} –{" "}
-                          <span className="text-[var(--fg-brand-text)]">{t("now")}</span>
-                        </>
-                      )}
-                    </motion.span>
-                  </motion.button>
-                </motion.div>
-              )
-            })}
-          </div>
-
-          <div
-            className="st-hist-now"
-            style={{ left: `${(ruler.now / ruler.months) * 100}%` }}
-            aria-hidden
+              shown: {
+                transition: reduce ? {} : { staggerChildren: 0.1, delayChildren: 0.15 },
+              },
+            }}
+            onPointerMove={follow}
+            onPointerLeave={release}
           >
-            <span className="text-mono-xs font-mono">{t("now")}</span>
-          </div>
+            <div className="st-hist-axis text-mono-xs font-mono" aria-hidden>
+              {ruler.years.map((year) => (
+                <span key={year}>{year}</span>
+              ))}
+            </div>
 
-          <div ref={pointer} className="st-hist-pointer" aria-hidden>
-            <span ref={pointerMonth} className="text-mono-xs font-mono" />
-          </div>
-        </motion.div>
-      </div>
+            <div className="st-hist-lines">
+              {entries.map((entry) => {
+                const { left, width, reach, upcoming } = ruler.range(entry)
+                const selected = entry.id === open
+                // the bar runs from its real start: what happened is filled, an ongoing job's
+                // future is a dashed tail to the end of the axis. Too short for its name, the
+                // name sits outside, before the bar, never the bar moved back to fit it
+                const short = reach < SHORT_BAR
+                return (
+                  <motion.div key={entry.id} variants={line}>
+                    <motion.button
+                      type="button"
+                      layout={!reduce}
+                      transition={{ layout: { type: "spring", stiffness: 260, damping: 30 } }}
+                      className="st-hist-bar focus-ring text-mono-sm font-mono"
+                      data-type={entry.type}
+                      data-short={short || undefined}
+                      data-ongoing={entry.until ? undefined : ""}
+                      data-upcoming={upcoming || undefined}
+                      aria-pressed={selected}
+                      aria-controls={`hist-${entry.id}`}
+                      onClick={() => setOpen(entry.id)}
+                      style={
+                        {
+                          marginLeft: `${left}%`,
+                          width: `${reach}%`,
+                          borderRadius: 8,
+                          "--solid": reach ? `${(width / reach) * 100}%` : "0%",
+                        } as CSSProperties
+                      }
+                    >
+                      <motion.span layout={reduce ? false : "position"} className="st-hist-label">
+                        <OrgMark id={entry.id} size={22} />
+                        <span className="shrink-0 font-medium text-[var(--fg-primary)]">
+                          {entry.org}
+                        </span>
+                        <span className="st-hist-role min-w-0 flex-1 truncate text-left text-[var(--fg-secondary)]">
+                          {career(`${entry.id}.role`)}
+                        </span>
+                        <span className="st-hist-when text-mono-xs ml-auto shrink-0 text-[var(--fg-muted)]">
+                          {entry.until ? (
+                            period(entry)
+                          ) : (
+                            <>
+                              {entry.from[0]} –{" "}
+                              <span className="text-[var(--fg-brand-text)]">{t("now")}</span>
+                            </>
+                          )}
+                        </span>
+                      </motion.span>
+                    </motion.button>
+                  </motion.div>
+                )
+              })}
+            </div>
+
+            <div
+              className="st-hist-now"
+              style={{ left: `${(ruler.now / ruler.months) * 100}%` }}
+              aria-hidden
+            >
+              <span className="text-mono-xs font-mono">{t("now")}</span>
+            </div>
+
+            <div ref={pointer} className="st-hist-pointer" aria-hidden>
+              <span ref={pointerMonth} className="text-mono-xs font-mono" />
+            </div>
+          </motion.div>
+        </div>
+      )}
 
       <div className="st-hist-detail">
         {entries.map((entry) => (
@@ -208,6 +236,11 @@ export function History({
                     {period(entry, t("present"))}
                   </span>
                 </h3>
+                {entry.site ? (
+                  <ArrowLink href={entry.site} external className="text-mono-sm self-start">
+                    {entry.site.replace(/^https:\/\/(www\.)?/, "").replace(/\/.*$/, "")}
+                  </ArrowLink>
+                ) : null}
                 <p className="text-body-md max-w-[70ch] font-sans text-[var(--fg-secondary)]">
                   {career(`${entry.id}.text`)}
                 </p>
@@ -244,9 +277,6 @@ export function History({
       </div>
 
       <CardFooter>
-        <Hint icon={<CursorClickIcon aria-hidden size={13} />}>
-          <span>{t("legend")}</span>
-        </Hint>
         <span className="text-[var(--fg-brand-text)]">{t("yearsIn", { years: careerYears })}</span>
       </CardFooter>
     </section>

@@ -11,13 +11,17 @@ import { cn } from "@/lib/utils"
 import type { ContributionWeek, ContributionYear } from "@/lib/github/contributions"
 import type { CardState } from "@/lib/card-state"
 
-/** The whole scale is mixed from --fg-brand, so it follows the active theme. */
+/**
+ * Green, as on GitHub: the scale is mixed from --st-green, the site's colour for activity (dark
+ * mode's emerald, light mode's darker ink, so the full cells hold 3:1 on white). The top step
+ * leans toward the text colour: lighter on dark, darker on white.
+ */
 const LEVEL_FILL = [
   "var(--bg-surface)",
-  "color-mix(in srgb, var(--fg-brand) 25%, var(--bg-surface))",
-  "color-mix(in srgb, var(--fg-brand) 50%, var(--bg-surface))",
-  "var(--fg-brand)",
-  "var(--fg-brand-hover)",
+  "color-mix(in srgb, var(--st-green) 28%, var(--bg-surface))",
+  "color-mix(in srgb, var(--st-green) 55%, var(--bg-surface))",
+  "var(--st-green)",
+  "color-mix(in srgb, var(--st-green) 72%, var(--fg-primary))",
 ]
 
 /**

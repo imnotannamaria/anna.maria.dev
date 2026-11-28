@@ -1,0 +1,175 @@
+/* The apps' command box. The site's dashed surface, a little of the brand at the top like the
+   reference's tinted glass, and the brand tint on the picked row. No ◆ before a group: the new
+   UI does not draw it. */
+
+.st-ab-box {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--fg-brand) 9%, transparent),
+    transparent 180px
+  );
+  transition: border-color 220ms var(--ease-out);
+}
+.st-ab-box:focus-within {
+  border-color: var(--border-brand-strong);
+}
+
+.st-ab-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px dashed var(--border-subtle);
+  color: var(--fg-muted);
+}
+.st-ab-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-primary);
+  caret-color: var(--fg-brand);
+  outline: none;
+}
+.st-ab-input::placeholder {
+  color: var(--fg-muted);
+}
+
+.st-ab-list {
+  max-height: 440px;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.st-ab-empty {
+  padding: 32px 0;
+  color: var(--fg-muted);
+  text-align: center;
+}
+.st-ab-group [cmdk-group-heading] {
+  padding: 12px 12px 6px;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-xs);
+  letter-spacing: 0.08em;
+  line-height: var(--text-mono-xs--line-height);
+  text-transform: uppercase;
+}
+
+/* a row: icon, name, how she uses it, and its kind on the right. The picked row's tint is its
+   own element, which glides from row to row (layoutId), under the row's contents */
+.st-ab-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  cursor: default;
+}
+.st-ab-row > :not(.st-ab-picked) {
+  position: relative;
+}
+.st-ab-picked {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--fg-brand) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--fg-brand) 14%, transparent);
+}
+.st-ab-icon {
+  display: grid;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.st-ab-icon img {
+  width: 32px;
+  height: 32px;
+}
+.st-ab-icon .st-plate {
+  width: 100%;
+  height: 100%;
+}
+/* the picked app's icon lifts a little */
+.st-ab-row[data-selected="true"] .st-ab-icon {
+  transform: translateY(-2px) scale(1.08);
+}
+.st-ab-name {
+  flex: none;
+  color: var(--fg-primary);
+}
+.st-ab-use {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fg-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-ab-kind {
+  flex: none;
+  margin-left: auto;
+  color: var(--fg-muted);
+  transition: color 200ms ease;
+}
+.st-ab-row[data-selected="true"] .st-ab-kind {
+  color: var(--fg-brand-text);
+}
+/* on a phone the line of use takes the second line, under the name */
+@media (max-width: 640px) {
+  .st-ab-row {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .st-ab-use {
+    flex-basis: 100%;
+    order: 3;
+    padding-left: 46px;
+    white-space: normal;
+  }
+}
+
+/* the rows come in one after the other the first time the box is seen */
+.st-ab[data-shown] .st-ab-row {
+  animation: st-ab-in 420ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 35ms) both;
+}
+.st-ab:not([data-shown]) .st-ab-row {
+  opacity: 0;
+}
+@keyframes st-ab-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.st-ab-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 16px;
+  padding: 10px 18px;
+  border-top: 1px dashed var(--border-subtle);
+  color: var(--fg-muted);
+}
+.st-ab-keys {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+.st-ab-keys > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

@@ -18,7 +18,7 @@ export const contactSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(10, "tell me a little more (10+ characters)")
+    .min(1, "write me something, even a short line")
     .max(MESSAGE_MAX, "that's more than a postcard holds"),
 })
 

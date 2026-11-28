@@ -13,6 +13,8 @@
     color-mix(in srgb, var(--fg-brand) 6%, var(--bg-card));
 }
 .st-ft-inner {
+  /* holds the forkable seal, stuck on the band's top edge */
+  position: relative;
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -24,6 +26,23 @@
 @media (min-width: 768px) {
   .st-ft-inner {
     padding: 48px 32px 28px;
+  }
+}
+
+/* the seals on the band's top edge, forkable on the left and quiet person on the right, in line
+   with the content, not with the band's edge, which is the page's edge on the wider pages */
+.st-ft-inner > .st-seal-stick[data-corner="tl"] {
+  left: 16px;
+}
+.st-ft-inner > .st-seal-stick[data-corner="tr"] {
+  right: 16px;
+}
+@media (min-width: 768px) {
+  .st-ft-inner > .st-seal-stick[data-corner="tl"] {
+    left: 32px;
+  }
+  .st-ft-inner > .st-seal-stick[data-corner="tr"] {
+    right: 32px;
   }
 }
 
@@ -72,17 +91,33 @@
 }
 
 /* the signature: the license line, centred, and the way to fork */
+/* the last line: the activity, and the license under it, both centred. Never side by side:
+   Abimaela sits in the bottom right corner of the screen and would cover the right half */
+.st-ft-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-brand);
+}
 .st-ft-license {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0 0.5ch;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-brand);
   color: var(--fg-secondary);
   text-align: center;
 }
+.st-ft-activity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 440px);
+}
+
 .st-ft-license del {
   color: var(--status-error-fg);
   text-decoration-thickness: 2px;

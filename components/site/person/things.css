@@ -1,38 +1,279 @@
-.st-things {
+/* The everyday things, as a carousel that turns on its own. Its classes are `st-tc-`: `st-roll`
+   belongs to the camera rolls on the same page, and sharing it broke both. */
+
+/* the pages, in the card's head: dots, and the one showing a pill that fills with the timer */
+.st-tc-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+}
+.st-tc-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--fg-muted);
+  opacity: 0.5;
+  transition:
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+/* the dot is small; what answers the pointer is a little bigger */
+.st-tc-dot::before {
+  position: absolute;
+  inset: -8px -3px;
+  content: "";
+}
+.st-tc-dot:hover {
+  opacity: 1;
+}
+.st-tc-dot[aria-current] {
+  width: 32px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--fg-brand) 28%, var(--border-strong));
+  opacity: 1;
+}
+.st-tc-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--fg-brand);
+  transform-origin: left;
+  animation: st-tc-fill var(--stay) linear forwards;
+}
+.st-tc-fill[data-paused] {
+  animation-play-state: paused;
+}
+@keyframes st-tc-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* with reduced motion the pill does not fill: it is simply the current page */
+@media (prefers-reduced-motion: reduce) {
+  .st-tc-fill {
+    animation: none;
+  }
+}
+
+/* the thing and its words side by side; on a narrow card, one over the other */
+.st-tc {
+  display: flex;
+  flex: 1;
+  container-type: inline-size;
+}
+.st-tc-grid {
   display: grid;
   flex: 1;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+@container (min-width: 460px) {
+  .st-tc-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+/* the stage: the thing large on a soft light of the brand, a shadow on the floor under it */
+.st-tc-stage {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(
+        circle at 1px 1px,
+        color-mix(in srgb, var(--fg-muted) 30%, transparent) 1px,
+        transparent 0
+      )
+      0 0 / 14px 14px,
+    color-mix(in srgb, var(--fg-brand) 5%, var(--bg-card));
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+.st-tc-glow {
+  position: absolute;
+  inset: 10% 10% 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--fg-brand) 26%, transparent),
+    transparent
+  );
+  filter: blur(8px);
+}
+.st-tc-floor {
+  position: absolute;
+  bottom: 13%;
+  left: 50%;
+  width: 46%;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.35), transparent);
+  translate: -50% 0;
+}
+.st-tc-thing {
+  position: absolute;
+  inset: 10% 14% 16%;
+  z-index: 1;
+  display: block;
+}
+/* small things are drawn smaller, as they are */
+.st-tc-thing[data-thing="airpods"] {
+  inset: 24% 28% 18%;
+}
+.st-tc-thing[data-thing="cup"] {
+  inset: 12% 32% 16%;
+}
+.st-tc-thing[data-thing="guitar"] {
+  inset: 4% 32% 14%;
+}
+/* the skin that lifts on hover, inside the box that holds still */
+.st-tc-lift {
+  position: absolute;
+  inset: 0;
+  display: block;
+  filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.3));
+  transition:
+    translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 320ms ease;
+}
+.st-tc-lift img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+.st-tc-stage:hover .st-tc-lift {
+  translate: 0 -6px;
+  scale: 1.05;
+  filter: drop-shadow(0 22px 18px rgb(0 0 0 / 0.34));
+}
+
+/* the arrows: there on hover or keyboard, out of the way otherwise; always there on touch */
+.st-tc-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--bg-overlay) 85%, transparent);
+  color: var(--fg-primary);
+  translate: 0 -50%;
+  transition:
+    opacity 200ms ease,
+    translate 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease;
+}
+.st-tc-arrow[data-side="prev"] {
+  left: 10px;
+}
+.st-tc-arrow[data-side="next"] {
+  right: 10px;
+}
+.st-tc-arrow:hover {
+  border-color: var(--border-brand-strong);
+}
+@media (hover: hover) {
+  .st-tc-stage:not(:hover) .st-tc-arrow:not(:focus-visible) {
+    opacity: 0;
+  }
+  .st-tc-stage:not(:hover) .st-tc-arrow[data-side="prev"]:not(:focus-visible) {
+    translate: -6px -50%;
+  }
+  .st-tc-stage:not(:hover) .st-tc-arrow[data-side="next"]:not(:focus-visible) {
+    translate: 6px -50%;
+  }
+}
+
+/* the counter, on the stage's corner like a camera roll's, with the pause beside it */
+.st-tc-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
+  padding: 3px 4px 3px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--bg-overlay) 85%, transparent);
+  color: var(--fg-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.st-tc-pause {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--fg-brand) 18%, transparent);
+  color: var(--fg-primary);
+}
+.st-tc-pause:hover {
+  background: color-mix(in srgb, var(--fg-brand) 32%, transparent);
+}
+
+/* the side: the number large, the name, the line, and the thumbnails at the bottom */
+.st-tc-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+}
+.st-tc-words {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+.st-tc-no {
+  color: var(--fg-brand);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.st-tc-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.st-thing {
+.st-tc-thumb {
   position: relative;
   display: block;
   width: 100%;
-  padding: 12px 8px 14px;
+  aspect-ratio: 1;
+  border: 1px dashed var(--border-strong);
   border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: background-color 200ms var(--ease-out);
-}
-.st-thing-img {
-  position: relative;
-  display: block;
-  height: 128px;
   transition:
-    translate 260ms var(--ease-out),
-    scale 260ms var(--ease-out);
+    border-color 180ms ease,
+    background-color 180ms ease;
 }
-.st-thing-img img {
+.st-tc-thumb img {
+  padding: 16%;
   object-fit: contain;
-  filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.2));
+  opacity: 0.55;
+  transition:
+    opacity 180ms ease,
+    scale 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.st-thing[aria-pressed="true"] {
-  background: var(--bg-hover-soft);
+.st-tc-thumb:hover img {
+  opacity: 0.9;
+  scale: 1.06;
 }
-.st-thing[aria-pressed="true"] .st-thing-img {
-  translate: 0 -3px;
-  scale: 1.07;
+.st-tc-thumb[aria-current] {
+  border-style: solid;
+  border-color: var(--border-brand-strong);
+  background: color-mix(in srgb, var(--fg-brand) 12%, transparent);
+}
+.st-tc-thumb[aria-current] img {
+  opacity: 1;
 }

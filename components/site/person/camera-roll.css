@@ -1,7 +1,27 @@
 .st-roll {
   display: grid;
-  /* the pile fans out 21px to the right; two of them fit a 375px phone side by side */
+  /* piled, the pile reaches 21px to the right; fanned on hover, the last photo reaches about 40px
+     past the pile. Two piles fit a 375px phone side by side either way. */
   min-width: 150px;
-  min-height: 172px;
+  min-height: 180px;
   place-items: center;
+}
+.st-roll-pile {
+  position: relative;
+  width: 124px;
+  height: 156px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.st-roll-photo {
+  position: absolute;
+  inset: 0;
+}
+.st-roll-flash {
+  position: absolute;
+  z-index: 10;
+  inset: -16px;
+  border-radius: 12px;
+  background: radial-gradient(closest-side, #ffffff, rgb(255 255 255 / 0));
+  pointer-events: none;
 }

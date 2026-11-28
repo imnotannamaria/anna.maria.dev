@@ -4,6 +4,7 @@ import dynamic from "next/dynamic"
 import { useSitePath } from "@/components/site/i18n"
 import { useState } from "react"
 import type { Group } from "@/components/site/professional/stack-data"
+import { SealSpot } from "@/components/site/seal/seals"
 import type { SiteData } from "./site-data"
 
 const Terminal = dynamic(() =>
@@ -25,7 +26,13 @@ function useOpened(path: string): boolean {
  * its address, and kept from then on.
  */
 export function BackSide({ data }: { data: SiteData }) {
-  return useOpened("/back") ? <Terminal data={data} className="h-full" /> : null
+  return useOpened("/back") ? (
+    <div className="relative h-full">
+      <Terminal data={data} className="h-full" />
+      {/* over the terminal's empty top: what ran stacks up from the foot */}
+      <SealSpot ids={["cat"]} className="st-seal-float" />
+    </div>
+  ) : null
 }
 
 export function AiSide({ data, stack }: { data: SiteData; stack: Group[] }) {

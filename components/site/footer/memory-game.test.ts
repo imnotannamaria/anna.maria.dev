@@ -58,7 +58,7 @@ function find(
     return find(node.props.children, matches)
   }
 }
-const render = () => holder.current!.render(() => MemoryGame())
+const render = () => holder.current!.render(() => MemoryGame({ label: "", note: "" }))
 function win() {
   for (const index of [0, 2, 1, 3])
     find(render(), (el) => el.props["data-index"] === index)!.props.onClick!()

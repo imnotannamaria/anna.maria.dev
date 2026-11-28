@@ -18,6 +18,7 @@ export function Wall({ letters }: { letters: Letter[] | null }) {
         icon={<HeartIcon aria-hidden size={13} weight="bold" />}
         label={t("label")}
         count={letters?.length || undefined}
+        seals={["wall"]}
       >
         {t.rich("lede", {
           b: (words) => <span className="text-[var(--fg-primary)]">{words}</span>,

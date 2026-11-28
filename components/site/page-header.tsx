@@ -1,5 +1,7 @@
 import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
+import { SealSpot } from "@/components/site/seal/seals"
+import type { SealId } from "@/components/site/seal/seals"
 import "./page-header.css"
 
 /** The top of a page: the label with its icon (and a count, on a list), and a serif line under it. */
@@ -7,18 +9,22 @@ export function PageHeader({
   icon,
   label,
   count,
+  seals,
   children,
 }: {
   icon: ReactNode
 
   label: ReactNode
   count?: number | string
+  /** the page's seals, stuck on the header's top right corner */
+  seals?: SealId[]
   children?: ReactNode
 }) {
   return (
-    <header className="flex flex-col gap-4">
+    <header className="relative flex flex-col gap-4">
       <PageLabel icon={icon} label={label} count={count} />
       {children ? <Lede>{children}</Lede> : null}
+      {seals ? <SealSpot ids={seals} corner /> : null}
     </header>
   )
 }

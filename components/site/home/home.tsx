@@ -11,8 +11,8 @@ import {
   UserIcon,
 } from "@phosphor-icons/react/dist/ssr"
 import { useLocale, useTranslations } from "next-intl"
-import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
+import { ArrowLink } from "@/app/components/entrepta/arrow-link"
 import { Reveal } from "@/app/components/entrepta/reveal"
 import { CAREER_START_YEAR } from "@/lib/experience"
 import { siteConfig } from "@/lib/site-config"
@@ -21,17 +21,19 @@ import { getPublishedPosts, getPublishedProjects } from "@/lib/velite"
 import { Cat } from "@/components/site/abimaela/abimaela"
 import { findBrand } from "@/components/site/brand-data"
 import { PAGES, type PageId } from "@/components/site/pages"
-import selfie from "@/components/site/person/photos/01-selfie.jpg"
-import cat from "@/components/site/person/photos/02-abimaela.jpg"
-import palmTrees from "@/components/site/person/photos/03-palm-trees.jpg"
-import { CAREER, axis } from "@/components/site/professional/career"
+import { ROLLS } from "@/components/site/person/rolls"
+import { CAREER, axis, isCurrent } from "@/components/site/professional/career"
 import { Folder } from "@/components/site/folder"
 import { Hint } from "@/components/site/hint"
 import { Lede, PageHeader } from "@/components/site/page-header"
-import { POLAROID } from "@/components/site/polaroid"
+import { Polaroid } from "@/components/site/polaroid"
 import { Tape } from "@/components/site/tape"
 import { Door } from "./door"
 import "./home.css"
+import { SealSpot } from "@/components/site/seal/seals"
+
+/* where she works now, its own site */
+const HOTGLUE = "https://hotglue.com/"
 
 const ICON: Record<PageId, ReactNode> = {
   home: <HouseLineIcon aria-hidden size={13} weight="bold" />,
@@ -47,11 +49,15 @@ export function Home() {
   const t = useTranslations("home")
   const pages = useTranslations("pages")
   const wall = useTranslations("wall")
+  const person = useTranslations("person")
   const strong = (words: ReactNode) => (
     <span className="st-lede-keep text-[var(--fg-primary)]">{words}</span>
   )
   const now = new Date()
-  const ruler = axis(CAREER, [now.getFullYear(), now.getMonth() + 1, now.getDate()])
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()] as const
+  // two years ahead, not one: the chart is narrow, and a job that just began needs that room to
+  // hold its name inside its own bar
+  const ruler = axis(CAREER, today, 2)
   const locale = useLocale()
   const posts = getPublishedPosts(locale)
   const note = posts.find((post) => post.featured) ?? posts[0]
@@ -68,10 +74,15 @@ export function Home() {
   const thumb: Record<Exclude<PageId, "home">, ReactNode> = {
     person: (
       <span className="st-hm-photos">
-        {[palmTrees, cat, selfie].map((photo, index) => (
-          <span key={photo.src} className={POLAROID} style={{ "--i": index } as CSSProperties}>
-            <Image src={photo} alt="" width={84} height={84} sizes="100px" />
-          </span>
+        {[ROLLS.anna[2], ROLLS.abimaela[0], ROLLS.anna[0]].map((photo, index) => (
+          <Polaroid
+            key={photo.alt}
+            src={photo.src}
+            emoji={photo.emoji}
+            caption={person(`captions.${photo.alt}`)}
+            sizes="100px"
+            style={{ "--i": index } as CSSProperties}
+          />
         ))}
       </span>
     ),
@@ -84,13 +95,25 @@ export function Home() {
         </span>
         <span className="st-hm-bars">
           {CAREER.map((entry) => {
-            const { left, width } = ruler.range(entry)
+            const { left, width, reach, upcoming } = ruler.range(entry)
+            // from its real start: an ongoing job's future is a dashed tail, and a name too long
+            // for its bar is written before the bar, never the bar moved back to fit it
+            const short = reach < 12
             return (
               <i
                 key={entry.id}
                 data-type={entry.type}
-                data-current={(entry.current && entry.type === "work") || undefined}
-                style={{ marginLeft: `${left}%`, width: `${width}%` }}
+                data-current={(isCurrent(entry, today) && entry.type === "work") || undefined}
+                data-ongoing={entry.until ? undefined : ""}
+                data-upcoming={upcoming || undefined}
+                data-short={short || undefined}
+                style={
+                  {
+                    marginLeft: `${left}%`,
+                    width: `${reach}%`,
+                    "--solid": reach ? `${(width / reach) * 100}%` : "0%",
+                  } as CSSProperties
+                }
               >
                 <span className="text-mono-xs font-mono">{entry.org}</span>
               </i>
@@ -160,18 +183,43 @@ export function Home() {
     <article className="st-room st-screen">
       <header className="flex flex-col gap-4">
         <PageHeader icon={ICON.home} label={t("label")} />
-        <h2 className="st-hm-name font-serif text-[var(--fg-primary)]">{siteConfig.name}</h2>
+        <div className="flex flex-col gap-2">
+          {/* the name, and the seal of the three sides stuck right beside it */}
+          <div className="st-hm-namerow">
+            <h2 className="st-hm-name font-serif text-[var(--fg-primary)]">{siteConfig.name}</h2>
+            <SealSpot ids={["sides"]} />
+          </div>
+          <p className="st-hm-role text-heading-lg m-0 font-serif text-[var(--fg-secondary)]">
+            {t.rich("role", {
+              link: (words) => (
+                // ArrowLink is a mono UI link by default: inside the title it takes the
+                // title's serif and size, and keeps its arrow and underline
+                <ArrowLink
+                  href={HOTGLUE}
+                  external
+                  className="text-heading-lg font-serif text-[var(--fg-primary)]"
+                >
+                  {words}
+                </ArrowLink>
+              ),
+            })}
+          </p>
+        </div>
 
-        {/* the years are left as the sum, on purpose: the joke is that you do the maths */}
-        <Lede className="st-lede-wide">
-          {t.rich("lede", {
-            b: strong,
-            // the chain of arrows stays on one line: broken in the middle it stops reading as a path
-            flow: (words) => <span className="st-lede-flow">{words}</span>,
-            now: String(now.getFullYear()),
-            since: String(CAREER_START_YEAR),
-          })}
-        </Lede>
+        {/* the years are left as the sum, on purpose: the joke is that you do the maths. Beside
+            it, the seal that says what it was built in */}
+        <div className="st-seal-beside">
+          <Lede className="st-lede-wide">
+            {t.rich("lede", {
+              b: strong,
+              // the chain of arrows stays on one line: broken in the middle it stops reading as a path
+              flow: (words) => <span className="st-lede-flow">{words}</span>,
+              now: String(now.getFullYear()),
+              since: String(CAREER_START_YEAR),
+            })}
+          </Lede>
+          <SealSpot ids={["dark"]} />
+        </div>
 
         <ul className="st-hm-hints">
           <Hint as="li" icon={<CursorClickIcon aria-hidden size={13} />}>
@@ -194,9 +242,20 @@ export function Home() {
                 to={page.id}
                 className={cn("st-hm-door focus-ring", page.id === "projects" && "st-folder-host")}
               >
+                {/* the faixa: the doors are a tracklist, numbered in page order, and on hover the
+                    number becomes an equalizer that plays. The number is not part of the name. */}
                 <span className="st-hm-label text-mono-sm font-mono">
-                  <span className="text-[var(--fg-brand)]">{ICON[page.id]}</span>
-                  {pages(`${page.id}.label`)}
+                  <span className="st-hm-track" aria-hidden>
+                    <span className="st-hm-number">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="st-hm-eq">
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </span>
+                  {ICON[page.id]}
+                  <span className="st-hm-title">{pages(`${page.id}.label`)}</span>
                 </span>
                 <span className="st-hm-mini" aria-hidden>
                   {thumb[page.id as Exclude<PageId, "home">]}

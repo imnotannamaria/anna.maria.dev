@@ -135,6 +135,13 @@ switcher and drops a `data-theme` saved by the old one (`site-frame.tsx`). Light
 on the button in the header. Keep deriving accents from `--fg-brand` anyway: the tokens are
 entrepta's, and a hardcoded hex is still wrong in light mode.
 
+**Two more colours, wristkit's, in order of use.** Purple (`--fg-brand`) is the site's colour and
+the most used. Then green, `--st-green`, for activity and growth as on GitHub: the contributions,
+the footer's commit strip, code. Then yellow, `--st-yellow`, for value, and rarely: the stars of a
+rating. Both are entrepta's status tokens under a site role, defined in `app/globals.css`; in light
+mode they switch to entrepta's darker inks, because the bright fills fall to about 2:1 on white.
+A third place for either is a decision, not a commit.
+
 **What the site overrides without editing entrepta.** A piece entrepta draws that the new UI does
 not want (the `◆` on a label, the `//` before a field's error, the filled dialog) is hidden or
 restyled from the site's CSS, and each override says so in a comment. They are the list of what
@@ -239,7 +246,8 @@ the cat in the corner. Below 768px the sidebar gives way to entrepta's `MobileNa
   and shown once Anna approves the name in `/admin/memory`. Under it all, the signature: the
   license line, "all rights ~~reserved~~ forkable", with a link to fork the site.
 - **The screens nobody plans to see** (loading, 404, error, a removed page) are
-  `components/site/frame/screen-state.tsx`: the cat doing something about it.
+  `components/site/frame/screen-state.tsx`: the cat doing something about it, except while a
+  page loads, when the loading seal bounces around like a DVD screensaver (`frame/dvd.tsx`).
 - **A click draws a small burst** where it landed (`click-burst.tsx`), and plays a click.
 
 ---

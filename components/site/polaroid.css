@@ -1,10 +1,77 @@
-/* A photo with a white border, thicker at the bottom. */
+/* A polaroid. The paper is white in both modes, and the ink on it is the zinc primitives, which do
+   not change with the mode either: it is a real object, like the photo on it, not a surface. */
 
 .st-polaroid {
-  overflow: hidden;
-  border: 5px solid #fbfaf7;
-  border-bottom-width: 18px;
+  --strip: 28px;
+  display: flex;
+  flex-direction: column;
+  padding: 5px 5px 0;
   border-radius: 4px;
-  background: #d9d6cf;
+  background: #fbfaf7;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+}
+.st-polaroid-photo {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #d9d6cf;
+}
+
+/* developing: milky and grey until the photo has loaded, then it comes through. The global
+   reduced-motion reset turns both transitions into a cut. */
+.st-polaroid-photo::after {
+  position: absolute;
+  inset: 0;
+  background: #ece9e1;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1600ms ease-out;
+}
+.st-polaroid-photo img {
+  transition: filter 2000ms ease-out;
+}
+.st-polaroid-photo:not([data-developed])::after {
+  opacity: 0.92;
+}
+.st-polaroid-photo:not([data-developed]) img {
+  filter: saturate(0) contrast(0.7) brightness(1.2);
+}
+/* without JavaScript nothing says the photo loaded, so it is shown as it is */
+@media (scripting: none) {
+  .st-polaroid-photo::after {
+    opacity: 0 !important;
+  }
+  .st-polaroid-photo img {
+    filter: none !important;
+  }
+}
+
+/* the strip: the caption truncates, the number never does */
+.st-polaroid-strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  height: var(--strip);
+  padding-inline: 3px;
+  color: var(--zinc-700);
+  text-align: left;
+}
+.st-polaroid-pen {
+  min-width: 0;
+  overflow: hidden;
+  font-style: italic;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-polaroid-emoji {
+  margin-right: 4px;
+  font-style: normal;
+}
+.st-polaroid-count {
+  flex: none;
+  color: var(--zinc-600);
 }

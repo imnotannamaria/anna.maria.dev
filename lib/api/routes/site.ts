@@ -4,6 +4,8 @@ import { log as enLog } from "@/messages/en.json"
 import { log as ptLog } from "@/messages/pt.json"
 import { inLocale } from "@/lib/log/locale"
 import { getPublishedEntries } from "@/lib/log/queries"
+import { getLastCommit, getRecentDays } from "@/lib/github/activity"
+import { siteConfig } from "@/lib/site-config"
 import { byClient, rateLimit } from "../middleware/rate-limit"
 
 export const site = new Hono()
@@ -35,5 +37,26 @@ site.get(
         loggedAt: entry.loggedAt,
       })),
     })
+  },
+)
+
+/**
+ * The footer's strip: the last days of public contributions, and the newest commit on this
+ * site's own repository with the lines it added and removed. Both are public on GitHub already;
+ * both are cached on the server (an hour, ten minutes), so a visitor never spends the token.
+ */
+site.get(
+  "/github",
+  rateLimit({
+    max: 30,
+    windowMs: 60_000,
+    key: byClient("site-github"),
+  }),
+  async (c) => {
+    const [days, commit] = await Promise.all([
+      getRecentDays(siteConfig.githubUser),
+      getLastCommit(`${siteConfig.githubUser}/anna.maria.dev`),
+    ])
+    return c.json({ days, commit })
   },
 )

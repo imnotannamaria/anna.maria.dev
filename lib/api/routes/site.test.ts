@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 vi.mock("@/lib/log/queries", () => ({ getPublishedEntries: vi.fn() }))
+vi.mock("@/lib/github/activity", () => ({ getRecentDays: vi.fn(), getLastCommit: vi.fn() }))
 
+import { getLastCommit, getRecentDays } from "@/lib/github/activity"
 import { getPublishedEntries } from "@/lib/log/queries"
 import { site } from "./site"
 
@@ -45,4 +47,17 @@ it("localizes the type as well as the title for the Portuguese sides", async () 
   ] as never)
   const res = await site.request("/log?lang=pt", { headers: { "x-forwarded-for": "10.0.0.4" } })
   expect((await res.json()).entries[0]).toMatchObject({ type: "filme", title: "Um filme" })
+})
+
+describe("GET /site/github", () => {
+  it("returns the days and the last commit, and null for what GitHub did not give", async () => {
+    vi.mocked(getRecentDays).mockResolvedValue([{ date: "2026-11-27", count: 3, level: 2 }])
+    vi.mocked(getLastCommit).mockResolvedValue(null)
+    const res = await site.request("/github", { headers: { "x-forwarded-for": "10.0.0.9" } })
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({
+      days: [{ date: "2026-11-27", count: 3, level: 2 }],
+      commit: null,
+    })
+  })
 })

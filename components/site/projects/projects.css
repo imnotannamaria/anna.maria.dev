@@ -21,8 +21,10 @@
     position: sticky;
     top: 24px;
   }
-  /* side by side, the window is in view: no need to say where it is */
-  .st-pj-explorer .st-pj-below {
+  /* side by side, the window is in view: no need to say where it is, and its links are there
+     beside the folders, so the folders do not repeat them */
+  .st-pj-explorer .st-pj-below,
+  .st-pj-explorer .st-pj-folder-links {
     display: none;
   }
 }
@@ -89,4 +91,13 @@
 }
 .st-pj-tags > li {
   flex: none;
+}
+
+/* under each folder: the case study, the repo and the site */
+.st-pj-folder-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 6px 4px 2px;
 }

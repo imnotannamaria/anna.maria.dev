@@ -32,6 +32,7 @@ import { ScreenLink } from "@/components/site/screen-link"
 import { BUG_ATTACHMENT_MAX_BYTES, bugSchema } from "@/lib/bug-schema"
 import "@/components/site/dialog.css"
 import "./bug-report.css"
+import { SealSpot } from "@/components/site/seal/seals"
 
 type Phase = "writing" | "sending" | "sent"
 const FIELDS = ["name", "email", "description", "attachment"] as const
@@ -156,6 +157,7 @@ export function BugReport({
               <CatAngry height={104} />
               <DialogTitle className="text-heading-lg font-serif">{t("title")}</DialogTitle>
               <DialogDescription className="text-body-md font-sans">{t("lede")}</DialogDescription>
+              <SealSpot ids={["bugs"]} />
 
               <p className="st-bug-note">
                 <ChatCircleDotsIcon aria-hidden size={16} />

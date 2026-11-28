@@ -18,8 +18,9 @@ describe("contactSchema", () => {
     expect(contactSchema.safeParse({ ...base(), email: "not-an-email" }).success).toBe(false)
   })
 
-  it("rejects a message under 10 characters", () => {
-    expect(contactSchema.safeParse({ ...base(), message: "short" }).success).toBe(false)
+  it("takes a short message, but not an empty one", () => {
+    expect(contactSchema.safeParse({ ...base(), message: "oi!" }).success).toBe(true)
+    expect(contactSchema.safeParse({ ...base(), message: "   " }).success).toBe(false)
   })
 
   it("rejects a message longer than a postcard holds", () => {

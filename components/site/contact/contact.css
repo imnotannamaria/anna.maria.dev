@@ -29,6 +29,11 @@
   box-shadow: 0 16px 34px rgb(0 0 0 / 0.2);
   rotate: -0.8deg;
   transition: rotate 320ms var(--ease-out);
+  /* the card is tilted, and a tilted 1px rule drawn straight onto the page comes out as a
+     staircase that crawls (the "trembling" lines, fixed only when focus untilted it). On its own
+     layer the card is drawn flat and then turned, so the rules turn smoothly */
+  will-change: transform;
+  backface-visibility: hidden;
 }
 .st-ct-postal:focus-within {
   rotate: 0deg;
@@ -136,24 +141,15 @@
   text-transform: uppercase;
 }
 
+/* the postmark: the PE seal, stamped over the corner of the stamp */
 .st-ct-postmark {
   position: absolute;
-  top: 10px;
-
-  right: 66px;
+  top: 0;
+  right: 52px;
   z-index: 1;
-  width: 168px;
-  fill: none;
-  stroke: var(--fg-secondary);
-  stroke-width: 1.4;
+  display: block;
 }
-.st-ct-postmark text {
-  fill: var(--fg-secondary);
-  stroke: none;
-  font-family: var(--font-mono);
-  font-size: var(--text-mono-xs);
-  letter-spacing: 0.08em;
-}
+
 .st-ct-address {
   display: flex;
   flex-direction: column;
@@ -182,6 +178,14 @@
 }
 .st-ct-sender > input:focus-visible {
   border-bottom-color: var(--fg-brand);
+}
+
+/* until the three fields would pass the schema the button says so, quieter; a click still
+   answers, with the field that is missing marked and focused */
+.st-ct-send[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: saturate(0.6);
 }
 
 @container (min-width: 760px) {
@@ -235,19 +239,7 @@
   max-width: 420px;
   text-align: center;
 }
+/* the receipt's seal, stamped; it keeps its own hover (the plane flies) */
 .st-ct-seen {
-  width: 96px;
-  fill: none;
-  stroke: var(--status-success);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  rotate: -8deg;
-}
-.st-ct-seen > circle:nth-child(2) {
-  stroke-width: 1.2;
-  stroke-dasharray: 3 4;
-}
-.st-ct-seen > path {
-  stroke-width: 6;
+  display: block;
 }

@@ -11,6 +11,7 @@ import { History } from "./history"
 import { STACK } from "./stack-data"
 import { Stack } from "./stack"
 import "./professional.css"
+import { SealSpot, SealStick } from "@/components/site/seal/seals"
 
 export function Professional() {
   const t = useTranslations("professional")
@@ -19,6 +20,7 @@ export function Professional() {
 
   const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()] as const
   const years = calcYearsOfExp(now)
+  // what she is doing now, a job about to begin included: it is already hers
   const ongoing = CAREER.filter((entry) => entry.current)
 
   return (
@@ -30,16 +32,21 @@ export function Professional() {
             label={t("label")}
           />
 
-          <Lede className="st-lede-wide">
-            {t.rich("lede", {
-              b: (words) => <span className="st-lede-keep text-[var(--fg-primary)]">{words}</span>,
-              // the chain of arrows stays on one line: broken in the middle it stops reading as a path
-              flow: (words) => <span className="st-lede-flow">{words}</span>,
-              // the years are left as the sum, on purpose: the joke is that you do the maths
-              now: String(now.getFullYear()),
-              since: String(CAREER_START_YEAR),
-            })}
-          </Lede>
+          <div className="st-seal-beside">
+            <Lede className="st-lede-wide">
+              {t.rich("lede", {
+                b: (words) => (
+                  <span className="st-lede-keep text-[var(--fg-primary)]">{words}</span>
+                ),
+                // the chain of arrows stays on one line: broken in the middle it stops reading as a path
+                flow: (words) => <span className="st-lede-flow">{words}</span>,
+                // the years are left as the sum, on purpose: the joke is that you do the maths
+                now: String(now.getFullYear()),
+                since: String(CAREER_START_YEAR),
+              })}
+            </Lede>
+            <SealSpot ids={["since"]} />
+          </div>
         </div>
 
         <dl className="st-prof-now text-mono-sm font-mono">
@@ -58,18 +65,23 @@ export function Professional() {
         </dl>
       </header>
 
-      <Reveal index={0}>
-        <History entries={CAREER} today={today} careerYears={years} />
-      </Reveal>
-
-      <Reveal index={1}>
-        <Suspense fallback={<ContributionsLoading />}>
-          <Contributions />
-        </Suspense>
-      </Reveal>
-
-      <Stack groups={STACK} />
-      <Apps />
+      <div className="st-prof-bento">
+        <Reveal index={0} style={{ gridArea: "history" }}>
+          <History entries={CAREER} today={today} careerYears={years} />
+        </Reveal>
+        <div className="st-prof-stack" style={{ gridArea: "stack" }}>
+          <Stack groups={STACK} />
+          <SealStick id="pixel" corner="br" index={2} />
+        </div>
+        <Reveal index={1} style={{ gridArea: "contrib" }}>
+          <Suspense fallback={<ContributionsLoading />}>
+            <Contributions />
+          </Suspense>
+        </Reveal>
+        <div style={{ gridArea: "apps" }}>
+          <Apps />
+        </div>
+      </div>
     </article>
   )
 }

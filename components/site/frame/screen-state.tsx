@@ -4,9 +4,11 @@ import { ArrowCounterClockwiseIcon, HouseLineIcon } from "@phosphor-icons/react"
 import { useTranslations } from "next-intl"
 import { useEffect, type ReactNode } from "react"
 import { Button } from "@/app/components/entrepta/button"
-import { CatAngry, CatSleeping, CatWalking } from "@/components/site/abimaela/abimaela"
+import { CatAngry, CatSleeping } from "@/components/site/abimaela/abimaela"
+import { DvdBounce } from "./dvd"
 import { ScreenLink } from "@/components/site/screen-link"
 import "./screen-state.css"
+import { SealStick } from "@/components/site/seal/seals"
 
 /**
  * The screens nobody plans to see: loading, not found, an error, and a page that was removed.
@@ -46,17 +48,16 @@ function Home() {
   )
 }
 
-/** She walks a dashed line back and forth while a page that reads the database waits. */
+/**
+ * While a page that reads the database waits: the loading seal bouncing around the page area like
+ * a DVD player's screensaver. The words for a screen reader are the status; the seal is a picture.
+ */
 export function ScreenLoading() {
   const t = useTranslations("state")
   return (
     <State role="status">
-      <div className="st-state-track">
-        <span className="st-state-walker">
-          <CatWalking height={84} />
-        </span>
-      </div>
-      <p className="text-mono-sm font-mono text-[var(--fg-muted)]">{t("loading")}</p>
+      <DvdBounce />
+      <p className="sr-only">{t("loading")}</p>
     </State>
   )
 }
@@ -66,7 +67,8 @@ export function ScreenNotFound() {
   const t = useTranslations("state")
   return (
     <State>
-      <div className="flex items-end gap-5">
+      <div className="relative flex items-end gap-5">
+        <SealStick id="notFound" corner="tr" />
         <CatAngry height={110} />
         <span aria-hidden className="st-state-slot text-display-md font-serif">
           404
@@ -96,7 +98,10 @@ export function ScreenError({
 
   return (
     <State role="alert">
-      <CatAngry height={120} />
+      <div className="relative">
+        <CatAngry height={120} />
+        <SealStick id="notYou" corner="tr" />
+      </div>
       <h1 className="text-heading-lg font-serif text-[var(--fg-primary)]">{t("errorTitle")}</h1>
       <p className="text-body-md max-w-[44ch] text-center font-sans text-[var(--fg-secondary)]">
         {t("errorBody")}

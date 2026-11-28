@@ -72,3 +72,7 @@ PRODUCT.md
 
 # Raw originals for the new UI (photos carry location metadata). Never committed.
 /assets/
+
+# The craft skills' design brief and its sync record: local working files, never committed.
+/DESIGN.md
+/design-sync.json

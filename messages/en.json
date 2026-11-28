@@ -56,14 +56,15 @@
   },
   "state": {
     "home": "take me home",
-    "loading": "She is fetching it",
+    "loading": "Loading, hang on",
     "notFoundTitle": "She pushed this page off the table.",
     "notFoundBody": "Nothing lives at this address. It may have moved, or it never existed.",
     "errorTitle": "Something broke.",
     "errorBody": "It was not you. It might have been her.",
     "retry": "try again",
     "removedTitle": "{name} was retired in v3.",
-    "removedBody": "She sleeps where it used to be. Everything that stayed is one click away."
+    "removedBody": "She sleeps where it used to be. Everything that stayed is one click away.",
+    "corner": "corner!"
   },
   "bug": {
     "label": "bug report",
@@ -97,6 +98,7 @@
   },
   "home": {
     "label": "home",
+    "role": "Software Engineer at <link>Hotglue</link> (YC S21)",
     "lede": "I build things <b>end to end</b>: <flow>UI → front (web / mobile) → back → AI → deploy</flow>, and I've been at it for about <b>{now} − {since} years</b>.",
     "hintCards": "Just click a card if you want to know more",
     "hintSides": "You can switch up top: <b>Front</b> is where you are now, <b>Back</b> is a terminal version of what's on this site, and <b>IA</b> is a chat :)",
@@ -170,6 +172,15 @@
       "in": "forkable",
       "fork": "fork your own",
       "changes": "one line changed in the license"
+    },
+    "activity": {
+      "aria": "Contributions on GitHub, day by day, in the last 30 days. Arrow keys move between days.",
+      "range": "last 30 days",
+      "total": "{count, plural, one {# contribution} other {# contributions}}",
+      "day": "{date} · {count, plural, =0 {nothing} one {# contribution} other {# contributions}}",
+      "commit": "last commit {when}",
+      "added": "{count} lines added",
+      "removed": "{count} lines removed"
     }
   },
   "wall": {
@@ -224,7 +235,7 @@
     "errors": {
       "name": "Your name, please",
       "email": "Hmm, that does not look like a valid email",
-      "message": "Tell me a little more (10+ characters)"
+      "message": "Write me something, even a short line"
     }
   },
   "date": {
@@ -257,7 +268,8 @@
     "howItStarts": "how it starts",
     "read": "read",
     "aNote": "a note",
-    "inThisNote": "in this note"
+    "inThisNote": "in this note",
+    "reader": "You're the <b>{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}</b> person to read this note"
   },
   "projects": {
     "label": "projects",
@@ -319,11 +331,23 @@
     "avatarAlt": "Anna Maria",
     "wristkit": "View wristkit",
     "bio": "Well, I'm not much for talking about myself, so I built this playground. Just looking at the page tells you a lot about me :)",
-    "roll": "Camera roll, {roll}. {alt}. Photo {n} of {total}; click for the next one.",
+    "roll": "{caption}. Camera roll, {roll}. {alt}. Photo {n} of {total}; click for the next one.",
     "rolls": {
       "anna": "Me and my sister",
       "food": "Food",
       "abimaela": "Abimaela"
+    },
+    "captions": {
+      "selfie": "me",
+      "desk": "me, again",
+      "palms": "me and my sister at the beach",
+      "little": "little me",
+      "glasses": "me again x3",
+      "lunch": "nordeste on a plate",
+      "burger": "burger day",
+      "abimaela": "posing for the photo",
+      "bed": "asleep on the bed",
+      "snout": "too close"
     },
     "photos": {
       "selfie": "A selfie, in an Olivia Rodrigo t-shirt",
@@ -357,7 +381,8 @@
       "galadriel": "Galadriel",
       "dany": "Daenerys Targaryen, Queen of the Seven Kingdoms",
       "bosco": "Bosco, from Drag Race",
-      "cherry": "Cheryl Blossom"
+      "cherry": "Cheryl Blossom",
+      "cherryColby": "Cherry Colby, my gamer tag"
     },
     "shelf": {
       "label": "log",
@@ -379,7 +404,9 @@
       "next": "Next song",
       "album": "From the album {album}",
       "albumYear": "From the album {album}, {year}",
-      "progress": "Progress: {song} by {artist}"
+      "progress": "Progress: {song} by {artist}",
+      "rack": "The whole playlist, as a rack of CDs",
+      "pick": "Play {song} by {artist}"
     },
     "favorites": {
       "label": "emojis & gifs I use (maybe too much)",
@@ -400,13 +427,17 @@
     },
     "things": {
       "label": "everyday things",
-      "aria": "{name}: {tagline}",
       "airpods": "Practically my companions",
       "cup": "Coffee, usually",
       "mac": "Where most of this gets made",
       "guitar": "Badly, but happily",
       "cupName": "Thermal cup",
-      "guitarName": "Guitar"
+      "guitarName": "Guitar",
+      "show": "Show {name}",
+      "previous": "Previous thing",
+      "next": "Next thing",
+      "pause": "Stop turning",
+      "play": "Keep turning"
     },
     "activity": {
       "title": "Today / Activity",
@@ -418,10 +449,10 @@
       "error": "error",
       "stale": "stale",
       "ok": "Up to date",
-      "syncing": "Syncing your activity…",
-      "noData": "No data yet. Run the Shortcut on your iPhone.",
-      "failed": "Something went wrong. We couldn't load today's activity.",
-      "lastSync": "Last sync {hours}h ago. Run the Shortcut to update.",
+      "syncing": "Syncing her activity…",
+      "noData": "No activity yet today.",
+      "failed": "Today's activity didn't load.",
+      "lastSync": "Last synced {hours}h ago.",
       "move": "Move",
       "exercise": "Exercise",
       "steps": "Steps",
@@ -429,8 +460,21 @@
       "min": "min",
       "stepsUnit": "steps",
       "syncedAt": "Synced {when}",
-      "install": "Install Shortcut to connect.",
-      "later": "Please try again later."
+      "install": "Check back later today.",
+      "later": "Try again in a bit."
+    },
+    "weather": {
+      "now": "{time} there right now",
+      "phase": {
+        "dawn": "dawn",
+        "day": "day",
+        "dusk": "dusk",
+        "night": "night"
+      },
+      "feels": "feels {n}°",
+      "wind": "wind {n} km/h",
+      "humidity": "humidity {n}%",
+      "noAnswer": "The weather did not answer."
     }
   },
   "professional": {
@@ -440,13 +484,14 @@
     "history": "work and academic history",
     "view": "View",
     "timeline": "timeline",
-    "list": "list",
+    "byYear": "by year",
     "legend": "Solid is work, striped is academic. Click a bar to read it",
     "yearsIn": "{years} years in",
     "present": "present",
     "stack": "Stack",
     "entryLabel": "{org}, {role}",
     "stackLabel": "stack",
+    "stackHint": "Hover a line to see its logo",
     "tools": "{count} tools",
     "writtenIn": "Languages I've used professionally",
     "groups": {
@@ -460,16 +505,13 @@
       "email": "email · design"
     },
     "appsLabel": "apps",
-    "inDock": "{count} in the dock",
     "apps": "Apps",
     "macSetupLead": "All of this installs with one command:",
     "macSetup": "my mac-setup",
     "app": {
-      "Dia": "AI browser",
       "OrbStack": "containers",
       "Ghostty": "terminal",
       "Claude": "AI",
-      "Codex": "AI",
       "Cursor": "code editor",
       "Notion": "notes and docs",
       "Google Chrome": "browser",
@@ -477,7 +519,33 @@
       "Spotify": "music",
       "Raycast": "launcher",
       "Granola": "meeting notes",
-      "Slack": "team chat"
+      "Slack": "team chat",
+      "Grok Bot": "routines"
+    },
+    "appUse": {
+      "Ghostty": "my terminal, fast and quiet",
+      "Claude": "thinking out loud, reviews, writing",
+      "Cursor": "where the code gets written",
+      "Notion": "notes, docs and plans",
+      "Google Chrome": "to test what users actually see",
+      "OrbStack": "containers and local databases",
+      "Google Calendar": "meetings, and the rest of the week",
+      "Spotify": "something on while I work",
+      "Raycast": "launcher, clipboard, snippets",
+      "Granola": "notes from every meeting",
+      "Slack": "talking to the team",
+      "Grok Bot": "scheduling my routines"
+    },
+    "appsSearch": "Search my apps…",
+    "appsEmpty": "Not on this Mac.",
+    "appsMove": "move",
+    "appsFilter": "type to filter",
+    "appsCount": "{count} apps on my Mac",
+    "appGroups": {
+      "code": "code",
+      "ai": "ai",
+      "work": "work",
+      "everyday": "everyday"
     },
     "contributions": "contributions",
     "activity": "public activity · last 12 months",
@@ -494,9 +562,14 @@
     }
   },
   "career": {
+    "hotglue": {
+      "role": "full-stack engineer",
+      "text": "Hotglue is an integrations platform for SaaS companies. I just started here, so I'll share more soon.",
+      "stats": {}
+    },
     "cesar": {
       "role": "full-stack engineer",
-      "text": "CESAR is one of Brazil's top innovation centers, and it's where I spent most of my time on ESG Carbon, a platform ranked top 5 in ESGTech in Brazil that serves 140+ companies. I helped architect and ship it from zero with React, Next.js, TypeScript, Python and Django, turning a maze of GHG Protocol rules into a self-serve tool that cut manual reporting from 3 hours down to 5 minutes. These days I'm on a personal-finance fintech app, working end to end across a React Native app and a FastAPI backend on the Open Finance consent flow.",
+      "text": "CESAR is one of Brazil's top innovation centers, and it's where I spent most of my time on ESG Carbon, a platform ranked top 5 in ESGTech in Brazil that serves 140+ companies. I helped architect and ship it from zero with React, Next.js, TypeScript, Python and Django, turning a maze of GHG Protocol rules into a self-serve tool that cut manual reporting from 3 hours down to 5 minutes. Lately I was on a personal-finance fintech app, working end to end across a React Native app and a FastAPI backend on the Open Finance consent flow.",
       "stats": {
         "0": "companies on ESG Carbon",
         "1": "manual reporting",
@@ -514,12 +587,12 @@
     },
     "fiap": {
       "role": "postgrad in ai engineering",
-      "text": "A postgrad certificate in AI Engineering that covers pretty much the whole modern AI stack, from machine learning fundamentals and computer vision to LLMs, generative AI, prompt engineering, fine-tuning, RAG and LangChain. I should wrap it up around march 2027.",
+      "text": "A postgrad certificate in AI Engineering that covers pretty much the whole modern AI stack, from machine learning fundamentals and computer vision to LLMs, generative AI, prompt engineering, fine-tuning, RAG and LangChain. I should wrap it up around March 2027.",
       "stats": {}
     },
     "descomplica": {
       "role": "bs in information systems",
-      "text": "My bachelor's in Information Systems, finished in december 2025. It covered a bit of everything, from data structures, databases and cloud computing to software design, AI algorithms and data science, which gave me the base to work across the whole product lifecycle.",
+      "text": "My bachelor's in Information Systems, finished in December 2025. It covered a bit of everything, from data structures, databases and cloud computing to software design, AI algorithms and data science, which gave me the base to work across the whole product lifecycle.",
       "stats": {}
     }
   },
@@ -878,5 +951,30 @@
     "components": "The components page",
     "roadmap": "The roadmap",
     "site": "I build things end to end, from the UI and the front, web or mobile, to shipping. About {years} years in."
+  },
+  "seals": {
+    "aria": "Seal: {text}",
+    "forkable": {
+      "title": "forkable",
+      "sub": "open source",
+      "hover": "fork me ↗"
+    },
+    "pe": "made in Pernambuco",
+    "wall": "wall of love",
+    "shipped": "shipped",
+    "pixel": "pixel perfect-ish",
+    "dark": "dark first · light too",
+    "sides": "front · back · ai",
+    "cat": "the other cat is in the corner",
+    "notFound": "404 · she pushed this page off the table",
+    "notYou": "it was not you · it might have been her",
+    "bugs": "Abimaela hunts bugs",
+    "top": "top 10 · fastest rounds",
+    "topHover": "you?",
+    "since": "since {year}",
+    "quiet": "quiet person · expressive work",
+    "cherry": "Cherry Colby",
+    "sent": "sent · on its way to Pernambuco",
+    "loading": "loading · hang on"
   }
 }

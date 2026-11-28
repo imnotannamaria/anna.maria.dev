@@ -87,8 +87,9 @@
   height: 36px;
   padding: 0 12px;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  /* the same colours as the column by year: a brand tint, never grey */
+  border: 1px solid color-mix(in srgb, var(--fg-brand) 28%, transparent);
+  background: color-mix(in srgb, var(--fg-brand) 9%, var(--bg-canvas));
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -98,22 +99,77 @@
 .st-hist-bar {
   container-type: inline-size;
 }
+.st-hist-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
 @container (max-width: 230px) {
   .st-hist-role {
     display: none;
   }
 }
+/* An ongoing job: what happened is the bar, its future a dashed tail on to the end of the axis,
+   drawn over the bar from --solid on. A job that has not begun yet is all tail. The name stays
+   above the tail. */
+.st-hist-bar[data-ongoing] {
+  position: relative;
+}
+.st-hist-bar[data-ongoing]::after {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: var(--solid);
+  border: 1px dashed var(--border-brand-strong);
+  border-radius: 0 8px 8px 0;
+  background: var(--bg-canvas);
+  content: "";
+}
+.st-hist-bar[data-upcoming]::after {
+  left: -1px;
+  border-radius: 8px;
+}
+.st-hist-bar[data-ongoing] > * {
+  position: relative;
+  z-index: 1;
+}
+/* too short for its name: the name goes before the bar, outside it, where the row is empty */
+.st-hist-bar[data-short] {
+  overflow: visible;
+}
+.st-hist-bar[data-short] .st-hist-label {
+  position: absolute;
+  right: calc(100% + 8px);
+  flex: none;
+}
+.st-hist-bar[data-short] .st-hist-role {
+  display: none;
+}
 .st-hist-bar[data-type="study"] {
-  background:
-    repeating-linear-gradient(-45deg, transparent 0 6px, var(--bg-hover-strong) 6px 7px),
-    var(--bg-card);
+  border-color: transparent;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--fg-brand) 45%, transparent) 0 2px,
+    color-mix(in srgb, var(--fg-brand) 14%, transparent) 2px 8px
+  );
+}
+/* on white the brand weighs more: the stripes go softer, so the name over them reads */
+:root[data-mode="light"] .st-hist-bar[data-type="study"] {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--fg-brand) 20%, transparent) 0 2px,
+    color-mix(in srgb, var(--fg-brand) 6%, transparent) 2px 8px
+  );
 }
 .st-hist-bar:hover {
-  border-color: var(--border-strong);
+  border-color: var(--fg-brand);
 }
 .st-hist-bar[aria-pressed="true"] {
-  border-color: var(--border-brand-strong);
-  background-color: var(--bg-surface-brand);
+  border-color: var(--fg-brand);
+  background-color: color-mix(in srgb, var(--fg-brand) 20%, var(--bg-canvas));
 }
 .st-hist-now {
   position: absolute;
@@ -170,24 +226,6 @@
   white-space: nowrap;
   translate: -50% 0;
 }
-.st-hist[data-mode="list"] .st-hist-area {
-  min-width: 0;
-  padding-bottom: 0;
-  background-image: none;
-  cursor: default;
-}
-.st-hist[data-mode="list"] .st-hist-axis {
-  height: 0;
-  border-bottom-color: transparent;
-  opacity: 0;
-}
-.st-hist[data-mode="list"] .st-hist-lines {
-  padding-top: 0;
-}
-.st-hist[data-mode="list"] .st-hist-now,
-.st-hist[data-mode="list"] .st-hist-pointer {
-  opacity: 0;
-}
 .st-hist-detail {
   padding-top: 16px;
   border-top: 1px dashed var(--border-subtle);
@@ -223,49 +261,144 @@
     border-left: 1px dashed var(--border-subtle);
   }
 }
-.st-sk-languages {
+/* the stack, as an editor holding package.json. In the bento it takes the height its row is
+   given and scrolls inside, so a long file never makes the page longer */
+
+/* the window is the shared BrowserWindow; inside it, an editor's darker ground */
+.st-window.st-pj {
+  background: var(--bg-overlay);
+}
+.st-pj-code {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 20px;
-  border-bottom: 1px dashed var(--border-subtle);
+  margin: 0;
+  padding: 12px 0;
+  overflow: auto;
+  color: var(--fg-secondary);
 }
-.st-sk-parts {
+.st-pj-code b {
+  color: var(--fg-brand-text);
+  font-weight: 400;
+}
+.st-pj-code i {
+  color: var(--status-success-fg);
+  font-style: normal;
+}
+.st-pj-line {
+  position: relative;
+  z-index: 0;
+  display: block;
+  padding-left: 92px;
+  white-space: pre;
+  transition: color 160ms ease;
+}
+.st-pj-line::before {
+  position: absolute;
+  left: 0;
+  width: 40px;
+  color: var(--fg-muted);
+  content: attr(data-n);
+  text-align: right;
+}
+/* a tool's line: on hover a violet band sweeps in from the left behind it, its text lights up,
+   and its logo comes out in the margin at a size that can be read. The band is scaled, not
+   resized, so it composites */
+.st-pj-dep::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 8px 0 44px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--fg-brand) 26%, transparent),
+    color-mix(in srgb, var(--fg-brand) 8%, transparent)
+  );
+  content: "";
+  opacity: 0;
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition:
+    opacity 180ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.st-pj-dep:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.st-pj-dep:hover {
+  color: var(--fg-primary);
+}
+.st-pj-dep:hover i {
+  color: var(--fg-primary);
+}
+.st-pj-mark {
+  position: absolute;
+  top: 50%;
+  left: 50px;
+  width: 30px;
+  height: 30px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.5) rotate(-8deg);
+  transition:
+    opacity 160ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.st-pj-mark > .st-plate {
+  width: 100%;
+  height: 100%;
+}
+.st-pj-dep:hover .st-pj-mark {
+  z-index: 1;
+  opacity: 1;
+  transform: translateY(-50%) scale(1) rotate(0deg);
+}
+
+.st-pj-tile {
+  display: flex;
+  flex-direction: column;
+}
+/* the editor takes all the height the tile has left; its code scrolls inside */
+.st-pj-tile .st-pj {
   display: grid;
+  flex: 1 1 auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+.st-pj-tile .st-pj-code {
+  display: block;
+  height: 100%;
+  max-height: 440px;
+}
+
+/* the page as a bento: the history beside the stack, the contributions under them, and the
+   apps closing it. On a narrow screen, one after the other */
+.st-prof-bento {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+  grid-template-areas: "history" "stack" "contrib" "apps";
   grid-template-columns: minmax(0, 1fr);
 }
-.st-sk-part {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-  padding-block: 20px;
+@container (min-width: 1000px) {
+  .st-prof-bento {
+    grid-template-areas:
+      "history stack"
+      "contrib contrib"
+      "apps apps";
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  /* the stack is as tall as the history beside it: its code does not size the row */
+  .st-prof-stack .st-pj-code {
+    max-height: none;
+    contain: size;
+  }
 }
-.st-sk-part:first-child {
-  padding-top: 4px;
+/* holds the stack and its seal */
+.st-prof-stack {
+  position: relative;
 }
-.st-sk-part:last-child {
-  padding-bottom: 0;
-}
-.st-sk-part + .st-sk-part {
-  border-top: 1px dashed var(--border-subtle);
-}
-@container (min-width: 820px) {
-  .st-sk-parts {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.7fr);
-  }
-  .st-sk-part {
-    padding: 4px 24px 0;
-  }
-  .st-sk-part:first-child {
-    padding-left: 0;
-  }
-  .st-sk-part:last-child {
-    padding-right: 0;
-  }
-  .st-sk-part + .st-sk-part {
-    border-top: 0;
-    border-left: 1px dashed var(--border-subtle);
-  }
+/* the column of years inside the history */
+.st-hist-column {
+  padding: 4px 0 8px;
 }

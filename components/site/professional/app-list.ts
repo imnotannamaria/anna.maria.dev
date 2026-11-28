@@ -1,8 +1,7 @@
 export const APP_LIST = [
-  { name: "Dia", what: "ai browser" },
   { name: "Ghostty", what: "terminal" },
   { name: "Claude", what: "ai assistant" },
-  { name: "Codex", what: "coding agent" },
+  { name: "Grok Bot", what: "routines" },
   { name: "Cursor", what: "code editor" },
   { name: "Notion", what: "notes and docs" },
   { name: "Google Chrome", what: "browser" },
