@@ -32,8 +32,8 @@ import { Door } from "./door"
 import "./home.css"
 import { SealSpot } from "@/components/site/seal/seals"
 
-/* where she works now, on Y Combinator's page for it */
-const HOTGLUE = "https://www.ycombinator.com/companies/hotglue"
+/* where she works now, its own site */
+const HOTGLUE = "https://hotglue.com/"
 
 const ICON: Record<PageId, ReactNode> = {
   home: <HouseLineIcon aria-hidden size={13} weight="bold" />,
