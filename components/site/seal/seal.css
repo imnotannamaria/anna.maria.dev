@@ -391,31 +391,32 @@
     --size: 104px;
   }
 }
-/* it reaches past the corner a little sideways and mostly up or down, so it covers as little of
-   what it is stuck on as it can: sideways, a phone's edge is near, and the page clips there */
+/* it reaches past the corner up or down, so it covers as little of what it is stuck on as it
+   can, and never sideways: the page clips sideways (overflow-x: hidden on main), and an element
+   that runs to the page's edge would cut the seal in half */
 .st-seal-stick[data-corner="tr"] {
   top: 0;
   right: 0;
   rotate: 8deg;
-  translate: 15% -62%;
+  translate: 0 -62%;
 }
 .st-seal-stick[data-corner="tl"] {
   top: 0;
   left: 0;
   rotate: -9deg;
-  translate: -15% -62%;
+  translate: 0 -62%;
 }
 .st-seal-stick[data-corner="br"] {
   right: 0;
   bottom: 0;
   rotate: -6deg;
-  translate: 15% 58%;
+  translate: 0 58%;
 }
 .st-seal-stick[data-corner="bl"] {
   bottom: 0;
   left: 0;
   rotate: 7deg;
-  translate: -15% 58%;
+  translate: 0 58%;
 }
 
 /* a line of text with its seal beside it, on the right; on a narrow screen the seal drops

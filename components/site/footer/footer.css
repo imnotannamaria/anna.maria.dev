@@ -29,6 +29,17 @@
   }
 }
 
+/* the forkable seal on the band's top edge, in line with the content, not with the band's
+   edge, which is the page's edge on the wider pages */
+.st-ft-inner > .st-seal-stick {
+  left: 16px;
+}
+@media (min-width: 768px) {
+  .st-ft-inner > .st-seal-stick {
+    left: 32px;
+  }
+}
+
 .st-ft-grid {
   display: grid;
   gap: 32px;
