@@ -389,7 +389,7 @@
    apps closing it. On a narrow screen, one after the other */
 .st-prof-bento {
   display: grid;
-  gap: 16px;
+  gap: 16px 22px;
   grid-template-areas: "history" "stack" "contrib" "apps";
   grid-template-columns: minmax(0, 1fr);
 }
