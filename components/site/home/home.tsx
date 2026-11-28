@@ -190,7 +190,13 @@ export function Home() {
           <p className="st-hm-role text-heading-lg m-0 font-serif text-[var(--fg-secondary)]">
             {t.rich("role", {
               link: (words) => (
-                <ArrowLink href={HOTGLUE} external className="text-[var(--fg-primary)]">
+                // ArrowLink is a mono UI link by default: inside the title it takes the
+                // title's serif and size, and keeps its arrow and underline
+                <ArrowLink
+                  href={HOTGLUE}
+                  external
+                  className="text-heading-lg font-serif text-[var(--fg-primary)]"
+                >
                   {words}
                 </ArrowLink>
               ),
