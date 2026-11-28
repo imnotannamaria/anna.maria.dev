@@ -427,9 +427,10 @@
   align-items: center;
   column-gap: 24px;
 }
+/* the text keeps its own min-content width (a chain that does not break, say): when that and the
+   seal stop fitting, the seal drops under the text instead of the text running under the seal */
 .st-seal-beside > :first-child {
-  flex: 1 1 28rem;
-  min-width: 0;
+  flex: 1 1 20rem;
 }
 .st-seal-beside > .st-seal-spot {
   padding: 0;

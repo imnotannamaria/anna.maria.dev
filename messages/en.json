@@ -97,7 +97,7 @@
   },
   "home": {
     "label": "home",
-    "role": "Software engineer from Brazil",
+    "role": "Software Engineer",
     "lede": "I build things <b>end to end</b>: <flow>UI → front (web / mobile) → back → AI → deploy</flow>, and I've been at it for about <b>{now} − {since} years</b>.",
     "hintCards": "Just click a card if you want to know more",
     "hintSides": "You can switch up top: <b>Front</b> is where you are now, <b>Back</b> is a terminal version of what's on this site, and <b>IA</b> is a chat :)",

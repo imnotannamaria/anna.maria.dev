@@ -3,6 +3,16 @@
   line-height: 0.98;
   letter-spacing: -0.03em;
 }
+/* the name and its seal on one line; on a narrow screen the seal drops under the name */
+.st-hm-namerow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+.st-hm-namerow > .st-seal-spot {
+  padding: 0;
+}
 /* what she does, under her name: the serif's italic, a step under the name's weight */
 .st-hm-role {
   font-style: italic;
