@@ -267,28 +267,9 @@
 /* the stack, as an editor holding package.json. In the bento it takes the height its row is
    given and scrolls inside, so a long file never makes the page longer */
 
-.st-pj {
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+/* the window is the shared BrowserWindow; inside it, an editor's darker ground */
+.st-window.st-pj {
   background: var(--bg-overlay);
-}
-.st-pj-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border-subtle);
-  color: var(--fg-muted);
-}
-.st-pj-bar i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--border-strong);
-}
-.st-pj-bar span {
-  margin-left: 8px;
 }
 .st-pj-code {
   display: flex;

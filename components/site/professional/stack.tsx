@@ -5,6 +5,7 @@ import { CursorClickIcon, StackIcon } from "@phosphor-icons/react"
 import { Hint } from "@/components/site/hint"
 import { BrandMark } from "@/components/site/brand-mark"
 import { Tile } from "@/components/site/tile"
+import { BrowserWindow } from "@/components/site/window"
 import type { Group } from "./stack-data"
 
 /** A group's id, as written in the data, to the key of its name in the messages. */
@@ -46,13 +47,8 @@ export function Stack({ groups }: { groups: Group[] }) {
       <Hint icon={<CursorClickIcon aria-hidden size={13} />}>
         <span>{t("stackHint")}</span>
       </Hint>
-      <div className="st-pj">
-        <div className="st-pj-bar text-mono-xs font-mono" aria-hidden>
-          <i />
-          <i />
-          <i />
-          <span>anna/package.json</span>
-        </div>
+      {/* the same window as the projects': the three coloured dots and the address */}
+      <BrowserWindow address="anna/package.json" className="st-pj">
         <pre className="st-pj-code text-mono-sm font-mono" aria-hidden>
           <span className="st-pj-line" data-n={n()}>
             {"{"}
@@ -105,7 +101,7 @@ export function Stack({ groups }: { groups: Group[] }) {
             </section>
           ))}
         </div>
-      </div>
+      </BrowserWindow>
     </Tile>
   )
 }
