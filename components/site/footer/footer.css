@@ -85,12 +85,12 @@
 }
 
 /* the signature: the license line, centred, and the way to fork */
-/* the last line: the activity, and the license under it, both on the left. Never side by
-   side: Abimaela sits in the bottom right corner of the screen and would cover the right half */
+/* the last line: the activity, and the license under it, both centred. Never side by side:
+   Abimaela sits in the bottom right corner of the screen and would cover the right half */
 .st-ft-end {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 20px;
   padding-top: 24px;
   border-top: 1px solid var(--border-brand);
@@ -99,13 +99,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 0 0.5ch;
   color: var(--fg-secondary);
+  text-align: center;
 }
 .st-ft-activity {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   width: min(100%, 440px);
 }
