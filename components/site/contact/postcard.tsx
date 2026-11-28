@@ -82,6 +82,18 @@ export function Postcard({ channels }: { channels: Channels }) {
   // which field the problem is in, so it is marked and gets the cursor
   const [wrong, setWrong] = useState<Field | null>(null)
   const [written, setWritten] = useState(0)
+  // whether the three fields would pass the schema now: the button shows it before any click
+  const [ready, setReady] = useState(false)
+  const check = (form: HTMLFormElement) => {
+    const data = new FormData(form)
+    setReady(
+      contactSchema.safeParse({
+        name: data.get("name"),
+        email: data.get("email"),
+        message: data.get("message"),
+      }).success,
+    )
+  }
 
   // the schema and the server say which field is wrong; the words for it are in the page's language
   const isField = (field: string | undefined): field is Field =>
@@ -195,6 +207,7 @@ export function Postcard({ channels }: { channels: Channels }) {
                 onClick={() => {
                   setProblem(null)
                   setWritten(0)
+                  setReady(false)
                   setPhase("writing")
                 }}
               >
@@ -205,6 +218,7 @@ export function Postcard({ channels }: { channels: Channels }) {
             <motion.form
               key="card"
               onSubmit={onSend}
+              onInput={(event) => check(event.currentTarget)}
               noValidate
               className="st-ct-postal"
               data-phase={phase}
@@ -365,7 +379,12 @@ export function Postcard({ channels }: { channels: Channels }) {
                       <span className="text-[var(--status-error-fg)]">{problem}</span>
                     ) : null}
                   </p>
-                  <Button type="submit" loading={phase === "sending"}>
+                  <Button
+                    type="submit"
+                    loading={phase === "sending"}
+                    aria-disabled={!ready || undefined}
+                    className="st-ct-send"
+                  >
                     {phase === "error" ? t("tryAgain") : t("post")}
                     <PaperPlaneTiltIcon aria-hidden size={15} weight="bold" />
                   </Button>

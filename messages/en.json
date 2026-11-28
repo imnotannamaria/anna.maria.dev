@@ -234,7 +234,7 @@
     "errors": {
       "name": "Your name, please",
       "email": "Hmm, that does not look like a valid email",
-      "message": "Tell me a little more (10+ characters)"
+      "message": "Write me something, even a short line"
     }
   },
   "date": {
