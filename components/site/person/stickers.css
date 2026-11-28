@@ -20,3 +20,8 @@
   box-shadow: 0 12px 22px rgb(0 0 0 / 0.32);
   scale: 1.06;
 }
+/* a seal among the stickers (Cherry Colby) brings its own rim and shadow: no white outline
+   drawn around the cut, which reads as a glow on the dark */
+.st-grab > .st-sticker[data-diecut]:has(> .st-seal) {
+  filter: none;
+}
