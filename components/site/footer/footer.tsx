@@ -46,7 +46,9 @@ export function Footer({ page }: { page: PageId }) {
   return (
     <footer className="st-footer">
       <div className="st-ft-inner">
+        {/* the band's two top corners: forkable on the left, quiet person on the right */}
         <SealStick id="forkable" corner="tl" />
+        <SealStick id="quiet" corner="tr" index={2} />
         <div className="st-ft-grid">
           <div className="st-ft-who">
             <div className="flex items-center gap-3">

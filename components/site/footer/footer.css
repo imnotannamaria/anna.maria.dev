@@ -29,14 +29,20 @@
   }
 }
 
-/* the forkable seal on the band's top edge, in line with the content, not with the band's
-   edge, which is the page's edge on the wider pages */
-.st-ft-inner > .st-seal-stick {
+/* the seals on the band's top edge, forkable on the left and quiet person on the right, in line
+   with the content, not with the band's edge, which is the page's edge on the wider pages */
+.st-ft-inner > .st-seal-stick[data-corner="tl"] {
   left: 16px;
 }
+.st-ft-inner > .st-seal-stick[data-corner="tr"] {
+  right: 16px;
+}
 @media (min-width: 768px) {
-  .st-ft-inner > .st-seal-stick {
+  .st-ft-inner > .st-seal-stick[data-corner="tl"] {
     left: 32px;
+  }
+  .st-ft-inner > .st-seal-stick[data-corner="tr"] {
+    right: 32px;
   }
 }
 
