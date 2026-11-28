@@ -108,3 +108,9 @@
       "stickers stickers stickers stickers stickers stickers things things things things things things";
   }
 }
+
+/* in a flex column, a page centred with auto margins shrinks to its content, and a size
+   container has none: it went down to one narrow column. It takes the width, as on /person */
+.st-pl-version > .st-person {
+  width: 100%;
+}
