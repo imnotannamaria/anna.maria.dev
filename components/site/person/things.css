@@ -1,21 +1,23 @@
 /* The everyday things, as a carousel that turns on its own: the thing on its mat, and beside it
    what it is. */
 
-/* the pages, in the card's head: dots, and the one showing a pill that fills */
+/* the pages, in the card's head: dots, and the one showing a pill that fills with the timer */
 .st-roll-dots {
   display: flex;
   align-items: center;
   gap: 6px;
+  padding: 4px 0;
 }
 .st-roll-dot {
   position: relative;
   width: 8px;
   height: 8px;
   border-radius: var(--radius-full);
-  background: var(--border-strong);
+  background: var(--fg-muted);
+  opacity: 0.55;
   transition:
     width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 200ms ease;
+    opacity 200ms ease;
 }
 /* the dot is small; what answers the pointer is a little bigger */
 .st-roll-dot::before {
@@ -24,26 +26,33 @@
   content: "";
 }
 .st-roll-dot:hover {
-  background: var(--fg-muted);
+  opacity: 1;
 }
 .st-roll-dot[aria-current] {
-  width: 30px;
-  background: color-mix(in srgb, var(--fg-brand) 30%, var(--border-strong));
+  width: 32px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--fg-brand) 28%, var(--border-strong));
+  opacity: 1;
 }
 .st-roll-fill {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   background: var(--fg-brand);
   transform-origin: left;
-  animation: st-roll-fill 4.5s linear forwards;
+  animation: st-roll-fill var(--stay) linear forwards;
 }
-.st-roll-fill[data-held] {
+.st-roll-fill[data-paused] {
   animation-play-state: paused;
 }
 @keyframes st-roll-fill {
   from {
     transform: scaleX(0);
+  }
+}
+/* with reduced motion the pill does not fill: it is simply the current page */
+@media (prefers-reduced-motion: reduce) {
+  .st-roll-fill {
+    animation: none;
   }
 }
 
@@ -71,7 +80,7 @@
 .st-roll-photo {
   --sq: 12px;
   position: relative;
-  min-height: 200px;
+  min-height: 220px;
   overflow: hidden;
   border-radius: var(--radius-md);
   background:
@@ -100,22 +109,106 @@
 }
 .st-roll-thing {
   position: absolute;
-  inset: 14% 12%;
+  inset: 14% 14%;
   display: block;
-}
-.st-roll-thing img {
-  object-fit: contain;
-  filter: drop-shadow(0 14px 14px rgb(0 0 0 / 0.35));
 }
 /* small things are drawn smaller, as they are */
 .st-roll-thing[data-thing="airpods"] {
-  inset: 24% 26%;
+  inset: 24% 28%;
 }
 .st-roll-thing[data-thing="cup"] {
-  inset: 16% 30%;
+  inset: 14% 32%;
 }
 .st-roll-thing[data-thing="guitar"] {
-  inset: 8% 30%;
+  inset: 6% 32%;
+}
+/* the skin that lifts on hover, inside the box that holds still */
+.st-roll-lift {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition:
+    translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 320ms ease;
+  filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.32));
+}
+.st-roll-lift img {
+  object-fit: contain;
+}
+.st-roll-photo:hover .st-roll-lift {
+  translate: 0 -6px;
+  scale: 1.05;
+  filter: drop-shadow(0 22px 18px rgb(0 0 0 / 0.36));
+}
+
+/* the arrows: there on hover or keyboard, out of the way otherwise; always there on touch */
+.st-roll-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--bg-overlay) 85%, transparent);
+  color: var(--fg-primary);
+  translate: 0 -50%;
+  transition:
+    opacity 200ms ease,
+    translate 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease;
+}
+.st-roll-arrow[data-side="prev"] {
+  left: 10px;
+}
+.st-roll-arrow[data-side="next"] {
+  right: 10px;
+}
+.st-roll-arrow:hover {
+  border-color: var(--border-brand-strong);
+}
+@media (hover: hover) {
+  .st-roll-photo:not(:hover) .st-roll-arrow:not(:focus-visible) {
+    opacity: 0;
+  }
+  .st-roll-photo:not(:hover) .st-roll-arrow[data-side="prev"]:not(:focus-visible) {
+    translate: -6px -50%;
+  }
+  .st-roll-photo:not(:hover) .st-roll-arrow[data-side="next"]:not(:focus-visible) {
+    translate: 6px -50%;
+  }
+}
+
+/* the counter, on the photo's corner like a camera roll's, with the pause beside it */
+.st-roll-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px 3px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--bg-overlay) 85%, transparent);
+  color: var(--fg-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.st-roll-pause {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--fg-brand) 18%, transparent);
+  color: var(--fg-primary);
+}
+.st-roll-pause:hover {
+  background: color-mix(in srgb, var(--fg-brand) 32%, transparent);
 }
 
 .st-roll-words {
@@ -124,8 +217,4 @@
   justify-content: center;
   gap: 10px;
   min-width: 0;
-}
-.st-roll-count {
-  color: var(--fg-brand-text);
-  font-variant-numeric: tabular-nums;
 }

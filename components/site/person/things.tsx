@@ -1,10 +1,16 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { BackpackIcon } from "@phosphor-icons/react"
+import {
+  BackpackIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  PauseIcon,
+  PlayIcon,
+} from "@phosphor-icons/react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import Image, { type StaticImageData } from "next/image"
-import { useState } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import { Tile } from "@/components/site/tile"
 import airpods from "@/components/site/person/objects/airpods.png"
 import cup from "@/components/site/person/objects/cup.png"
@@ -21,25 +27,43 @@ const THINGS: { id: "airpods" | "cup" | "mac" | "guitar"; brand?: string; img: S
     { id: "guitar", img: guitar },
   ]
 
+/** How long each thing stays up. */
+const STAY = 4500
+
 /**
- * The everyday things as a carousel that turns on its own: one at a time, the thing on its mat on
- * one side and what it is on the other. The dots in the head are the pages; the one showing is a
- * pill that fills while the thing is up, and its end is what turns to the next, so pausing is
- * only stopping that fill. It pauses under the pointer or the keyboard, and does not turn by
- * itself at all for someone who asked for reduced motion: the dots are how it moves then.
+ * The everyday things as a carousel that turns on its own, like a camera roll: the thing on its
+ * mat on one side, what it is on the other. A timer turns it, so it turns whatever the motion
+ * settings (with reduced motion it only fades). It keeps turning under the pointer, which is
+ * where people look from, and stops while the keyboard is inside it or after the pause button.
+ * The dots in the head are the pages; the current one is a pill that fills with the timer.
  */
 export function Things() {
   const t = useTranslations("person.things")
   const reduce = useReducedMotion()
   const [index, setIndex] = useState(0)
-  const [held, setHeld] = useState(false)
+  const [direction, setDirection] = useState(1)
+  const [stopped, setStopped] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const paused = stopped || focused
   const things = THINGS.map((item) => ({
     ...item,
     name: item.brand ?? t(item.id === "cup" ? "cupName" : "guitarName"),
     tagline: t(item.id),
   }))
   const thing = things[index] ?? things[0]!
-  const turn = () => setIndex((at) => (at + 1) % things.length)
+  const go = (to: number, step: number) => {
+    setDirection(step)
+    setIndex((to + things.length) % things.length)
+  }
+
+  useEffect(() => {
+    if (paused) return
+    const id = window.setTimeout(() => {
+      setDirection(1)
+      setIndex((at) => (at + 1) % THINGS.length)
+    }, STAY)
+    return () => window.clearTimeout(id)
+  }, [index, paused])
 
   return (
     <Tile
@@ -54,14 +78,14 @@ export function Things() {
               className="st-roll-dot focus-ring"
               aria-label={t("show", { name: item.name })}
               aria-current={i === index || undefined}
-              onClick={() => setIndex(i)}
+              onClick={() => go(i, i >= index ? 1 : -1)}
             >
-              {i === index && !reduce ? (
+              {i === index ? (
                 <span
                   key={index}
                   className="st-roll-fill"
-                  data-held={held || undefined}
-                  onAnimationEnd={turn}
+                  data-paused={paused || undefined}
+                  style={{ "--stay": `${STAY}ms` } as CSSProperties}
                 />
               ) : null}
             </button>
@@ -71,34 +95,73 @@ export function Things() {
     >
       <div
         className="st-roll"
-        onPointerEnter={() => setHeld(true)}
-        onPointerLeave={() => setHeld(false)}
-        onFocus={() => setHeld(true)}
-        onBlur={() => setHeld(false)}
+        onFocus={(event) => {
+          if (event.target.matches(":focus-visible")) setFocused(true)
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)
+        }}
       >
         <div className="st-roll-grid">
           <div className="st-roll-photo">
-            <AnimatePresence initial={false} mode="popLayout">
+            <AnimatePresence initial={false} mode="popLayout" custom={direction}>
               <motion.span
                 key={thing.id}
                 className="st-roll-thing"
                 data-thing={thing.id}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, x: 48, scale: 0.94 }}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, x: 56 * direction, scale: 0.92 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, x: -48, scale: 0.94 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, x: -56 * direction, scale: 0.92 }}
                 transition={
-                  reduce ? { duration: 0.15 } : { type: "spring", stiffness: 260, damping: 28 }
+                  reduce ? { duration: 0.2 } : { type: "spring", stiffness: 240, damping: 28 }
                 }
               >
-                <Image src={thing.img} alt="" fill sizes="(min-width: 940px) 300px, 60vw" />
+                <span className="st-roll-lift">
+                  <Image src={thing.img} alt="" fill sizes="(min-width: 940px) 300px, 60vw" />
+                </span>
               </motion.span>
             </AnimatePresence>
+
+            <button
+              type="button"
+              className="st-roll-arrow focus-ring"
+              data-side="prev"
+              aria-label={t("previous")}
+              onClick={() => go(index - 1, -1)}
+            >
+              <CaretLeftIcon aria-hidden size={16} weight="bold" />
+            </button>
+            <button
+              type="button"
+              className="st-roll-arrow focus-ring"
+              data-side="next"
+              aria-label={t("next")}
+              onClick={() => go(index + 1, 1)}
+            >
+              <CaretRightIcon aria-hidden size={16} weight="bold" />
+            </button>
+
+            <span className="st-roll-badge text-mono-xs font-mono">
+              <span aria-hidden>
+                {String(index + 1).padStart(2, "0")} / {String(things.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                className="st-roll-pause focus-ring"
+                aria-pressed={stopped}
+                aria-label={stopped ? t("play") : t("pause")}
+                onClick={() => setStopped((was) => !was)}
+              >
+                {stopped ? (
+                  <PlayIcon aria-hidden size={11} weight="fill" />
+                ) : (
+                  <PauseIcon aria-hidden size={11} weight="fill" />
+                )}
+              </button>
+            </span>
           </div>
 
-          <div className="st-roll-words" aria-live="polite">
-            <span className="st-roll-count text-mono-xs font-mono" aria-hidden>
-              {String(index + 1).padStart(2, "0")} / {String(things.length).padStart(2, "0")}
-            </span>
+          <div className="st-roll-words" aria-live={paused ? "polite" : "off"}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={thing.id}

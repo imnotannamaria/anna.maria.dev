@@ -432,7 +432,11 @@
       "guitar": "Badly, but happily",
       "cupName": "Thermal cup",
       "guitarName": "Guitar",
-      "show": "Show {name}"
+      "show": "Show {name}",
+      "previous": "Previous thing",
+      "next": "Next thing",
+      "pause": "Stop turning",
+      "play": "Keep turning"
     },
     "activity": {
       "title": "Today / Activity",
