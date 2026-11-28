@@ -460,7 +460,6 @@
     "label": "anna como profissional",
     "lede": "Eu construo as coisas <b>de ponta a ponta</b>: <flow>UI → front (web / mobile) → back → IA → deploy</flow>, e faço isso há uns <b>{now} − {since} anos</b>, em startups e em times grandes de empresa.",
     "now": "agora",
-    "startsOn": "a partir de {date}",
     "history": "histórico de trabalho e estudo",
     "view": "Visualização",
     "timeline": "linha do tempo",

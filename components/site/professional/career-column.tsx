@@ -1,7 +1,7 @@
 "use client"
 
 import { useLocale, useTranslations } from "next-intl"
-import { isCurrent, startLabel, type Entry, type EntryId, type Month } from "./career"
+import { isCurrent, type Entry, type EntryId, type Month } from "./career"
 import "./career-column.css"
 
 const YEAR_PX = 64
@@ -61,8 +61,10 @@ export function CareerColumn({
           <span className="text-mono-xs font-mono">{year}</span>
         </div>
       ))}
-      {/* now: a dot on the axis, not a line across the cards */}
-      <span className="st-tl-now" style={{ top: y(now) }} aria-hidden />
+      {/* now: the same line as the timeline's, across the time */}
+      <span className="st-tl-now" style={{ top: y(now) }} aria-hidden>
+        <span className="text-mono-xs font-mono">{t("now")}</span>
+      </span>
       {entries
         .filter((entry) => entry.type === "study")
         .map((entry) => {
@@ -100,7 +102,6 @@ export function CareerColumn({
               className="st-tl-card focus-ring"
               data-current={isCurrent(entry, today) || undefined}
               data-pill={pill || undefined}
-              data-upcoming={box.upcoming || undefined}
               aria-pressed={entry.id === open}
               aria-controls={`hist-${entry.id}`}
               onClick={() => onOpen(entry.id)}
@@ -110,9 +111,7 @@ export function CareerColumn({
               <span className="st-tl-what">
                 <span className="text-heading-md font-serif">{career(`${entry.id}.role`)}</span>
                 <span className="st-tl-dates text-mono-xs font-mono">
-                  {box.upcoming
-                    ? t("startsOn", { date: startLabel(entry, locale) })
-                    : `${label(entry.from)} – ${entry.until ? label(entry.until) : t("now")}`}
+                  {label(entry.from)} – {entry.until ? label(entry.until) : t("now")}
                 </span>
               </span>
             </button>

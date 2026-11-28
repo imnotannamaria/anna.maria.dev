@@ -60,7 +60,9 @@ export function Home() {
   )
   const now = new Date()
   const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()] as const
-  const ruler = axis(CAREER, today)
+  // two years ahead, not one: the chart is narrow, and a job that just began needs that room to
+  // hold its name inside its own bar
+  const ruler = axis(CAREER, today, 2)
   const locale = useLocale()
   const posts = getPublishedPosts(locale)
   const note = posts.find((post) => post.featured) ?? posts[0]

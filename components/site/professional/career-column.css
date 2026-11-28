@@ -31,14 +31,33 @@
   content: "";
 }
 .st-tl-now {
+  /* the same now as the timeline's: a brand line across the time, a tab at its start, the word
+     beside it */
   position: absolute;
-  left: calc(var(--years) - 10px);
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
-  border-radius: 50%;
+  z-index: 2;
+  right: 0;
+  left: var(--years);
+  height: 1px;
   background: var(--fg-brand);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg-brand) 25%, transparent);
+  pointer-events: none;
+}
+.st-tl-now::before {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 11px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--fg-brand);
+  content: "";
+}
+.st-tl-now > span {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 4px);
+  color: var(--fg-brand-text);
+  line-height: 14px;
+  translate: 0 -50%;
 }
 .st-tl-study {
   position: absolute;
@@ -149,9 +168,4 @@ button.st-tl-study {
   line-height: var(--text-body-md--line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-/* a job that has not begun yet: an outline, dashed, until its first day */
-.st-tl-card[data-upcoming] {
-  border-style: dashed;
-  background: transparent;
 }

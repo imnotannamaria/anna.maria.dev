@@ -460,7 +460,6 @@
     "label": "anna as a professional",
     "lede": "I build things <b>end to end</b>: <flow>UI → front (web / mobile) → back → AI → deploy</flow>, and I've been at it for about <b>{now} − {since} years</b>, across startups and bigger enterprise teams.",
     "now": "now",
-    "startsOn": "from {date}",
     "history": "work and academic history",
     "view": "View",
     "timeline": "timeline",

@@ -87,8 +87,9 @@
   height: 36px;
   padding: 0 12px;
   overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  /* the same colours as the column by year: a brand tint, never grey */
+  border: 1px solid color-mix(in srgb, var(--fg-brand) 28%, transparent);
+  background: color-mix(in srgb, var(--fg-brand) 9%, var(--bg-canvas));
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -148,16 +149,22 @@
   display: none;
 }
 .st-hist-bar[data-type="study"] {
-  background:
-    repeating-linear-gradient(-45deg, transparent 0 6px, var(--bg-hover-strong) 6px 7px),
-    var(--bg-card);
+  border-color: transparent;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--fg-brand) 45%, transparent) 0 2px,
+    color-mix(in srgb, var(--fg-brand) 14%, transparent) 2px 8px
+  );
 }
 .st-hist-bar:hover {
-  border-color: var(--border-strong);
+  border-color: var(--fg-brand);
 }
 .st-hist-bar[aria-pressed="true"] {
-  border-color: var(--border-brand-strong);
-  background-color: var(--bg-surface-brand);
+  border-color: var(--fg-brand);
+  background-color: color-mix(in srgb, var(--fg-brand) 20%, var(--bg-canvas));
+}
+.st-hist-bar[data-type="study"][aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--fg-brand);
 }
 .st-hist-now {
   position: absolute;

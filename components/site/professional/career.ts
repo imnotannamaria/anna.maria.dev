@@ -109,16 +109,6 @@ export const MONTHS = [
 
 const daysIn = (year: number, month: number) => new Date(Date.UTC(year, month, 0)).getUTCDate()
 
-/** A period's first day as the page's language writes it, short: "30 Nov", "30 de nov.". */
-export function startLabel(entry: Entry, locale: string): string {
-  const [year, month, day = 1] = entry.from
-  return new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(year, month - 1, day)))
-}
-
 /** Whether a period has begun by today: a job announced for a date to come has not. */
 export function hasStarted(entry: Entry, today: Today): boolean {
   const [year, month, day = 1] = entry.from
@@ -135,13 +125,13 @@ export function isCurrent(entry: Entry, today: Today): boolean {
 
 /**
  * The years an axis covers and where each period sits on it, by the day where a date has one.
- * The axis always runs at least to the end of next year, so an ongoing period has room ahead of
- * now for its tail and its name: a short bar grows forward, into the future, never backwards
+ * The axis always runs at least to the end of next year (`ahead` years past this one), so an
+ * ongoing period has room ahead of now for its tail and its name: a short bar grows forward, into the future, never backwards
  * past its own start.
  */
-export function axis(entries: Entry[], today: Today) {
+export function axis(entries: Entry[], today: Today, ahead = 1) {
   const start = Math.min(...entries.map((entry) => entry.from[0]))
-  const end = Math.max(today[0] + 1, ...entries.map((entry) => entry.until?.[0] ?? today[0]))
+  const end = Math.max(today[0] + ahead, ...entries.map((entry) => entry.until?.[0] ?? today[0]))
   const years = Array.from({ length: end - start + 1 }, (_, i) => start + i)
   const months = years.length * 12
   /** In months from the axis's start; the end of a period includes its last day or month. */

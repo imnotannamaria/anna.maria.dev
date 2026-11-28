@@ -1,6 +1,6 @@
 "use client"
 
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import { Hint } from "@/components/site/hint"
 import { tileClass } from "@/components/site/tile"
 import { ClockCounterClockwiseIcon, CursorClickIcon } from "@phosphor-icons/react"
@@ -10,7 +10,7 @@ import { CardFooter, CardHeader, CardLabel } from "@/app/components/entrepta/car
 import { SegmentedControl } from "@/app/components/entrepta/segmented-control"
 import { TechBadge } from "@/components/about/tech-badge"
 import { EASE_OUT, revealViewport } from "@/lib/motion"
-import { axis, hasStarted, isCurrent, period, startLabel, type Entry } from "./career"
+import { axis, hasStarted, isCurrent, period, type Entry } from "./career"
 import { CareerColumn } from "./career-column"
 
 type Mode = "timeline" | "byYear"
@@ -45,7 +45,6 @@ export function History({
   const t = useTranslations("professional")
   const career = useTranslations("career")
   const date = useTranslations("date")
-  const locale = useLocale()
   const monthName = (index: number) =>
     date(`months.${(index + 1) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}`)
   const [mode, setMode] = useState<Mode>("timeline")
@@ -184,10 +183,6 @@ export function History({
                         <span className="st-hist-when text-mono-xs ml-auto shrink-0 text-[var(--fg-muted)]">
                           {entry.until ? (
                             period(entry)
-                          ) : upcoming ? (
-                            <span className="text-[var(--fg-brand-text)]">
-                              {t("startsOn", { date: startLabel(entry, locale) })}
-                            </span>
                           ) : (
                             <>
                               {entry.from[0]} –{" "}
