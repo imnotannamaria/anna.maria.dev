@@ -90,3 +90,12 @@
 .st-pj-tags > li {
   flex: none;
 }
+
+/* under each folder: the case study, the repo and the site */
+.st-pj-folder-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 6px 4px 2px;
+}

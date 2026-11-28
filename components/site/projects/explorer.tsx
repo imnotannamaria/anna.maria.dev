@@ -125,6 +125,14 @@ export function Explorer({ projects }: { projects: Project[] }) {
                         </span>
                       ) : null}
                     </button>
+                    {/* the way in, and the repo and the site, on the folder itself: on a phone
+                        the window with them is far down the page */}
+                    <div className="st-pj-folder-links text-mono-xs font-mono">
+                      <ArrowLink asChild className="text-[var(--fg-brand-text)]">
+                        <ScreenLink to={projectScreen(project)}>{t("open")}</ScreenLink>
+                      </ArrowLink>
+                      <ProjectLinks project={project} />
+                    </div>
                   </li>
                 ))}
               </ul>
