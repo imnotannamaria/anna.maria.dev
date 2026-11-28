@@ -488,11 +488,9 @@
     "macSetupLead": "All of this installs with one command:",
     "macSetup": "my mac-setup",
     "app": {
-      "Dia": "AI browser",
       "OrbStack": "containers",
       "Ghostty": "terminal",
       "Claude": "AI",
-      "Codex": "AI",
       "Cursor": "code editor",
       "Notion": "notes and docs",
       "Google Chrome": "browser",
@@ -500,13 +498,12 @@
       "Spotify": "music",
       "Raycast": "launcher",
       "Granola": "meeting notes",
-      "Slack": "team chat"
+      "Slack": "team chat",
+      "Grok Bot": "routines"
     },
     "appUse": {
-      "Dia": "where I browse, with the AI on the side",
       "Ghostty": "my terminal, fast and quiet",
       "Claude": "thinking out loud, reviews, writing",
-      "Codex": "the coding agent for the long tasks",
       "Cursor": "where the code gets written",
       "Notion": "notes, docs and plans",
       "Google Chrome": "to test what users actually see",
@@ -515,7 +512,8 @@
       "Spotify": "something on while I work",
       "Raycast": "launcher, clipboard, snippets",
       "Granola": "notes from every meeting",
-      "Slack": "talking to the team"
+      "Slack": "talking to the team",
+      "Grok Bot": "scheduling my routines"
     },
     "appsSearch": "Search my apps…",
     "appsEmpty": "Not on this Mac.",

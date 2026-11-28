@@ -6,10 +6,9 @@ import { ArrowLink } from "@/app/components/entrepta/arrow-link"
 import { siteConfig } from "@/lib/site-config"
 import { Tile } from "@/components/site/tile"
 import { APP_LIST, type AppName } from "./app-list"
-import chatgpt from "@/components/site/professional/apps/chatgpt.png"
 import chrome from "@/components/site/professional/apps/chrome.png"
 import claude from "@/components/site/professional/apps/claude.png"
-import dia from "@/components/site/professional/apps/dia.png"
+import grokBot from "@/components/site/professional/apps/grok-bot.png"
 import ghostty from "@/components/site/professional/apps/ghostty.png"
 import cursor from "@/components/site/professional/apps/cursor.png"
 import notion from "@/components/site/professional/apps/notion.png"
@@ -27,10 +26,9 @@ function Icon({ src }: { src: StaticImageData }) {
 
 export const APP_ICON: Record<AppName, ReactNode> = {
   Ghostty: <Icon src={ghostty} />,
-  Dia: <Icon src={dia} />,
   OrbStack: <Icon src={orbstack} />,
   Claude: <Icon src={claude} />,
-  Codex: <Icon src={chatgpt} />,
+  "Grok Bot": <Icon src={grokBot} />,
   Cursor: <Icon src={cursor} />,
   Notion: <Icon src={notion} />,
   "Google Chrome": <Icon src={chrome} />,
