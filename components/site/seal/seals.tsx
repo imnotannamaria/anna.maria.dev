@@ -27,6 +27,7 @@ export const SEAL_IDS = [
   "since",
   "quiet",
   "cherry",
+  "sent",
 ] as const
 export type SealId = (typeof SEAL_IDS)[number]
 
@@ -321,6 +322,22 @@ function useSeal(id: SealId, value?: string): Art {
             <text x="78" y="88" textAnchor="middle" fontSize="32" className="accent serif">
               am
             </text>
+          </>
+        ),
+      }
+    case "sent":
+      return {
+        hover: "fly",
+        text: t("sent"),
+        art: (
+          <>
+            <Disc face="brand" inner="line" />
+            <Ring text={t("sent")} />
+            {/* a paper plane, folded: the wing and the fold under it */}
+            <g className="a">
+              <path d="M58 82 L104 62 L90 102 L80 88 Z" className="ink" />
+              <path d="M80 88 L104 62 L74 96 Z" className="ink" fillOpacity="0.55" />
+            </g>
           </>
         ),
       }

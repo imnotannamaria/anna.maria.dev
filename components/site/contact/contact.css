@@ -141,24 +141,15 @@
   text-transform: uppercase;
 }
 
+/* the postmark: the PE seal, stamped over the corner of the stamp */
 .st-ct-postmark {
   position: absolute;
-  top: 10px;
-
-  right: 66px;
+  top: 0;
+  right: 52px;
   z-index: 1;
-  width: 168px;
-  fill: none;
-  stroke: var(--fg-secondary);
-  stroke-width: 1.4;
+  display: block;
 }
-.st-ct-postmark text {
-  fill: var(--fg-secondary);
-  stroke: none;
-  font-family: var(--font-mono);
-  font-size: var(--text-mono-xs);
-  letter-spacing: 0.08em;
-}
+
 .st-ct-address {
   display: flex;
   flex-direction: column;
@@ -248,19 +239,7 @@
   max-width: 420px;
   text-align: center;
 }
+/* the receipt's seal, stamped; it keeps its own hover (the plane flies) */
 .st-ct-seen {
-  width: 96px;
-  fill: none;
-  stroke: var(--status-success);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  rotate: -8deg;
-}
-.st-ct-seen > circle:nth-child(2) {
-  stroke-width: 1.2;
-  stroke-dasharray: 3 4;
-}
-.st-ct-seen > path {
-  stroke-width: 6;
+  display: block;
 }

@@ -12,7 +12,7 @@ import { Cat, pet } from "@/components/site/abimaela/abimaela"
 import { channelLinks, type ChannelId, type Channels } from "@/components/site/channels"
 import { Dock, type DockItem } from "@/components/site/dock"
 import { Plate } from "@/components/site/plate"
-import { SealStick } from "@/components/site/seal/seals"
+import { SealStick, SiteSeal } from "@/components/site/seal/seals"
 
 /** The contact form as a postcard, and the channels as a dock. */
 
@@ -188,16 +188,18 @@ export function Postcard({ channels }: { channels: Channels }) {
                 reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 22 }
               }
             >
-              <svg viewBox="0 0 96 96" className="st-ct-seen" aria-hidden>
-                <circle cx="48" cy="48" r="44" />
-                <circle cx="48" cy="48" r="34" />
-                <motion.path
-                  d="M32 49l11 11 22-24"
-                  initial={{ pathLength: reduce ? 1 : 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : 0.25 }}
-                />
-              </svg>
+              <motion.span
+                className="st-ct-seen"
+                initial={reduce ? false : { scale: 1.8, rotate: -24, opacity: 0 }}
+                animate={{ scale: 1, rotate: -8, opacity: 1 }}
+                transition={
+                  reduce
+                    ? { duration: 0 }
+                    : { type: "spring", stiffness: 480, damping: 18, delay: 0.2 }
+                }
+              >
+                <SiteSeal id="sent" size={120} />
+              </motion.span>
               <p className="text-display-md font-serif text-[var(--fg-primary)]">
                 {t("sentTitle")}
               </p>
@@ -288,31 +290,17 @@ export function Postcard({ channels }: { channels: Channels }) {
               <div className="st-ct-back">
                 <div className="st-ct-corner" aria-hidden>
                   {stamped ? (
-                    <motion.svg
-                      viewBox="0 0 150 76"
+                    <motion.span
                       className="st-ct-postmark"
                       initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.9, rotate: -22 }}
-                      animate={{ opacity: 0.8, scale: 1, rotate: -9 }}
+                      animate={{ opacity: 1, scale: 1, rotate: -9 }}
                       transition={
                         reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 20 }
                       }
                     >
-                      <circle cx="38" cy="38" r="34" />
-                      <circle cx="38" cy="38" r="24" />
-                      <path d="M76 22q9-7 18 0t18 0 18 0 18 0M76 38q9-7 18 0t18 0 18 0 18 0M76 54q9-7 18 0t18 0 18 0 18 0" />
-                      <text
-                        x="38"
-                        y="35"
-                        textAnchor="middle"
-                        textLength="40"
-                        lengthAdjust="spacingAndGlyphs"
-                      >
-                        PERNAMBUCO
-                      </text>
-                      <text x="38" y="47" textAnchor="middle">
-                        PE · BR
-                      </text>
-                    </motion.svg>
+                      {/* the postmark is the site's own seal, stamped: made in Pernambuco */}
+                      <SiteSeal id="pe" still size={104} />
+                    </motion.span>
                   ) : null}
 
                   <span className="st-ct-stamp">

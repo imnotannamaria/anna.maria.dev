@@ -20,6 +20,7 @@ export type SealHover =
   | "pixel"
   | "swap"
   | "pose"
+  | "fly"
   | "none"
 export type SealShine = "sweep" | "sparkle" | "rim" | "none"
 export type SealFace = "dark" | "light" | "brand"
