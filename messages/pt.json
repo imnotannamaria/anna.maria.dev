@@ -97,7 +97,7 @@
   },
   "home": {
     "label": "início",
-    "role": "Engenheira de Software",
+    "role": "Engenheira de Software na <link>Hotglue</link> (YC S21)",
     "lede": "Eu construo as coisas <b>de ponta a ponta</b>: <flow>UI → front (web / mobile) → back → IA → deploy</flow>, e faço isso há uns <b>{now} − {since} anos</b>.",
     "hintCards": "É só clicar em um card se quiser saber mais",
     "hintSides": "Você pode trocar lá em cima: <b>Front</b> é onde você tá agora, <b>Back</b> é uma versão terminal das infos desse site e <b>IA</b> é um chat :)",
@@ -518,9 +518,14 @@
     }
   },
   "career": {
+    "hotglue": {
+      "role": "engenheira full-stack",
+      "text": "A Hotglue é uma plataforma de integrações pra empresas de SaaS. Acabei de entrar, então em breve conto mais.",
+      "stats": {}
+    },
     "cesar": {
       "role": "engenheira full-stack",
-      "text": "O CESAR é um dos principais centros de inovação do Brasil, e foi lá que passei a maior parte do tempo no ESG Carbon, uma plataforma no top 5 de ESGTech do Brasil que atende mais de 140 empresas. Eu ajudei a arquitetar e colocar no ar do zero, com React, Next.js, TypeScript, Python e Django, transformando um labirinto de regras do GHG Protocol numa ferramenta de autoatendimento que derrubou o relatório manual de 3 horas pra 5 minutos. Hoje estou num app de finanças pessoais, trabalhando de ponta a ponta entre um app em React Native e um backend em FastAPI, no fluxo de consentimento do Open Finance.",
+      "text": "O CESAR é um dos principais centros de inovação do Brasil, e foi lá que passei a maior parte do tempo no ESG Carbon, uma plataforma no top 5 de ESGTech do Brasil que atende mais de 140 empresas. Eu ajudei a arquitetar e colocar no ar do zero, com React, Next.js, TypeScript, Python e Django, transformando um labirinto de regras do GHG Protocol numa ferramenta de autoatendimento que derrubou o relatório manual de 3 horas pra 5 minutos. Por último estive num app de finanças pessoais, trabalhando de ponta a ponta entre um app em React Native e um backend em FastAPI, no fluxo de consentimento do Open Finance.",
       "stats": {
         "0": "empresas no ESG Carbon",
         "1": "relatório manual",

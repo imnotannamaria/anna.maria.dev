@@ -16,6 +16,15 @@ import { CareerColumn } from "./career-column"
 type Mode = "timeline" | "byYear"
 
 /**
+ * Below this share of the axis (about 90px at its narrowest) a bar cannot hold its name. Such a
+ * bar, a job that just began, keeps its start and grows forward until the name fits, never past
+ * the end of the axis.
+ */
+const SHORT_BAR = 14
+/** The room a short bar keeps from the axis's right edge: the longest name, padding included. */
+const SHORT_ROOM = "120px"
+
+/**
  * Work and study on one axis of years: a bar per period, a line for now, and a line that follows
  * the pointer and names the month under it. Solid is work, striped is study. Clicking a bar opens
  * what happened then; the switch turns the bars into a full-width list.
@@ -135,9 +144,9 @@ export function History({
 
             <div className="st-hist-lines">
               {entries.map((entry) => {
-                const { left, width } =
-                  mode === "timeline" ? ruler.range(entry) : { left: 0, width: 100 }
+                const { left, width } = ruler.range(entry)
                 const selected = entry.id === open
+                const short = width < SHORT_BAR
                 return (
                   <motion.div key={entry.id} variants={line}>
                     <motion.button
@@ -146,36 +155,37 @@ export function History({
                       transition={{ layout: { type: "spring", stiffness: 260, damping: 30 } }}
                       className="st-hist-bar focus-ring text-mono-sm font-mono"
                       data-type={entry.type}
+                      data-short={short || undefined}
                       aria-pressed={selected}
                       aria-controls={`hist-${entry.id}`}
                       onClick={() => setOpen(entry.id)}
-                      style={{ marginLeft: `${left}%`, width: `${width}%`, borderRadius: 8 }}
+                      style={
+                        short
+                          ? {
+                              marginLeft: `min(${left}%, calc(100% - ${SHORT_ROOM}))`,
+                              width: "max-content",
+                              borderRadius: 8,
+                            }
+                          : { marginLeft: `${left}%`, width: `${width}%`, borderRadius: 8 }
+                      }
                     >
-                      <motion.span
-                        layout={reduce ? false : "position"}
-                        className="shrink-0 font-medium text-[var(--fg-primary)]"
-                      >
-                        {entry.org}
-                      </motion.span>
-
-                      <motion.span
-                        layout={reduce ? false : "position"}
-                        className="st-hist-role min-w-0 flex-1 truncate text-left text-[var(--fg-secondary)]"
-                      >
-                        {career(`${entry.id}.role`)}
-                      </motion.span>
-                      <motion.span
-                        layout={reduce ? false : "position"}
-                        className="text-mono-xs ml-auto shrink-0 text-[var(--fg-muted)]"
-                      >
-                        {entry.until ? (
-                          period(entry)
-                        ) : (
-                          <>
-                            {entry.from[0]} –{" "}
-                            <span className="text-[var(--fg-brand-text)]">{t("now")}</span>
-                          </>
-                        )}
+                      <motion.span layout={reduce ? false : "position"} className="st-hist-label">
+                        <span className="shrink-0 font-medium text-[var(--fg-primary)]">
+                          {entry.org}
+                        </span>
+                        <span className="st-hist-role min-w-0 flex-1 truncate text-left text-[var(--fg-secondary)]">
+                          {career(`${entry.id}.role`)}
+                        </span>
+                        <span className="st-hist-when text-mono-xs ml-auto shrink-0 text-[var(--fg-muted)]">
+                          {entry.until ? (
+                            period(entry)
+                          ) : (
+                            <>
+                              {entry.from[0]} –{" "}
+                              <span className="text-[var(--fg-brand-text)]">{t("now")}</span>
+                            </>
+                          )}
+                        </span>
                       </motion.span>
                     </motion.button>
                   </motion.div>

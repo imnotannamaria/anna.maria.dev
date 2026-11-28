@@ -5,6 +5,8 @@ import type { Entry, EntryId, Month } from "./career"
 import "./career-column.css"
 
 const YEAR_PX = 64
+/** Below this a card cannot hold its words, so it is drawn as a pill this tall. */
+const PILL = 44
 
 /**
  * The career as a column of years, newest at the top: each job a card as tall as it lasted, and
@@ -77,16 +79,21 @@ export function CareerColumn({
         .filter((entry) => entry.type === "work")
         .map((entry) => {
           const box = span(entry)
+          // a job that just began is too short for a card: a one-line pill, grown up from its
+          // start into the room above now
+          const pill = box.height < PILL
+          if (pill) box.top = box.top + box.height - PILL
           return (
             <button
               key={entry.id}
               type="button"
               className="st-tl-card focus-ring"
               data-current={entry.current || undefined}
+              data-pill={pill || undefined}
               aria-pressed={entry.id === open}
               aria-controls={`hist-${entry.id}`}
               onClick={() => onOpen(entry.id)}
-              style={{ top: box.top + 4, height: box.height - 8 }}
+              style={{ top: box.top + 4, height: (pill ? PILL : box.height) - 8 }}
             >
               <span className="st-tl-org text-mono-xs font-mono">{entry.org}</span>
               <span className="st-tl-what">

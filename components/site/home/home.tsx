@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr"
 import { useLocale, useTranslations } from "next-intl"
 import type { CSSProperties, ReactNode } from "react"
+import { ArrowLink } from "@/app/components/entrepta/arrow-link"
 import { Reveal } from "@/app/components/entrepta/reveal"
 import { CAREER_START_YEAR } from "@/lib/experience"
 import { siteConfig } from "@/lib/site-config"
@@ -30,6 +31,9 @@ import { Tape } from "@/components/site/tape"
 import { Door } from "./door"
 import "./home.css"
 import { SealSpot, SealStick, type SealId } from "@/components/site/seal/seals"
+
+/* where she works now, on Y Combinator's page for it */
+const HOTGLUE = "https://www.ycombinator.com/companies/hotglue"
 
 /* a seal stuck on a corner of a door */
 const DOOR_SEAL: Partial<Record<PageId, { id: SealId; corner: "tl" | "tr" | "bl" | "br" }>> = {
@@ -94,12 +98,20 @@ export function Home() {
         <span className="st-hm-bars">
           {CAREER.map((entry) => {
             const { left, width } = ruler.range(entry)
+            // A job that just began is too short for its name: it keeps its start and is sized
+            // by the name, never past the end of the axis.
+            const short = width < 10
             return (
               <i
                 key={entry.id}
                 data-type={entry.type}
                 data-current={(entry.current && entry.type === "work") || undefined}
-                style={{ marginLeft: `${left}%`, width: `${width}%` }}
+                data-short={short || undefined}
+                style={
+                  short
+                    ? { marginLeft: `min(${left}%, calc(100% - 84px))`, width: "max-content" }
+                    : { marginLeft: `${left}%`, width: `${width}%` }
+                }
               >
                 <span className="text-mono-xs font-mono">{entry.org}</span>
               </i>
@@ -176,7 +188,13 @@ export function Home() {
             <SealSpot ids={["sides"]} />
           </div>
           <p className="st-hm-role text-heading-lg m-0 font-serif text-[var(--fg-secondary)]">
-            {t("role")}
+            {t.rich("role", {
+              link: (words) => (
+                <ArrowLink href={HOTGLUE} external className="text-[var(--fg-primary)]">
+                  {words}
+                </ArrowLink>
+              ),
+            })}
           </p>
         </div>
 

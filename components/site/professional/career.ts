@@ -1,7 +1,7 @@
 export type Month = readonly [year: number, month: number]
 
 /** The ids, which are also the keys of each entry's words in the messages (`career.<id>`). */
-export type EntryId = "cesar" | "avanade" | "fiap" | "descomplica"
+export type EntryId = "hotglue" | "cesar" | "avanade" | "fiap" | "descomplica"
 
 export type Entry = {
   id: EntryId
@@ -19,14 +19,25 @@ export type Entry = {
 
 export const CAREER: Entry[] = [
   {
+    id: "hotglue",
+    type: "work",
+    org: "hotglue",
+    role: "full-stack engineer",
+    from: [2026, 11],
+    until: null,
+    current: true,
+    text: "Hotglue is an integrations platform for SaaS companies. I just started here, so I'll share more soon.",
+    tags: [],
+    stats: [],
+  },
+  {
     id: "cesar",
     type: "work",
     org: "cesar",
     role: "full-stack engineer",
     from: [2024, 7],
-    until: null,
-    current: true,
-    text: "CESAR is one of Brazil's top innovation centers, and it's where I spent most of my time on ESG Carbon, a platform ranked top 5 in ESGTech in Brazil that serves 140+ companies. I helped architect and ship it from zero with React, Next.js, TypeScript, Python and Django, turning a maze of GHG Protocol rules into a self-serve tool that cut manual reporting from 3 hours down to 5 minutes. These days I'm on a personal-finance fintech app, working end to end across a React Native app and a FastAPI backend on the Open Finance consent flow.",
+    until: [2026, 11],
+    text: "CESAR is one of Brazil's top innovation centers, and it's where I spent most of my time on ESG Carbon, a platform ranked top 5 in ESGTech in Brazil that serves 140+ companies. I helped architect and ship it from zero with React, Next.js, TypeScript, Python and Django, turning a maze of GHG Protocol rules into a self-serve tool that cut manual reporting from 3 hours down to 5 minutes. Lately I was on a personal-finance fintech app, working end to end across a React Native app and a FastAPI backend on the Open Finance consent flow.",
     tags: ["react", "next.js", "django", "react native", "fastapi"],
     stats: [
       { value: "140+", what: "companies on ESG Carbon" },

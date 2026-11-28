@@ -98,10 +98,32 @@
 .st-hist-bar {
   container-type: inline-size;
 }
+.st-hist-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
 @container (max-width: 230px) {
   .st-hist-role {
     display: none;
   }
+}
+/* A short bar (a job that just began) is sized by its name instead of its months, so it holds
+   the name and nothing else. It sits above the now line, on an opaque layer, so the line does
+   not cut through the name; the period is in the entry below. */
+.st-hist-bar[data-short] {
+  position: relative;
+  z-index: 1;
+  background-image: linear-gradient(var(--bg-surface), var(--bg-surface));
+}
+.st-hist-bar[data-short][aria-pressed="true"] {
+  background: linear-gradient(var(--bg-surface-brand), var(--bg-surface-brand)), var(--bg-canvas);
+}
+.st-hist-bar[data-short] .st-hist-role,
+.st-hist-bar[data-short] .st-hist-when {
+  display: none;
 }
 .st-hist-bar[data-type="study"] {
   background:

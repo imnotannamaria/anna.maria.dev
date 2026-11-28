@@ -6,6 +6,7 @@
  * no entry here, so a new one shows up in the picker.
  */
 export const EMPLOYERS = [
+  { org: "hotglue", name: "Hotglue" },
   { org: "cesar", name: "CESAR" },
   { org: "avanade", name: "Avanade" },
 ] as const

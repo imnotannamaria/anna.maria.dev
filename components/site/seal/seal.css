@@ -424,7 +424,7 @@
 .st-seal-beside {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   column-gap: 24px;
 }
 /* the text keeps its own min-content width (a chain that does not break, say): when that and the

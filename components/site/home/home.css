@@ -244,6 +244,14 @@
   border-color: var(--border-brand-strong);
   background: var(--bg-surface-brand);
 }
+/* A short bar sits above the now line, on an opaque layer, so the line does not cut its name. */
+.st-hm-bars > i[data-short] {
+  position: relative;
+  z-index: 1;
+}
+.st-hm-bars > i[data-short][data-current] {
+  background: linear-gradient(var(--bg-surface-brand), var(--bg-surface-brand)), var(--bg-canvas);
+}
 .st-hm-bars > i[data-type="study"] {
   background:
     repeating-linear-gradient(-45deg, transparent 0 5px, var(--bg-hover-strong) 5px 6px),
