@@ -1,21 +1,10 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { BrowsersIcon, HardDrivesIcon, SparkleIcon, StackIcon } from "@phosphor-icons/react"
+import { StackIcon } from "@phosphor-icons/react"
+import { BrandMark } from "@/components/site/brand-mark"
 import { Tile } from "@/components/site/tile"
-import { TechStickers } from "@/components/site/tech-stickers"
 import type { Group } from "./stack-data"
-
-const PARTS = [
-  { id: "front", title: "Front", Icon: BrowsersIcon, groups: ["frontend", "email · design"] },
-  {
-    id: "back",
-    title: "Back",
-    Icon: HardDrivesIcon,
-    groups: ["backend", "databases", "devops · cloud", "testing · quality"],
-  },
-  { id: "ia", title: "IA", Icon: SparkleIcon, groups: ["ai / llm"] },
-]
 
 /** A group's id, as written in the data, to the key of its name in the messages. */
 const GROUP_KEY = {
@@ -29,12 +18,21 @@ const GROUP_KEY = {
   "email · design": "email",
 } as const
 
+/**
+ * The stack as Anna's own package.json, in an editor: a line number in the gutter, the groups as
+ * keys and the tools as strings, and a tool's mark in the margin while the pointer is on its
+ * line. No versions: "years using it" is not something the data knows.
+ *
+ * The file is drawn for the eye and hidden from a screen reader, which gets the same groups as
+ * plain lists instead of a reading of brackets and quotes.
+ */
 export function Stack({ groups }: { groups: Group[] }) {
   const t = useTranslations("professional")
   const groupName = (id: string) =>
     id in GROUP_KEY ? t(`groups.${GROUP_KEY[id as keyof typeof GROUP_KEY]}`) : id
-  const languages = groups.find((group) => group.id === "languages")
   const total = groups.reduce((sum, group) => sum + group.techs.length, 0)
+  let line = 0
+  const n = () => ++line
 
   return (
     <Tile
@@ -42,42 +40,67 @@ export function Stack({ groups }: { groups: Group[] }) {
       icon={<StackIcon />}
       note={t("tools", { count: total })}
       size="md"
+      className="st-pj-tile"
     >
-      {languages ? (
-        <div className="st-sk-languages">
-          <h3 className="text-mono-xs font-mono tracking-widest text-[var(--fg-muted)] uppercase">
-            {t("writtenIn")}
-          </h3>
-          <TechStickers techs={languages.techs} center />
+      <div className="st-pj">
+        <div className="st-pj-bar text-mono-xs font-mono" aria-hidden>
+          <i />
+          <i />
+          <i />
+          <span>anna/package.json</span>
         </div>
-      ) : null}
-
-      <div className="st-sk-parts">
-        {PARTS.map((part) => {
-          const inPart = groups.filter((group) => part.groups.includes(group.id))
-          const howMany = inPart.reduce((sum, group) => sum + group.techs.length, 0)
-          return (
-            <section key={part.id} className="st-sk-part">
-              <h3 className="flex items-center gap-2">
-                <part.Icon aria-hidden size={16} weight="bold" className="text-[var(--fg-brand)]" />
-                <span className="text-heading-lg font-serif text-[var(--fg-primary)]">
-                  {part.title}
+        <pre className="st-pj-code text-mono-sm font-mono" aria-hidden>
+          <span className="st-pj-line" data-n={n()}>
+            {"{"}
+          </span>
+          <span className="st-pj-line" data-n={n()}>
+            {"  "}
+            <b>&quot;name&quot;</b>: <i>&quot;anna-maria&quot;</i>,
+          </span>
+          <span className="st-pj-line" data-n={n()}>
+            {"  "}
+            <b>&quot;stack&quot;</b>: {"{"}
+          </span>
+          {groups.map((group, g) => (
+            <span key={group.id} className="contents">
+              <span className="st-pj-line" data-n={n()}>
+                {"    "}
+                <b>&quot;{groupName(group.id)}&quot;</b>: [
+              </span>
+              {group.techs.map((tech, i) => (
+                <span key={tech.name} className="st-pj-line st-pj-dep" data-n={n()}>
+                  <span className="st-pj-mark">
+                    <BrandMark tech={tech} />
+                  </span>
+                  {"      "}
+                  <i>&quot;{tech.name}&quot;</i>
+                  {i < group.techs.length - 1 ? "," : ""}
                 </span>
-                <span className="text-mono-xs ml-auto font-mono text-[var(--fg-muted)]">
-                  {howMany}
-                </span>
-              </h3>
-              {inPart.map((group) => (
-                <div key={group.id} className="flex flex-col gap-2">
-                  <h4 className="text-mono-xs font-mono tracking-widest text-[var(--fg-muted)] uppercase">
-                    {groupName(group.id)}
-                  </h4>
-                  <TechStickers techs={group.techs} />
-                </div>
               ))}
+              <span className="st-pj-line" data-n={n()}>
+                {"    "}]{g < groups.length - 1 ? "," : ""}
+              </span>
+            </span>
+          ))}
+          <span className="st-pj-line" data-n={n()}>
+            {"  }"}
+          </span>
+          <span className="st-pj-line" data-n={n()}>
+            {"}"}
+          </span>
+        </pre>
+        <div className="sr-only">
+          {groups.map((group) => (
+            <section key={group.id}>
+              <h3>{groupName(group.id)}</h3>
+              <ul>
+                {group.techs.map((tech) => (
+                  <li key={tech.name}>{tech.name}</li>
+                ))}
+              </ul>
             </section>
-          )
-        })}
+          ))}
+        </div>
       </div>
     </Tile>
   )

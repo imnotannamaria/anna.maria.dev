@@ -464,6 +464,7 @@
     "view": "View",
     "timeline": "timeline",
     "list": "list",
+    "byYear": "by year",
     "legend": "Solid is work, striped is academic. Click a bar to read it",
     "yearsIn": "{years} years in",
     "present": "present",

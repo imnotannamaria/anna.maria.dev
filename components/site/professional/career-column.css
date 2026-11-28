@@ -1,0 +1,128 @@
+/* The career as a column of years, newest at the top.
+   three columns: the years, the study stripes, the work cards. The year lines run behind
+   everything and stop at the cards' column: a card is never crossed by a line. Colour comes
+   from the brand, not from greys: the cards are a brand tint, the current one a little more. */
+
+.st-tl {
+  --years: 48px;
+  --study: 28px;
+  --cards: calc(var(--years) + var(--study) + 14px);
+  position: relative;
+  max-width: 720px;
+  margin-top: 8px;
+}
+.st-tl-year {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 0;
+}
+.st-tl-year > span {
+  position: absolute;
+  top: -0.65em;
+  left: 0;
+  color: var(--fg-muted);
+}
+.st-tl-year::after {
+  position: absolute;
+  right: 0;
+  left: var(--years);
+  border-top: 1px dashed color-mix(in srgb, var(--fg-brand) 18%, transparent);
+  content: "";
+}
+.st-tl-now {
+  position: absolute;
+  left: calc(var(--years) - 10px);
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--fg-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg-brand) 25%, transparent);
+}
+.st-tl-study {
+  position: absolute;
+  z-index: 1;
+  left: var(--years);
+  width: var(--study);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--fg-brand) 45%, transparent) 0 2px,
+    color-mix(in srgb, var(--fg-brand) 14%, transparent) 2px 8px
+  );
+}
+.st-tl-study[data-current] {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--fg-brand) 70%, transparent) 0 2px,
+    color-mix(in srgb, var(--fg-brand) 22%, transparent) 2px 8px
+  );
+}
+.st-tl-study-name {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  color: var(--fg-primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+}
+.st-tl-card {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: var(--cards);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--fg-brand) 28%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--fg-brand) 9%, var(--bg-canvas));
+  color: var(--fg-primary);
+  text-align: left;
+  transition:
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+}
+.st-tl-card[data-current] {
+  border-color: color-mix(in srgb, var(--fg-brand) 55%, transparent);
+  background: color-mix(in srgb, var(--fg-brand) 16%, var(--bg-canvas));
+}
+.st-tl-card:hover {
+  border-color: var(--fg-brand);
+}
+.st-tl-org {
+  color: var(--fg-brand-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.st-tl-what {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.st-tl-dates {
+  color: var(--fg-secondary);
+  text-transform: uppercase;
+}
+
+/* a band is a button too: it opens the degree's words */
+button.st-tl-study {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+/* the picked one, whose words are open under the history */
+.st-tl-card[aria-pressed="true"] {
+  border-color: var(--fg-brand);
+  background: color-mix(in srgb, var(--fg-brand) 20%, var(--bg-canvas));
+}
+.st-tl-study[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--fg-brand);
+}

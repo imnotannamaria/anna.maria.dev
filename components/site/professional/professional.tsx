@@ -64,21 +64,23 @@ export function Professional() {
         </dl>
       </header>
 
-      <Reveal index={0}>
-        <History entries={CAREER} today={today} careerYears={years} />
-      </Reveal>
-
-      <Reveal index={1}>
-        <Suspense fallback={<ContributionsLoading />}>
-          <Contributions />
-        </Suspense>
-      </Reveal>
-
-      <div className="relative">
-        <Stack groups={STACK} />
-        <SealStick id="pixel" corner="br" index={2} />
+      <div className="st-prof-bento">
+        <Reveal index={0} style={{ gridArea: "contrib" }}>
+          <Suspense fallback={<ContributionsLoading />}>
+            <Contributions />
+          </Suspense>
+        </Reveal>
+        <Reveal index={1} style={{ gridArea: "history" }}>
+          <History entries={CAREER} today={today} careerYears={years} />
+        </Reveal>
+        <div className="st-prof-stack" style={{ gridArea: "stack" }}>
+          <Stack groups={STACK} />
+          <SealStick id="pixel" corner="br" index={2} />
+        </div>
+        <div style={{ gridArea: "apps" }}>
+          <Apps />
+        </div>
       </div>
-      <Apps />
     </article>
   )
 }

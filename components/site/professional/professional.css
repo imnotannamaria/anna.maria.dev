@@ -223,49 +223,124 @@
     border-left: 1px dashed var(--border-subtle);
   }
 }
-.st-sk-languages {
+/* the stack, as an editor holding package.json. In the bento it takes the height its row is
+   given and scrolls inside, so a long file never makes the page longer */
+
+.st-pj {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-overlay);
+}
+.st-pj-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--fg-muted);
+}
+.st-pj-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+.st-pj-bar span {
+  margin-left: 8px;
+}
+.st-pj-code {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 20px;
-  border-bottom: 1px dashed var(--border-subtle);
+  margin: 0;
+  padding: 12px 0;
+  overflow: auto;
+  color: var(--fg-secondary);
 }
-.st-sk-parts {
+.st-pj-code b {
+  color: var(--fg-brand-text);
+  font-weight: 400;
+}
+.st-pj-code i {
+  color: var(--status-success-fg);
+  font-style: normal;
+}
+.st-pj-line {
+  position: relative;
+  display: block;
+  padding-left: 64px;
+  white-space: pre;
+}
+.st-pj-line::before {
+  position: absolute;
+  left: 0;
+  width: 40px;
+  color: var(--fg-muted);
+  content: attr(data-n);
+  text-align: right;
+}
+.st-pj-dep:hover {
+  background: var(--bg-surface-brand);
+}
+.st-pj-mark {
+  position: absolute;
+  top: 50%;
+  left: 44px;
+  width: 16px;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.6);
+  transition:
+    opacity 160ms ease,
+    transform 200ms var(--ease-out);
+}
+.st-pj-dep:hover .st-pj-mark {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.st-pj-tile {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+}
+.st-pj-tile .st-pj {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.st-pj-code {
+  flex: 1 1 0;
+  min-height: 280px;
+}
+
+/* the page as a bento: the contributions across the top, the history beside the stack, and the
+   apps closing it. On a narrow screen, one after the other */
+.st-prof-bento {
   display: grid;
+  gap: 16px;
+  grid-template-areas: "contrib" "history" "stack" "apps";
   grid-template-columns: minmax(0, 1fr);
 }
-.st-sk-part {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-  padding-block: 20px;
+@container (min-width: 1000px) {
+  .st-prof-bento {
+    grid-template-areas:
+      "contrib contrib"
+      "history stack"
+      "apps apps";
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  /* the stack is as tall as the history beside it, and scrolls inside */
+  .st-prof-stack > .st-pj-tile {
+    position: absolute;
+    inset: 0;
+  }
 }
-.st-sk-part:first-child {
-  padding-top: 4px;
+/* holds the stack and its seal */
+.st-prof-stack {
+  position: relative;
 }
-.st-sk-part:last-child {
-  padding-bottom: 0;
-}
-.st-sk-part + .st-sk-part {
-  border-top: 1px dashed var(--border-subtle);
-}
-@container (min-width: 820px) {
-  .st-sk-parts {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.7fr);
-  }
-  .st-sk-part {
-    padding: 4px 24px 0;
-  }
-  .st-sk-part:first-child {
-    padding-left: 0;
-  }
-  .st-sk-part:last-child {
-    padding-right: 0;
-  }
-  .st-sk-part + .st-sk-part {
-    border-top: 0;
-    border-left: 1px dashed var(--border-subtle);
-  }
+/* the column of years inside the history */
+.st-hist-column {
+  padding: 4px 0 8px;
 }
