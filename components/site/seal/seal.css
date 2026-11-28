@@ -461,3 +461,24 @@
     translate: 0 -50%;
   }
 }
+
+/* the loading seal's three dots, lighting up one after the other */
+.st-seal-dots circle {
+  animation: st-seal-dot 1.2s ease-in-out infinite;
+}
+.st-seal-dots circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.st-seal-dots circle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes st-seal-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+}

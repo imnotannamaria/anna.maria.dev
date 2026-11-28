@@ -56,14 +56,15 @@
   },
   "state": {
     "home": "me leva pro início",
-    "loading": "Ela foi buscar",
+    "loading": "Carregando, espera aí",
     "notFoundTitle": "Ela derrubou essa página da mesa.",
     "notFoundBody": "Não tem nada nesse endereço. Pode ter mudado de lugar, ou nunca existiu.",
     "errorTitle": "Alguma coisa quebrou.",
     "errorBody": "Não foi você. Pode ter sido ela.",
     "retry": "tentar de novo",
     "removedTitle": "{name} se aposentou na v3.",
-    "removedBody": "Ela dorme onde isso ficava. Tudo que ficou está a um clique."
+    "removedBody": "Ela dorme onde isso ficava. Tudo que ficou está a um clique.",
+    "corner": "no canto!"
   },
   "bug": {
     "label": "reportar bug",
@@ -974,6 +975,7 @@
     "since": "desde {year}",
     "quiet": "pessoa quieta · trabalho expressivo",
     "cherry": "Cherry Colby",
-    "sent": "enviado · a caminho de Pernambuco"
+    "sent": "enviado · a caminho de Pernambuco",
+    "loading": "carregando · espera aí"
   }
 }

@@ -4,7 +4,8 @@ import { ArrowCounterClockwiseIcon, HouseLineIcon } from "@phosphor-icons/react"
 import { useTranslations } from "next-intl"
 import { useEffect, type ReactNode } from "react"
 import { Button } from "@/app/components/entrepta/button"
-import { CatAngry, CatSleeping, CatWalking } from "@/components/site/abimaela/abimaela"
+import { CatAngry, CatSleeping } from "@/components/site/abimaela/abimaela"
+import { DvdBounce } from "./dvd"
 import { ScreenLink } from "@/components/site/screen-link"
 import "./screen-state.css"
 import { SealStick } from "@/components/site/seal/seals"
@@ -47,17 +48,16 @@ function Home() {
   )
 }
 
-/** She walks a dashed line back and forth while a page that reads the database waits. */
+/**
+ * While a page that reads the database waits: the loading seal bouncing around the page area like
+ * a DVD player's screensaver. The words for a screen reader are the status; the seal is a picture.
+ */
 export function ScreenLoading() {
   const t = useTranslations("state")
   return (
     <State role="status">
-      <div className="st-state-track">
-        <span className="st-state-walker">
-          <CatWalking height={84} />
-        </span>
-      </div>
-      <p className="text-mono-sm font-mono text-[var(--fg-muted)]">{t("loading")}</p>
+      <DvdBounce />
+      <p className="sr-only">{t("loading")}</p>
     </State>
   )
 }

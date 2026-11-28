@@ -56,14 +56,15 @@
   },
   "state": {
     "home": "take me home",
-    "loading": "She is fetching it",
+    "loading": "Loading, hang on",
     "notFoundTitle": "She pushed this page off the table.",
     "notFoundBody": "Nothing lives at this address. It may have moved, or it never existed.",
     "errorTitle": "Something broke.",
     "errorBody": "It was not you. It might have been her.",
     "retry": "try again",
     "removedTitle": "{name} was retired in v3.",
-    "removedBody": "She sleeps where it used to be. Everything that stayed is one click away."
+    "removedBody": "She sleeps where it used to be. Everything that stayed is one click away.",
+    "corner": "corner!"
   },
   "bug": {
     "label": "bug report",
@@ -974,6 +975,7 @@
     "since": "since {year}",
     "quiet": "quiet person · expressive work",
     "cherry": "Cherry Colby",
-    "sent": "sent · on its way to Pernambuco"
+    "sent": "sent · on its way to Pernambuco",
+    "loading": "loading · hang on"
   }
 }

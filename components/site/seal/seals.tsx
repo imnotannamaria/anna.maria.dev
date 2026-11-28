@@ -27,6 +27,7 @@ export const SEAL_IDS = [
   "quiet",
   "cherry",
   "sent",
+  "loading",
 ] as const
 export type SealId = (typeof SEAL_IDS)[number]
 
@@ -318,6 +319,23 @@ function useSeal(id: SealId, value?: string): Art {
             <g className="a">
               <path d="M58 82 L104 62 L90 102 L80 88 Z" className="ink" />
               <path d="M80 88 L104 62 L74 96 Z" className="ink" fillOpacity="0.55" />
+            </g>
+          </>
+        ),
+      }
+    case "loading":
+      return {
+        hover: "none",
+        text: t("loading"),
+        art: (
+          <>
+            <Disc face="brand" inner="dash" />
+            <Ring text={t("loading")} />
+            {/* the three dots of "hang on", lighting up one after the other */}
+            <g className="st-seal-dots ink">
+              <circle cx="64" cy="80" r="6" />
+              <circle cx="80" cy="80" r="6" />
+              <circle cx="96" cy="80" r="6" />
             </g>
           </>
         ),
