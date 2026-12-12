@@ -35,7 +35,7 @@ export const CAREER: Entry[] = [
     from: [2026, 11, 30],
     until: null,
     current: true,
-    text: "Hotglue is an integrations platform for SaaS companies. I just started here, so I'll share more soon.",
+    text: "Hotglue is an integrations platform for SaaS companies: they embed it in their product and their users connect the tools they already use. I joined at the end of November. So far I've worked on making the widget load faster, built downloading individual job files end to end (API, docs and UI), and done some work on API keys and logs.",
     tags: [],
     stats: [],
   },
