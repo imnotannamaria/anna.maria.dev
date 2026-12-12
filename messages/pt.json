@@ -563,6 +563,7 @@
     "shortlog": {
       "label": "git shortlog",
       "window": "últimos {days} dias",
+      "publicOnly": "só atividade pública",
       "total": "{count, plural, one {commit público} other {commits públicos}} em {repos, plural, one {# repo} other {# repos}}",
       "share": "commits em {repo} · {share}% do mês",
       "count": "{count, plural, one {# commit} other {# commits}} neste mês",
