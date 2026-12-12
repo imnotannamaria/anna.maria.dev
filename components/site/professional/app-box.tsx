@@ -15,7 +15,7 @@ export type AppRow = { name: AppName; kind: string; use: string; icon: ReactNode
 const GROUPS: { id: "code" | "ai" | "work" | "everyday"; apps: AppName[] }[] = [
   { id: "code", apps: ["Cursor", "Ghostty", "OrbStack", "Google Chrome"] },
   { id: "ai", apps: ["Claude"] },
-  { id: "work", apps: ["Notion", "Slack", "Notion Calendar"] },
+  { id: "work", apps: ["Notion", "Linear", "Slack", "Notion Calendar"] },
   { id: "everyday", apps: ["Raycast", "Spotify"] },
 ]
 

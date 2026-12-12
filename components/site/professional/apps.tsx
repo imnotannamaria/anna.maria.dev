@@ -10,6 +10,7 @@ import chrome from "@/components/site/professional/apps/chrome.png"
 import claude from "@/components/site/professional/apps/claude.png"
 import ghostty from "@/components/site/professional/apps/ghostty.png"
 import cursor from "@/components/site/professional/apps/cursor.png"
+import linear from "@/components/site/professional/apps/linear.png"
 import notion from "@/components/site/professional/apps/notion.png"
 import notionCalendar from "@/components/site/professional/apps/notion-calendar.png"
 import orbstack from "@/components/site/professional/apps/orbstack.png"
@@ -31,6 +32,7 @@ export const APP_ICON: Record<AppName, ReactNode> = {
   Notion: <Icon src={notion} />,
   "Google Chrome": <Icon src={chrome} />,
   "Notion Calendar": <Icon src={notionCalendar} />,
+  Linear: <Icon src={linear} />,
   Spotify: <Icon src={spotify} />,
   Raycast: <Icon src={raycast} />,
   Slack: (

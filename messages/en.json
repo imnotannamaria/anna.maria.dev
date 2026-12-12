@@ -518,7 +518,8 @@
       "Notion Calendar": "calendar",
       "Spotify": "music",
       "Raycast": "launcher",
-      "Slack": "team chat"
+      "Slack": "team chat",
+      "Linear": "issue tracker"
     },
     "appUse": {
       "Ghostty": "my terminal, fast and quiet",
@@ -530,7 +531,8 @@
       "Notion Calendar": "meetings, and the rest of the week",
       "Spotify": "something on while I work",
       "Raycast": "launcher, clipboard, snippets",
-      "Slack": "talking to the team"
+      "Slack": "talking to the team",
+      "Linear": "tickets, and what comes next"
     },
     "appsSearch": "Search my apps…",
     "appsEmpty": "Not on this Mac.",
