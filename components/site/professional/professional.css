@@ -372,12 +372,12 @@
 }
 
 /* the page as a bento: the history beside the stack, the contributions under them, and the
-   apps closing it. On a narrow screen, one after the other */
+   apps beside the shortlog closing it. On a narrow screen, one after the other */
 .st-prof-bento {
   display: grid;
   gap: 16px;
   margin-top: 8px;
-  grid-template-areas: "history" "stack" "contrib" "apps";
+  grid-template-areas: "history" "stack" "contrib" "apps" "shortlog";
   grid-template-columns: minmax(0, 1fr);
 }
 @container (min-width: 1000px) {
@@ -385,7 +385,7 @@
     grid-template-areas:
       "history stack"
       "contrib contrib"
-      "apps apps";
+      "apps shortlog";
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   }
   /* the stack is as tall as the history beside it: its code does not size the row */

@@ -8,6 +8,7 @@ import { Apps } from "./apps"
 import { CAREER } from "./career"
 import { Contributions, ContributionsLoading } from "./contributions"
 import { History } from "./history"
+import { Shortlog, ShortlogLoading } from "./shortlog"
 import { STACK } from "./stack-data"
 import { Stack } from "./stack"
 import "./professional.css"
@@ -81,6 +82,11 @@ export function Professional() {
         <div style={{ gridArea: "apps" }}>
           <Apps />
         </div>
+        <Reveal index={2} style={{ gridArea: "shortlog" }}>
+          <Suspense fallback={<ShortlogLoading />}>
+            <Shortlog />
+          </Suspense>
+        </Reveal>
       </div>
     </article>
   )
