@@ -1,10 +1,11 @@
 import { useTranslations } from "next-intl"
-import { GitCommitIcon } from "@phosphor-icons/react/dist/ssr"
+import { GitCommitIcon, GlobeIcon } from "@phosphor-icons/react/dist/ssr"
 import { getShortlog, type Shortlog as ShortlogData } from "@/lib/github/shortlog"
 import { SHORTLOG_DAYS } from "@/lib/github/shortlog-constants"
 import type { CardState } from "@/lib/card-state"
 import { siteConfig } from "@/lib/site-config"
 import { getPublishedProjects } from "@/lib/velite"
+import { Hint } from "@/components/site/hint"
 import { Tile } from "@/components/site/tile"
 import { ShortlogBody } from "./shortlog-body"
 
@@ -26,6 +27,10 @@ function Frame({ state }: { state: CardState<ShortlogData> }) {
       note={t("window", { days: SHORTLOG_DAYS })}
       size="md"
     >
+      {/* said once, up front and in every state: what is private is not in the list */}
+      <Hint icon={<GlobeIcon aria-hidden size={13} />}>
+        <span>{t("publicOnly")}</span>
+      </Hint>
       <ShortlogBody state={state} profile={`https://github.com/${siteConfig.githubUser}`} />
     </Tile>
   )

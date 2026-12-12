@@ -515,12 +515,11 @@
       "Cursor": "code editor",
       "Notion": "notes and docs",
       "Google Chrome": "browser",
-      "Google Calendar": "calendar",
+      "Notion Calendar": "calendar",
       "Spotify": "music",
       "Raycast": "launcher",
-      "Granola": "meeting notes",
       "Slack": "team chat",
-      "Grok Bot": "routines"
+      "Linear": "issue tracker"
     },
     "appUse": {
       "Ghostty": "my terminal, fast and quiet",
@@ -529,12 +528,11 @@
       "Notion": "notes, docs and plans",
       "Google Chrome": "to test what users actually see",
       "OrbStack": "containers and local databases",
-      "Google Calendar": "meetings, and the rest of the week",
+      "Notion Calendar": "meetings, and the rest of the week",
       "Spotify": "something on while I work",
       "Raycast": "launcher, clipboard, snippets",
-      "Granola": "notes from every meeting",
       "Slack": "talking to the team",
-      "Grok Bot": "scheduling my routines"
+      "Linear": "tickets"
     },
     "appsSearch": "Search my apps…",
     "appsEmpty": "Not on this Mac.",
@@ -563,6 +561,7 @@
     "shortlog": {
       "label": "git shortlog",
       "window": "last {days} days",
+      "publicOnly": "only public activity",
       "total": "{count, plural, one {public commit} other {public commits}} in {repos, plural, one {# repo} other {# repos}}",
       "share": "commits to {repo} · {share}% of the month",
       "count": "{count, plural, one {# commit} other {# commits}} this month",

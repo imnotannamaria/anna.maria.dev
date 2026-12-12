@@ -8,17 +8,17 @@ import { Tile } from "@/components/site/tile"
 import { APP_LIST, type AppName } from "./app-list"
 import chrome from "@/components/site/professional/apps/chrome.png"
 import claude from "@/components/site/professional/apps/claude.png"
-import grokBot from "@/components/site/professional/apps/grok-bot.png"
 import ghostty from "@/components/site/professional/apps/ghostty.png"
 import cursor from "@/components/site/professional/apps/cursor.png"
+import linear from "@/components/site/professional/apps/linear.png"
 import notion from "@/components/site/professional/apps/notion.png"
-import granola from "@/components/site/professional/apps/granola.png"
+import notionCalendar from "@/components/site/professional/apps/notion-calendar.png"
 import orbstack from "@/components/site/professional/apps/orbstack.png"
 import raycast from "@/components/site/professional/apps/raycast.png"
 import spotify from "@/components/site/professional/apps/spotify.png"
 import { AppBox, type AppRow } from "./app-box"
 import { Plate } from "@/components/site/plate"
-import { CalendarMark, SlackMark } from "./marks"
+import { SlackMark } from "./marks"
 
 function Icon({ src }: { src: StaticImageData }) {
   return <Image src={src} alt="" width={52} height={52} sizes="64px" />
@@ -28,18 +28,13 @@ export const APP_ICON: Record<AppName, ReactNode> = {
   Ghostty: <Icon src={ghostty} />,
   OrbStack: <Icon src={orbstack} />,
   Claude: <Icon src={claude} />,
-  "Grok Bot": <Icon src={grokBot} />,
   Cursor: <Icon src={cursor} />,
   Notion: <Icon src={notion} />,
   "Google Chrome": <Icon src={chrome} />,
-  "Google Calendar": (
-    <Plate>
-      <CalendarMark />
-    </Plate>
-  ),
+  "Notion Calendar": <Icon src={notionCalendar} />,
+  Linear: <Icon src={linear} />,
   Spotify: <Icon src={spotify} />,
   Raycast: <Icon src={raycast} />,
-  Granola: <Icon src={granola} />,
   Slack: (
     <Plate>
       <SlackMark />

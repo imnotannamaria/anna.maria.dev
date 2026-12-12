@@ -251,7 +251,8 @@
   white-space: nowrap;
 }
 @container (min-width: 860px) {
-  .st-hist-body {
+  /* two columns only when there is a second thing to put there */
+  .st-hist-body[data-stats] {
     grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
     gap: 40px;
   }
