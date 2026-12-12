@@ -122,8 +122,12 @@ export function CareerColumn({
               </span>
               <span className="st-tl-what">
                 <span className="text-heading-md font-serif">{career(`${entry.id}.role`)}</span>
+                {/* a pill says only when it began, on one line: the whole range ran to three
+                    lines on a narrow column and pushed the role down to a few letters */}
                 <span className="st-tl-dates text-mono-xs font-mono">
-                  {label(entry.from)} – {entry.until ? label(entry.until) : t("now")}
+                  {pill
+                    ? label(entry.from)
+                    : `${label(entry.from)} – ${entry.until ? label(entry.until) : t("now")}`}
                 </span>
               </span>
             </button>
