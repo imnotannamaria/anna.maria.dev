@@ -227,7 +227,7 @@ export function History({
             hidden={entry.id !== open}
             aria-label={t("entryLabel", { org: entry.org, role: career(`${entry.id}.role`) })}
           >
-            <div className="st-enter st-hist-body">
+            <div className="st-enter st-hist-body" data-stats={entry.stats.length ? "" : undefined}>
               <div className="flex min-w-0 flex-col gap-3">
                 <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="text-heading-lg font-serif text-[var(--fg-primary)]">
@@ -245,7 +245,10 @@ export function History({
                     {entry.site.replace(/^https:\/\/(www\.)?/, "").replace(/\/.*$/, "")}
                   </ArrowLink>
                 ) : null}
-                <p className="text-body-md max-w-[70ch] font-sans text-[var(--fg-secondary)]">
+                {/* with no figures beside it, the text takes the whole card */}
+                <p
+                  className={`text-body-md font-sans text-[var(--fg-secondary)] ${entry.stats.length ? "max-w-[70ch]" : ""}`}
+                >
                   {career(`${entry.id}.text`)}
                 </p>
                 {entry.tags.length ? (
