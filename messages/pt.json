@@ -515,12 +515,10 @@
       "Cursor": "editor de código",
       "Notion": "notas e docs",
       "Google Chrome": "navegador",
-      "Google Calendar": "agenda",
+      "Notion Calendar": "agenda",
       "Spotify": "música",
       "Raycast": "launcher",
-      "Granola": "notas de reunião",
-      "Slack": "chat do time",
-      "Grok Bot": "rotinas"
+      "Slack": "chat do time"
     },
     "appUse": {
       "Ghostty": "meu terminal, rápido e quieto",
@@ -529,12 +527,10 @@
       "Notion": "notas, docs e planos",
       "Google Chrome": "pra testar o que o usuário vê",
       "OrbStack": "containers e bancos locais",
-      "Google Calendar": "reuniões, e o resto da semana",
+      "Notion Calendar": "reuniões, e o resto da semana",
       "Spotify": "algo tocando enquanto trabalho",
       "Raycast": "launcher, área de transferência, atalhos",
-      "Granola": "notas de toda reunião",
-      "Slack": "falar com o time",
-      "Grok Bot": "agendar minhas rotinas"
+      "Slack": "falar com o time"
     },
     "appsSearch": "Busque nos meus apps…",
     "appsEmpty": "Esse não tem neste Mac.",

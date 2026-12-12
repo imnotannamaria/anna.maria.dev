@@ -14,8 +14,8 @@ export type AppRow = { name: AppName; kind: string; use: string; icon: ReactNode
 /** The groups the box sorts the apps into, by the key of their name in the messages. */
 const GROUPS: { id: "code" | "ai" | "work" | "everyday"; apps: AppName[] }[] = [
   { id: "code", apps: ["Cursor", "Ghostty", "OrbStack", "Google Chrome"] },
-  { id: "ai", apps: ["Claude", "Grok Bot"] },
-  { id: "work", apps: ["Notion", "Granola", "Slack", "Google Calendar"] },
+  { id: "ai", apps: ["Claude"] },
+  { id: "work", apps: ["Notion", "Slack", "Notion Calendar"] },
   { id: "everyday", apps: ["Raycast", "Spotify"] },
 ]
 
