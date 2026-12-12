@@ -181,7 +181,13 @@ button.st-tl-study {
   gap: 10px;
   min-width: 0;
 }
+/* when the two stop fitting, the role truncates and the date stays whole, on its own line */
+.st-tl-card[data-pill] .st-tl-dates {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 .st-tl-card[data-pill] .st-tl-what > :first-child {
+  min-width: 0;
   overflow: hidden;
   font-size: var(--text-body-md);
   line-height: var(--text-body-md--line-height);

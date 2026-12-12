@@ -559,6 +559,25 @@
       "year": "{count, plural, one {# contribution this year} other {# contributions this year}}",
       "less": "less",
       "more": "more"
+    },
+    "shortlog": {
+      "label": "git shortlog",
+      "window": "last {days} days",
+      "total": "{count, plural, one {public commit} other {public commits}} in {repos, plural, one {# repo} other {# repos}}",
+      "share": "commits to {repo} · {share}% of the month",
+      "count": "{count, plural, one {# commit} other {# commits}} this month",
+      "more": "+ {repos, plural, one {# repo} other {# repos}} with {commits, plural, one {# commit} other {# commits}}",
+      "private": "+ {count, plural, one {# contribution} other {# contributions}} to private repos",
+      "github": "see it on GitHub",
+      "noCommit": "couldn't read the last commit",
+      "commitLabel": "Last commit to {repo}, {ago} ago: {message}",
+      "emptyCaption": "public commits this month",
+      "emptyTitle": "nothing public in the last {days} days",
+      "emptyBody": "A month of closed code. The whole history is still on GitHub.",
+      "errorCaption": "public commits, no answer right now",
+      "errorTitle": "couldn't read the commits",
+      "errorBody": "GitHub didn't answer. Come back in a bit, or look there directly.",
+      "loading": "Loading recent commits"
     }
   },
   "career": {

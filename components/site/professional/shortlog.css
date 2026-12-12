@@ -1,0 +1,198 @@
+/* git shortlog: the month's figure, a row per public repository, and a foot that is there in
+   every state. The rows' box is the height of five rows whatever it holds, so loading, empty,
+   failed and full are one card at one size. */
+
+/* ── the figure ─────────────────────────────────────────────────────────── */
+
+.st-sl-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 12px;
+  min-height: 68px;
+  padding-top: 4px;
+}
+.st-sl-figure > :first-child {
+  display: inline-flex;
+  line-height: 1;
+}
+.st-sl-caption {
+  min-width: 0;
+  padding-bottom: 6px;
+  color: var(--fg-secondary);
+}
+
+/* ── the rows ───────────────────────────────────────────────────────────── */
+
+.st-sl-rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  /* five rows of 75px: name 21, gaps 6 + 6, bar 4, commit 17, padding 20, border 1 */
+  min-height: 375px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rows are padded, not spaced, so the pointer never falls in a gap that belongs to no row.
+   The highlight and the gutter mark reach 12px into the card's padding: the skin moves, the
+   text and the hit areas do not. */
+.st-sl-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-subtle);
+  transition: opacity 200ms ease;
+}
+.st-sl-row::before,
+.st-sl-row::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.st-sl-row::before {
+  inset: 0 -12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-hover-soft);
+}
+.st-sl-row::after {
+  top: 10px;
+  bottom: 10px;
+  left: -12px;
+  width: 2px;
+  border-radius: 9999px;
+  background: var(--fg-brand);
+}
+.st-sl-row[data-state="active"]::before,
+.st-sl-row[data-state="active"]::after {
+  opacity: 1;
+}
+.st-sl-row[data-state="dim"] {
+  opacity: 0.5;
+}
+
+/* icon, name, count on the first line; the bar under the name, short of the count's lane */
+.st-sl-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 6px 8px;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+.st-sl-slot {
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  width: 16px;
+}
+.st-sl-name {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--fg-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-sl-count {
+  color: var(--fg-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.st-sl-track {
+  grid-column: 2;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--border-subtle);
+}
+.st-sl-fill {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--fg-brand);
+  transition: background-color 200ms ease;
+}
+.st-sl-row[data-state="active"] .st-sl-fill {
+  background: var(--fg-brand-hover);
+}
+
+/* the last commit: the message truncates, its age keeps the count's lane */
+.st-sl-commit {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  gap: 8px;
+  padding-left: 24px;
+  border-radius: var(--radius-sm);
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+.st-sl-message {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-sl-commit:hover .st-sl-message {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+}
+.st-sl-ago {
+  text-align: right;
+}
+.st-sl-missing {
+  font-style: italic;
+}
+
+/* the empty and the failed month, in the rows' box */
+.st-sl-blank {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+/* ── the foot ───────────────────────────────────────────────────────────── */
+
+/* Two halves, "+ N repos" and the profile: when they stop fitting the row wraps and each half
+   stays whole, the link keeping the names' lane. */
+.st-sl-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 55px;
+  padding-top: 12px;
+  /* dashed, as under the contributions beside it: the foot is the card's, not another row */
+  border-top: 1px dashed var(--border-subtle);
+}
+.st-sl-foot-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-left: 24px;
+}
+.st-sl-more {
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.st-sl-profile {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.st-sl-private {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-muted);
+}
