@@ -120,14 +120,18 @@ export function History({
           <CareerColumn entries={entries} today={today} open={open} onOpen={setOpen} />
         </div>
       ) : (
-        <div className="st-hist-roll">
+        // the trigger is the scroll box: the area inside is wider than a phone, and a quarter
+        // of it took more than half its height
+        <motion.div
+          className="st-hist-roll"
+          initial="hidden"
+          whileInView="shown"
+          viewport={revealViewport}
+        >
           <motion.div
             ref={area}
             className="st-hist-area"
             style={{ "--years": ruler.years.length } as CSSProperties}
-            initial="hidden"
-            whileInView="shown"
-            viewport={revealViewport}
             variants={{
               hidden: {},
 
@@ -212,7 +216,7 @@ export function History({
               <span ref={pointerMonth} className="text-mono-xs font-mono" />
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       )}
 
       <div className="st-hist-detail">

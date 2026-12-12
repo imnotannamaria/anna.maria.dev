@@ -392,9 +392,15 @@ export function GithubCalendar({ state }: { state: CardState<ContributionYear> }
           second clipping ancestor above it — the Card itself — leaves too
           little real space either way to fix with more padding. It's rendered
           through a portal below instead, which is what actually escapes both. */}
-      <div
+      {/* The entrance's trigger is this box, not the grid inside it: the grid is wider than a
+          phone, so only a slice of it can ever be on screen, and a fifth of its area took
+          most of its height. Until then the card looked empty. */}
+      <motion.div
         className="overflow-x-auto"
         style={{ padding: RING + 1, margin: -(RING + 1), paddingBottom: RING + 5 }}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
       >
         <div style={{ minWidth: weeks.length * MIN_COL + (weeks.length - 1) * GAP }}>
           {/* Month labels ride the same track widths as the grid, so they stay
@@ -420,12 +426,8 @@ export function GithubCalendar({ state }: { state: CardState<ContributionYear> }
               style={{ gap: GAP }}
               onPointerMove={onPointerMove}
               onPointerLeave={() => setHover(null)}
-              // The trigger sits here, on a box with an honest size. The cells
-              // start at scale 0.4 and an observer aimed at one of those would
-              // be asking for a fraction of almost nothing.
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.2 }}
+              // hears "show" from the scroll box above, and staggers its columns
+              variants={{ hidden: {}, show: {} }}
               transition={{
                 staggerChildren: reduce ? 0 : 0.008,
                 duration: reduce ? 0 : 0.35,
@@ -513,7 +515,7 @@ export function GithubCalendar({ state }: { state: CardState<ContributionYear> }
               )}
           </div>
         </div>
-      </div>
+      </motion.div>
 
       <div className="mt-3 flex items-center justify-between gap-3">
         <div

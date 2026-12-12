@@ -158,7 +158,7 @@ export function buildFiles(data: SiteData, words: FileWords): FileSystem {
           `  ${job.current ? t("now") : t("before")}`,
           t(job.type === "work" ? "work" : "study"),
           `${job.org} · ${job.role}`,
-          `${job.from}–${job.current && job.type === "work" ? "" : job.until}`,
+          `${job.from}–${job.current && job.type === "work" ? t("now") : job.until}`,
         ]),
       ),
       "",

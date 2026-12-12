@@ -583,7 +583,7 @@
   "career": {
     "hotglue": {
       "role": "engenheira full-stack",
-      "text": "A Hotglue é uma plataforma de integrações pra empresas de SaaS. Acabei de entrar, então em breve conto mais.",
+      "text": "A Hotglue é uma plataforma de integrações pra empresas de SaaS: a empresa coloca a Hotglue dentro do próprio produto e os clientes dela conectam as ferramentas que já usam. Entrei no fim de novembro e já peguei um pouco de tudo: trabalhei pra deixar o widget carregar mais rápido, fiz de ponta a ponta (API, docs e tela) a opção de baixar um arquivo só de um job e mexi com chaves de API e logs.",
       "stats": {}
     },
     "cesar": {
