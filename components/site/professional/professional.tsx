@@ -82,11 +82,13 @@ export function Professional() {
         <div style={{ gridArea: "apps" }}>
           <Apps />
         </div>
-        <Reveal index={2} style={{ gridArea: "shortlog" }}>
+        {/* no entrance: it is the last card, and tall, so waiting for a quarter of it left a
+            phone showing what looked like the end of the page */}
+        <div style={{ gridArea: "shortlog" }}>
           <Suspense fallback={<ShortlogLoading />}>
             <Shortlog />
           </Suspense>
-        </Reveal>
+        </div>
       </div>
     </article>
   )
